@@ -42,7 +42,7 @@ export default async function ReviewWritePage({
   const menuDetail = await fetchCampusMenuDetail(foodCourt, foodId);
 
   return (
-    <div className='mx-auto flex min-h-dvh w-full max-w-md flex-col bg-[#fefefe]'>
+    <div className='mx-auto flex h-dvh w-full max-w-md flex-col overflow-hidden bg-[#fefefe]'>
       <ReviewWriteHeader />
       <ReviewWriteForm
         foodCourt={foodCourt}
