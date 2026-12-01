@@ -2,6 +2,7 @@ import { ChipNavigation, Section } from '@kiryong/design-system';
 
 import { CampusMainTabs, CampusMenuByRestaurant } from '@/widgets/campus';
 
+
 import type { CampusMenuSort } from '@/entities/campus/api/api.type';
 
 import { getFoodCourtById } from '@/shared/api';
@@ -10,6 +11,7 @@ import {
   RESTAURANT_ID_BY_NAME,
   getRestaurantsByFoodCourt,
 } from '@/shared/constants/campus/restaurant';
+import { AsyncBoundary, Loader, SectionErrorFallback } from '@/shared/ui';
 
 export interface CampusRestaurantPageProps {
   params: Promise<{
@@ -54,12 +56,17 @@ export default async function CampusRestaurantPage({
           size='md'
         />
       )}
-      <CampusMenuByRestaurant
-        foodCourtId={foodCourtId}
-        restaurantId={restaurantId}
-        categoryKey={categoryKey}
-        sort={sort}
-      />
+      <AsyncBoundary
+        pendingFallback={<Loader />}
+        rejectedFallback={SectionErrorFallback}
+      >
+        <CampusMenuByRestaurant
+          foodCourtId={foodCourtId}
+          restaurantId={restaurantId}
+          categoryKey={categoryKey}
+          sort={sort}
+        />
+      </AsyncBoundary>
     </>
   );
 }

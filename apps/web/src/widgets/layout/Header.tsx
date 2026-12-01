@@ -1,15 +1,11 @@
 'use client';
 
-import { ChevronLeftIcon, MessageSquareWarning, Search } from 'lucide-react';
+import { ChevronLeftIcon, Search } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 
-import { AuthButton } from '@/features/auth/ui/AuthButton';
-
-import { INQUIRY_URL } from '@/shared/api';
 import { cn } from '@/shared/lib';
-import { ExternalLink } from '@/shared/ui';
 
 import HeaderSearchOverlay from './HeaderSearchOverlay';
 import { isNavItemActive, NAV_ITEMS } from './navItems';

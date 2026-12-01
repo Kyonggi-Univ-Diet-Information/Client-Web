@@ -43,7 +43,7 @@ export default function UserRevokeModal({
     }
     setStep('reason');
     setSelectedReasonType('');
-  }, [isOpen]);
+  }, [isOpen, setSelectedReasonType]);
 
   if (!isOpen) return null;
 

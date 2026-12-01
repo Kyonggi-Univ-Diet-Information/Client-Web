@@ -1,11 +1,11 @@
-import { ReviewDetailPage, ReviewPageErrorFallback, ReviewDetailPageProps } from '@/page/review';
+import { ReviewDetailPage, ReviewDetailPageSkeleton, ReviewPageErrorFallback, ReviewDetailPageProps } from '@/page/review';
 
-import { AsyncBoundary, Loader } from '@/shared/ui';
+import { AsyncBoundary } from '@/shared/ui';
 
 const Page = async (props: ReviewDetailPageProps) => {
   return (
     <AsyncBoundary
-      pendingFallback={<Loader />}
+      pendingFallback={<ReviewDetailPageSkeleton />}
       rejectedFallback={ReviewPageErrorFallback}
     >
       <ReviewDetailPage {...props} />

@@ -12,7 +12,13 @@ import type { ReviewSort } from '@/entities/review/api/api.type';
 
 import { getFoodCourtById } from '@/shared/api';
 import { AuthService } from '@/shared/lib/auth';
+import { AsyncBoundary, SectionErrorFallback } from '@/shared/ui';
 
+import {
+  ReviewDetailCountSectionSkeleton,
+  ReviewItemListSkeleton,
+  ReviewRatingSkeleton,
+} from './ReviewDetailPageSkeleton';
 import ReviewWriteButton from './ReviewWriteButton';
 
 const SORT_LABEL: Record<ReviewSort, string> = {
@@ -43,18 +49,62 @@ export default async function ReviewDetailPage({
     notFound();
   }
 
-  const [reviewCount, initialReviews] = await Promise.all([
-    fetchReviewCount(foodCourt, foodId),
-    getReviewsAction(foodCourt, foodId, 0, sort),
-  ]);
-
   const currentPath = `/review/${foodCourtId}/${foodId}/detail`;
-  const sortHref = `/review/sort?from=${encodeURIComponent(currentPath)}${sort ? `&sort=${sort}` : ''}`;
 
   return (
     <div className='flex flex-col pb-28'>
-      <ReviewRating type={foodCourt} foodId={foodId} />
+      <AsyncBoundary
+        pendingFallback={<ReviewRatingSkeleton />}
+        rejectedFallback={SectionErrorFallback}
+      >
+        <ReviewRating type={foodCourt} foodId={foodId} />
+      </AsyncBoundary>
 
+      <AsyncBoundary
+        pendingFallback={<ReviewDetailCountSectionSkeleton />}
+        rejectedFallback={SectionErrorFallback}
+      >
+        <ReviewCountSection
+          type={foodCourt}
+          foodId={foodId}
+          currentPath={currentPath}
+          sort={sort}
+        />
+      </AsyncBoundary>
+
+      <AsyncBoundary
+        pendingFallback={<ReviewItemListSkeleton />}
+        rejectedFallback={SectionErrorFallback}
+      >
+        <ReviewPagedSection type={foodCourt} foodId={foodId} sort={sort} />
+      </AsyncBoundary>
+
+      <ReviewWriteButton
+        foodCourtId={foodCourtId}
+        foodId={foodId}
+        isAuthenticated={isAuthenticated}
+        referrer='menu_detail_review_list'
+      />
+    </div>
+  );
+}
+
+async function ReviewCountSection({
+  type,
+  foodId,
+  currentPath,
+  sort,
+}: {
+  type: Parameters<typeof fetchReviewCount>[0];
+  foodId: number;
+  currentPath: string;
+  sort: ReviewSort | undefined;
+}) {
+  const reviewCount = await fetchReviewCount(type, foodId);
+  const sortHref = `/review/sort?from=${encodeURIComponent(currentPath)}${sort ? `&sort=${sort}` : ''}`;
+
+  return (
+    <>
       <div className='md:px-gutter border-t-6 border-grey-100 px-4 py-4'>
         <h1 className='text-lg font-semibold text-grey-900'>
           전체 리뷰 {reviewCount}
@@ -70,20 +120,27 @@ export default async function ReviewDetailPage({
           <ChevronDown size={14} className='text-grey-500' />
         </Link>
       </div>
+    </>
+  );
+}
 
-      <ReviewPagedView
-        type={foodCourt}
-        foodId={foodId}
-        initialData={initialReviews}
-        sort={sort}
-      />
+async function ReviewPagedSection({
+  type,
+  foodId,
+  sort,
+}: {
+  type: Parameters<typeof getReviewsAction>[0];
+  foodId: number;
+  sort: ReviewSort | undefined;
+}) {
+  const initialReviews = await getReviewsAction(type, foodId, 0, sort);
 
-      <ReviewWriteButton
-        foodCourtId={foodCourtId}
-        foodId={foodId}
-        isAuthenticated={isAuthenticated}
-        referrer='menu_detail_review_list'
-      />
-    </div>
+  return (
+    <ReviewPagedView
+      type={type}
+      foodId={foodId}
+      initialData={initialReviews}
+      sort={sort}
+    />
   );
 }

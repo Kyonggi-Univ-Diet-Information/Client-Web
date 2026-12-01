@@ -6,6 +6,7 @@ import {
   CampusMenuByRestaurant,
 } from '@/widgets/campus';
 
+
 import type { CampusMenuSort } from '@/entities/campus/api/api.type';
 
 import { getFoodCourtById } from '@/shared/api';
@@ -15,6 +16,7 @@ import {
   hasSubRestaurants,
   RESTAURANT_ID_BY_NAME,
 } from '@/shared/constants/campus/restaurant';
+import { AsyncBoundary, Loader, SectionErrorFallback } from '@/shared/ui';
 
 export interface CampusFoodCourtPageProps {
   params: Promise<{
@@ -59,11 +61,16 @@ export default async function CampusFoodCourtPage({
           variant='point'
           size='md'
         />
-        <CampusMenuByRestaurant
-          foodCourtId={foodCourtId}
-          restaurantId={firstRestaurantId}
-          sort={sort}
-        />
+        <AsyncBoundary
+          pendingFallback={<Loader />}
+          rejectedFallback={SectionErrorFallback}
+        >
+          <CampusMenuByRestaurant
+            foodCourtId={foodCourtId}
+            restaurantId={firstRestaurantId}
+            sort={sort}
+          />
+        </AsyncBoundary>
       </>
     );
   }
@@ -73,11 +80,16 @@ export default async function CampusFoodCourtPage({
       <Section.Header>
         <CampusMainTabs currentTabKey={foodCourtId} />
       </Section.Header>
-      <CampusMenuByFoodCourt
-        foodCourt={foodCourt}
-        categoryKey={categoryKey}
-        sort={sort}
-      />
+      <AsyncBoundary
+        pendingFallback={<Loader />}
+        rejectedFallback={SectionErrorFallback}
+      >
+        <CampusMenuByFoodCourt
+          foodCourt={foodCourt}
+          categoryKey={categoryKey}
+          sort={sort}
+        />
+      </AsyncBoundary>
     </>
   );
 }
