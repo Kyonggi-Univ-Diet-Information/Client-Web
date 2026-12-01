@@ -7,7 +7,8 @@ import { fetchUserReview } from '@/features/user/api/fetchUserReview';
 
 import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 import { getRelativeDate, parseReviewDate } from '@/shared/lib/date';
-import { Loader } from '@/shared/ui';
+
+import { UserReviewPageSkeleton } from './UserPageSkeleton';
 
 export default async function UserReviewPage() {
   const data = await fetchUserReview(0);
@@ -21,7 +22,7 @@ export default async function UserReviewPage() {
         </p>
       </div>
 
-      <Suspense fallback={<Loader />}>
+      <Suspense fallback={<UserReviewPageSkeleton />}>
         {data?.content.length === 0 && (
           <div className='mt-10 text-center text-grey-500'>
             작성한 리뷰가 없어요!

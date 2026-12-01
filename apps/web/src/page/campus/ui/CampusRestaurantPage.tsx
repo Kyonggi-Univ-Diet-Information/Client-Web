@@ -3,15 +3,15 @@ import { ChipNavigation, Section } from '@kiryong/design-system';
 import { CampusMainTabs, CampusMenuByRestaurant } from '@/widgets/campus';
 
 
-import type { CampusMenuSort } from '@/entities/campus/api/api.type';
-
 import { getFoodCourtById } from '@/shared/api';
 import {
   CAMPUS_RESTAURANT,
   RESTAURANT_ID_BY_NAME,
   getRestaurantsByFoodCourt,
 } from '@/shared/constants/campus/restaurant';
-import { AsyncBoundary, Loader, SectionErrorFallback } from '@/shared/ui';
+import { AsyncBoundary, SectionErrorFallback } from '@/shared/ui';
+
+import CampusMenuSkeleton from './CampusMenuSkeleton';
 
 export interface CampusRestaurantPageProps {
   params: Promise<{
@@ -19,15 +19,12 @@ export interface CampusRestaurantPageProps {
     restaurantId: string;
     categoryKey?: string;
   }>;
-  searchParams?: Promise<{ sort?: CampusMenuSort }>;
 }
 
 export default async function CampusRestaurantPage({
   params,
-  searchParams,
 }: CampusRestaurantPageProps) {
   const { foodCourtId, restaurantId, categoryKey } = await params;
-  const { sort } = (await searchParams) ?? {};
 
   const foodCourt = getFoodCourtById(foodCourtId);
   if (!foodCourt) {
@@ -57,14 +54,13 @@ export default async function CampusRestaurantPage({
         />
       )}
       <AsyncBoundary
-        pendingFallback={<Loader />}
+        pendingFallback={<CampusMenuSkeleton />}
         rejectedFallback={SectionErrorFallback}
       >
         <CampusMenuByRestaurant
           foodCourtId={foodCourtId}
           restaurantId={restaurantId}
           categoryKey={categoryKey}
-          sort={sort}
         />
       </AsyncBoundary>
     </>

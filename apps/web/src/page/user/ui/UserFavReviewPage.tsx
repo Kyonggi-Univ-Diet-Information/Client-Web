@@ -8,7 +8,8 @@ import { fetchUserFavReview } from '@/features/user/api/fetchUserFavReview';
 
 import { FOOD_COURT } from '@/shared/api';
 import { AuthService } from '@/shared/lib/auth';
-import { Loader } from '@/shared/ui';
+
+import { UserFavReviewPageSkeleton } from './UserPageSkeleton';
 
 export default async function UserFavReviewPage() {
   const [data, isAuthenticated] = await Promise.all([
@@ -45,7 +46,7 @@ export default async function UserFavReviewPage() {
         </p>
       </div>
 
-      <Suspense fallback={<Loader />}>
+      <Suspense fallback={<UserFavReviewPageSkeleton />}>
         {reviewsWithMetadata.length === 0 && (
           <div className='mt-10 text-center text-grey-500'>
             좋아요한 리뷰가 없어요!

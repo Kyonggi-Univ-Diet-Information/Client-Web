@@ -15,10 +15,11 @@ import { parseReviewReferrer } from '@/features/review/model/reviewFunnel';
 import { FOOD_COURT, FOOD_COURT_NAME, getFoodCourtById } from '@/shared/api';
 import { CAMPUS_RESTAURANT } from '@/shared/constants/campus/restaurant';
 import { AuthService } from '@/shared/lib/auth';
-import { AsyncBoundary, Loader, SectionErrorFallback } from '@/shared/ui';
+import { AsyncBoundary, SectionErrorFallback } from '@/shared/ui';
 
 import RecordRecentMenu from './RecordRecentMenu';
 import {
+  CampusMenuSetSkeleton,
   ReviewCountSectionSkeleton,
   ReviewPreviewCarouselSkeleton,
 } from './ReviewPageSkeleton';
@@ -131,7 +132,7 @@ export default async function ReviewPage({
           </AsyncBoundary>
         </div>
 
-      <Suspense fallback={<Loader />}>
+      <Suspense fallback={<CampusMenuSetSkeleton />}>
         {foodCourt === FOOD_COURT.KYONGSUL && (
           <CampusMenuSet type={foodCourt} baseFoodId={foodId} />
         )}
