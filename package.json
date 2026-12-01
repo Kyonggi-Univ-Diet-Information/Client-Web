@@ -11,11 +11,15 @@
     "web:dev": "turbo dev --filter=@kiryong/web",
     "web:build": "turbo build --filter=@kiryong/web",
     "land:dev": "turbo dev --filter=@kiryong/land",
-    "design-system:storybook": "turbo storybook --filter=@kiryong/design-system"
+    "design-system:storybook": "turbo storybook --filter=@kiryong/design-system",
+    "prepare": "husky"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@kiryong/config": "workspace:*",
     "eslint-plugin-prettier": "^5.2.3",
+    "husky": "^9.1.7",
     "prettier": "^3.4.2",
     "prettier-plugin-tailwindcss": "^0.6.11",
     "turbo": "^2.5.5",
