@@ -141,7 +141,7 @@ export default function ReviewItem({
           reviewRating={rating}
           initialIsLiked={isLiked}
           likedCount={likedCount}
-          isDisabled={!isAuthenticated}
+          isAuthenticated={isAuthenticated}
           location={location}
         />
       </div>
