@@ -14,6 +14,7 @@ import { trackEvent } from '@/shared/lib/ga4';
 import { createMutateMatcher, reviewKeys } from '@/shared/lib/queryKey';
 import type { GA4ReviewLocation } from '@/shared/types/ga4';
 
+import LikeFilledIcon from '../../../public/icons/icon-like-filled.svg';
 import LikeIcon from '../../../public/icons/icon-like.svg';
 
 interface ReviewLikeButtonProps {
@@ -89,10 +90,8 @@ export default function ReviewLikeButton({
       size='sm'
       onClick={handleLikeToggle}
       className={cn(
-        'gap-1.5 rounded-md border px-2.5 transition-all active:scale-95',
-        optimisticState.isLiked
-          ? 'border-primary-500 bg-primary-500/5 text-primary-500'
-          : 'border-[#ecedee] bg-white text-[#767676] hover:bg-grey-50',
+        'gap-1.5 rounded-md border border-[#ecedee] bg-white px-2.5 transition-all active:scale-95',
+        !isDisabled && 'hover:bg-grey-50',
       )}
     >
       <motion.div
@@ -101,20 +100,17 @@ export default function ReviewLikeButton({
         }
         transition={{ duration: 0.4, ease: [0.175, 0.885, 0.32, 1.275] }}
       >
-        <LikeIcon
-          className={cn(
-            'transition-colors',
-            optimisticState.isLiked && '[&_path]:fill-primary-500',
-          )}
-        />
+        {optimisticState.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
       </motion.div>
-      <span className='text-[13px] font-medium'>도움돼요</span>
       <span
         className={cn(
-          'text-[13px] font-medium tabular-nums',
-          !optimisticState.isLiked && 'text-[#191919]',
+          'text-[13px] font-medium',
+          optimisticState.isLiked ? 'text-[#191919]' : 'text-[#767676]',
         )}
       >
+        도움돼요
+      </span>
+      <span className='text-[13px] font-medium tabular-nums text-[#191919]'>
         {optimisticState.likedCount}
       </span>
     </Button>
