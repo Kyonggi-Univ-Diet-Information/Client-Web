@@ -1,10 +1,9 @@
 'use client';
 
+import { Skeleton } from '@kiryong/design-system';
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import { Check } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-
-import { Skeleton } from '@kiryong/design-system';
 
 import { cn } from '@/shared/lib';
 
