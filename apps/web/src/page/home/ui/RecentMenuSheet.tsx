@@ -48,7 +48,7 @@ export default function RecentMenuSheet({
           <Link
             key={`${menu.foodCourt}-${menu.foodId}`}
             href={withReviewReferrer(
-              `/review/${FOOD_COURT_ID[menu.foodCourt]}/${menu.foodId}`,
+              `/review/${FOOD_COURT_ID[menu.foodCourt]}/${menu.foodId}/write`,
               'home_recent',
             )}
             className='flex h-[76px] items-center gap-3 border-t border-grey-100 px-5 active:bg-grey-50'
