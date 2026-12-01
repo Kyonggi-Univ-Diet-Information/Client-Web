@@ -1,8 +1,8 @@
 'use client';
 
-import { Button, snackbar } from '@kiryong/design-system';
+import { Button, Dialog, snackbar } from '@kiryong/design-system';
 import { motion } from 'motion/react';
-import { useOptimistic, useTransition } from 'react';
+import { useOptimistic, useState, useTransition } from 'react';
 import { useSWRConfig } from 'swr';
 
 import { removeReviewFav } from '@/features/review/api/removeReviewFav';
@@ -14,6 +14,7 @@ import { trackEvent } from '@/shared/lib/ga4';
 import { createMutateMatcher, reviewKeys } from '@/shared/lib/queryKey';
 import type { GA4ReviewLocation } from '@/shared/types/ga4';
 
+import LikeFilledIcon from '../../../public/icons/icon-like-filled.svg';
 import LikeIcon from '../../../public/icons/icon-like.svg';
 
 interface ReviewLikeButtonProps {
@@ -22,7 +23,7 @@ interface ReviewLikeButtonProps {
   reviewRating: number;
   initialIsLiked: boolean;
   likedCount: number;
-  isDisabled: boolean;
+  isAuthenticated: boolean;
   location?: GA4ReviewLocation;
 }
 
@@ -32,18 +33,23 @@ export default function ReviewLikeButton({
   reviewRating,
   initialIsLiked,
   likedCount,
-  isDisabled,
+  isAuthenticated,
   location,
 }: ReviewLikeButtonProps) {
   const { mutate } = useSWRConfig();
   const [isPending, startTransition] = useTransition();
+  const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [optimisticState, addOptimistic] = useOptimistic(
     { isLiked: initialIsLiked, likedCount },
     (_, newState: { isLiked: boolean; likedCount: number }) => newState,
   );
 
   const handleLikeToggle = async () => {
-    if (isDisabled || isPending) return;
+    if (!isAuthenticated) {
+      setShowLoginDialog(true);
+      return;
+    }
+    if (isPending) return;
 
     const { isLiked, likedCount: currentCount } = optimisticState;
     const nextLiked = !isLiked;
@@ -83,17 +89,12 @@ export default function ReviewLikeButton({
   };
 
   return (
+    <>
     <Button
-      disabled={isDisabled}
       variant='ghost'
       size='sm'
       onClick={handleLikeToggle}
-      className={cn(
-        'gap-1.5 rounded-md border px-2.5 transition-all active:scale-95',
-        optimisticState.isLiked
-          ? 'border-primary-500 bg-primary-500/5 text-primary-500'
-          : 'border-[#ecedee] bg-white text-[#767676] hover:bg-grey-50',
-      )}
+      className='gap-1.5 rounded-md border border-[#ecedee] bg-white px-2.5 transition-all hover:bg-grey-50 active:scale-95'
     >
       <motion.div
         animate={
@@ -101,22 +102,31 @@ export default function ReviewLikeButton({
         }
         transition={{ duration: 0.4, ease: [0.175, 0.885, 0.32, 1.275] }}
       >
-        <LikeIcon
-          className={cn(
-            'transition-colors',
-            optimisticState.isLiked && '[&_path]:fill-primary-500',
-          )}
-        />
+        {optimisticState.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
       </motion.div>
-      <span className='text-[13px] font-medium'>도움돼요</span>
       <span
         className={cn(
-          'text-[13px] font-medium tabular-nums',
-          !optimisticState.isLiked && 'text-[#191919]',
+          'text-[13px] font-medium',
+          optimisticState.isLiked ? 'text-[#191919]' : 'text-[#767676]',
         )}
       >
+        도움돼요
+      </span>
+      <span className='text-[13px] font-medium tabular-nums text-[#191919]'>
         {optimisticState.likedCount}
       </span>
     </Button>
+
+    <Dialog
+      open={showLoginDialog}
+      title='로그인이 필요해요'
+      description='로그인 후 도움 여부를 표시할 수 있어요!'
+      confirmText='로그인하기'
+      onClose={() => setShowLoginDialog(false)}
+      onConfirm={() => {
+        window.location.href = `/auth/login?returnUrl=${encodeURIComponent(window.location.href)}`;
+      }}
+    />
+    </>
   );
 }

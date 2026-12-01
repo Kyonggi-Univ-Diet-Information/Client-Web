@@ -1,17 +1,12 @@
-import { notFound, redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 
 import CampusMenuImage from '@/widgets/campus/CampusMenuImage';
 import ReviewWriteForm from '@/widgets/review/ReviewWriteForm';
 import ReviewWriteHeader from '@/widgets/review/ReviewWriteHeader';
 
 import { fetchCampusMenuDetail } from '@/features/campus/api/fetchCampusMenuDetail';
-import {
-  parseReviewReferrer,
-  withReviewReferrer,
-} from '@/features/review/model/reviewFunnel';
 
 import { getFoodCourtById } from '@/shared/api';
-import { AuthService } from '@/shared/lib/auth';
 
 export interface ReviewWritePageProps {
   params: Promise<{ foodCourtId: string; foodId: string }>;
@@ -20,23 +15,13 @@ export interface ReviewWritePageProps {
 
 export default async function ReviewWritePage({
   params,
-  searchParams,
 }: ReviewWritePageProps) {
-  const [{ foodCourtId, foodId: foodIdParam }, { referrer }, isAuthenticated] =
-    await Promise.all([params, searchParams, AuthService.isAuthenticated()]);
+  const { foodCourtId, foodId: foodIdParam } = await params;
 
   const foodCourt = getFoodCourtById(foodCourtId);
   const foodId = Number(foodIdParam);
   if (!foodCourt || !Number.isInteger(foodId) || foodId <= 0) {
     notFound();
-  }
-
-  if (!isAuthenticated) {
-    const returnUrl = withReviewReferrer(
-      `/review/${foodCourtId}/${foodId}/write`,
-      parseReviewReferrer(referrer),
-    );
-    redirect(`/auth/login?returnUrl=${encodeURIComponent(returnUrl)}`);
   }
 
   const menuDetail = await fetchCampusMenuDetail(foodCourt, foodId);

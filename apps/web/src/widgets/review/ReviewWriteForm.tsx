@@ -1,6 +1,6 @@
 'use client';
 
-import { snackbar } from '@kiryong/design-system';
+import { Dialog, snackbar } from '@kiryong/design-system';
 import { XIcon } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -22,6 +22,7 @@ import {
 } from 'react-hook-form';
 import { useSWRConfig } from 'swr';
 
+import { useAuth } from '@/features/auth/model/useIsAuthenticated';
 import { submitReview } from '@/features/review/api/submitReview';
 import { uploadReviewImages } from '@/features/review/api/uploadReviewImages';
 import {
@@ -78,6 +79,14 @@ interface ReviewWriteValues {
   keywords: ReviewKeywords;
 }
 
+interface ReviewDraft {
+  rating: number | null;
+  content: string;
+  keywords: ReviewKeywords;
+}
+
+const getDraftKey = (foodId: number) => `review_write_draft_${foodId}`;
+
 export default function ReviewWriteForm({
   foodCourt,
   foodId,
@@ -89,6 +98,9 @@ export default function ReviewWriteForm({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const { mutate } = useSWRConfig();
+  const { isAuthenticated, isLoading: isAuthLoading } = useAuth();
+  const [showLoginDialog, setShowLoginDialog] = useState(false);
+  const draftKey = getDraftKey(foodId);
   const attemptRef = useRef<{
     id: string;
     startedAt: number;
@@ -151,6 +163,21 @@ export default function ReviewWriteForm({
   );
 
   useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(draftKey);
+      if (!saved) return;
+      const draft: ReviewDraft = JSON.parse(saved);
+      if (draft.rating !== null) form.setValue('rating', draft.rating);
+      if (draft.content) form.setValue('content', draft.content);
+      if (draft.keywords)
+        form.setValue('keywords', { ...EMPTY_REVIEW_KEYWORDS, ...draft.keywords });
+      sessionStorage.removeItem(draftKey);
+    } catch {
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     if (attemptRef.current) return;
     attemptRef.current = {
       id: createReviewAttemptId(),
@@ -198,7 +225,27 @@ export default function ReviewWriteForm({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
+  const lastSubmitAtRef = useRef(0);
+
   const onSubmit = form.handleSubmit(values => {
+    const now = Date.now();
+    if (now - lastSubmitAtRef.current < 1000) return;
+    lastSubmitAtRef.current = now;
+
+    if (isAuthLoading) return;
+    if (!isAuthenticated) {
+      try {
+        const draft: ReviewDraft = {
+          rating: values.rating,
+          content: values.content,
+          keywords: values.keywords,
+        };
+        sessionStorage.setItem(draftKey, JSON.stringify(draft));
+      } catch {
+      }
+      setShowLoginDialog(true);
+      return;
+    }
     startTransition(() => formAction(values));
   });
 
@@ -206,7 +253,6 @@ export default function ReviewWriteForm({
   const rating = useWatch({ control: form.control, name: 'rating' });
   const hasKeyword = Object.values(keywords).some(level => level !== null);
   const canProceed = rating !== null && hasKeyword;
-  // 별점·키워드 없이 상세 단계 주소로 바로 들어오면 첫 단계부터 시작해요
   const step =
     searchParams.get('step') === 'detail' && canProceed ? 'detail' : 'keyword';
 
@@ -276,6 +322,11 @@ export default function ReviewWriteForm({
     );
   }
 
+  const loginReturnHref = (() => {
+    const qs = searchParams.toString();
+    return qs ? `${pathname}?${qs}` : pathname;
+  })();
+
   return (
     <FormProvider {...form}>
       <form onSubmit={onSubmit} className='flex min-h-0 flex-1 flex-col'>
@@ -290,6 +341,17 @@ export default function ReviewWriteForm({
           <SubmitButton isPending={isPending} />
         </div>
       </form>
+
+      <Dialog
+        open={showLoginDialog}
+        title='로그인이 필요해요'
+        description='작성한 내용은 로그인 후에도 그대로 유지돼요.'
+        confirmText='로그인하기'
+        onClose={() => setShowLoginDialog(false)}
+        onConfirm={() => {
+          window.location.href = `/auth/login?returnUrl=${encodeURIComponent(loginReturnHref)}`;
+        }}
+      />
     </FormProvider>
   );
 }
@@ -400,7 +462,6 @@ function PhotoField() {
   const { control, getValues, setValue } = useFormContext<ReviewWriteValues>();
   const photos = useWatch({ control, name: 'photos' });
   const [isPicking, setIsPicking] = useState(false);
-  // 앱 여부는 window로만 알 수 있어서 마운트 후에 판단해요
   const [canAttachPhoto, setCanAttachPhoto] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -408,7 +469,6 @@ function PhotoField() {
     setCanAttachPhoto(isPhotoReviewEnabled());
   }, []);
 
-  // 사진은 비동기로 들어오니 그 사이 바뀐 값을 덮어쓰지 않도록 최신 값에 더해요
   const addPhotos = (dataUrls: string[]) => {
     setValue(
       'photos',
@@ -422,7 +482,6 @@ function PhotoField() {
       fileInputRef.current?.click();
       return;
     }
-    // 앱 picker가 떠 있는 동안 재호출하면 앞 결과가 유실돼서 응답 전까지 막아요
     setIsPicking(true);
     const dataUrl = await pickNativePhoto();
     setIsPicking(false);
@@ -446,7 +505,6 @@ function PhotoField() {
         <ul className='flex gap-2'>
           {photos.map((src, i) => (
             <li key={i} className='relative size-[72px]'>
-              {/* dataUrl 미리보기라 next/image 최적화 대상이 아니에요 */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={src}
@@ -519,3 +577,4 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
     </button>
   );
 }
+
