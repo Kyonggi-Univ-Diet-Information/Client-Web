@@ -16,7 +16,7 @@ import { parseReviewReferrer } from '@/features/review/model/reviewFunnel';
 import { FOOD_COURT, FOOD_COURT_NAME, getFoodCourtById } from '@/shared/api';
 import { CAMPUS_RESTAURANT } from '@/shared/constants/campus/restaurant';
 import { AuthService } from '@/shared/lib/auth';
-import { Loader } from '@/shared/ui';
+import { AsyncBoundary, Loader, SectionErrorFallback } from '@/shared/ui';
 
 import RecordRecentMenu from './RecordRecentMenu';
 import ReviewWriteButton from './ReviewWriteButton';
@@ -43,11 +43,7 @@ export default async function ReviewPage({
     notFound();
   }
 
-  const [menuDetail, reviewCount, initialReviews] = await Promise.all([
-    fetchCampusMenuDetail(foodCourt, foodId),
-    fetchReviewCount(foodCourt, foodId),
-    getReviewsAction(foodCourt, foodId, 0),
-  ]);
+  const menuDetail = await fetchCampusMenuDetail(foodCourt, foodId);
 
   const reviewListHref = `/review/${foodCourtId}/${foodId}/detail`;
 
@@ -108,31 +104,29 @@ export default async function ReviewPage({
 
           <div className='border-grey-100 mt-5 border-t-6' />
 
-          <Link
-            href={reviewListHref}
-            className='md:px-gutter mt-2 flex items-center justify-between px-4 py-2'
+          <AsyncBoundary
+            pendingFallback={<Loader />}
+            rejectedFallback={SectionErrorFallback}
           >
-            <div className='flex items-center gap-2'>
-              <Star size={24} className='fill-primary-500 text-primary-500' />
-              {menuDetail.averageRating != null && (
-                <span className='text-grey-900 text-xl font-semibold'>
-                  {menuDetail.averageRating.toFixed(1)}
-                </span>
-              )}
-              <span className='text-grey-900 text-xl'>
-                후기 <b className='font-medium'>{reviewCount}</b>
-              </span>
-            </div>
-            <ChevronRight size={22} className='text-grey-400' />
-          </Link>
+            <ReviewCountSection
+              type={foodCourt}
+              foodId={foodId}
+              reviewListHref={reviewListHref}
+              averageRating={menuDetail.averageRating}
+            />
+          </AsyncBoundary>
 
-          {initialReviews.content.length > 0 && (
-            <ReviewPreviewCarousel
-              reviews={initialReviews.content.slice(0, 5)}
+          <AsyncBoundary
+            pendingFallback={<Loader />}
+            rejectedFallback={SectionErrorFallback}
+          >
+            <ReviewPreviewSection
+              type={foodCourt}
+              foodId={foodId}
               menuName={menuDetail.name}
               href={reviewListHref}
             />
-          )}
+          </AsyncBoundary>
         </div>
       </AnimatedCard>
 
@@ -149,5 +143,63 @@ export default async function ReviewPage({
         referrer={parseReviewReferrer(referrer)}
       />
     </div>
+  );
+}
+
+async function ReviewCountSection({
+  type,
+  foodId,
+  reviewListHref,
+  averageRating,
+}: {
+  type: Parameters<typeof fetchReviewCount>[0];
+  foodId: number;
+  reviewListHref: string;
+  averageRating: number | null | undefined;
+}) {
+  const reviewCount = await fetchReviewCount(type, foodId);
+
+  return (
+    <Link
+      href={reviewListHref}
+      className='md:px-gutter mt-2 flex items-center justify-between px-4 py-2'
+    >
+      <div className='flex items-center gap-2'>
+        <Star size={24} className='fill-primary-500 text-primary-500' />
+        {averageRating != null && (
+          <span className='text-grey-900 text-xl font-semibold'>
+            {averageRating.toFixed(1)}
+          </span>
+        )}
+        <span className='text-grey-900 text-xl'>
+          후기 <b className='font-medium'>{reviewCount}</b>
+        </span>
+      </div>
+      <ChevronRight size={22} className='text-grey-400' />
+    </Link>
+  );
+}
+
+async function ReviewPreviewSection({
+  type,
+  foodId,
+  menuName,
+  href,
+}: {
+  type: Parameters<typeof getReviewsAction>[0];
+  foodId: number;
+  menuName: string;
+  href: string;
+}) {
+  const initialReviews = await getReviewsAction(type, foodId, 0);
+
+  if (initialReviews.content.length === 0) return null;
+
+  return (
+    <ReviewPreviewCarousel
+      reviews={initialReviews.content.slice(0, 5)}
+      menuName={menuName}
+      href={href}
+    />
   );
 }
