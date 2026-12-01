@@ -43,13 +43,13 @@ describe('Button Component', () => {
     it('default variant를 적용한다', () => {
       render(<Button variant='default'>기본</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('bg-primary');
+      expect(button).toHaveClass('bg-primary-500');
     });
 
     it('destructive variant를 적용한다', () => {
       render(<Button variant='destructive'>삭제</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('bg-destructive');
+      expect(button).toHaveClass('bg-danger');
     });
 
     it('outline variant를 적용한다', () => {
@@ -61,13 +61,13 @@ describe('Button Component', () => {
     it('ghost variant를 적용한다', () => {
       render(<Button variant='ghost'>고스트</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('hover:bg-accent');
+      expect(button).toHaveClass('hover:bg-grey-100');
     });
 
     it('kakao variant를 적용한다', () => {
       render(<Button variant='kakao'>카카오</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('bg-[#fee500]');
+      expect(button).toHaveClass('bg-kakao');
     });
   });
 
@@ -129,6 +129,6 @@ describe('Button Component', () => {
     );
 
     const button = screen.getByRole('button');
-    expect(button).toHaveClass('bg-destructive', 'h-10', 'mt-4');
+    expect(button).toHaveClass('bg-danger', 'h-10', 'mt-4');
   });
 });
