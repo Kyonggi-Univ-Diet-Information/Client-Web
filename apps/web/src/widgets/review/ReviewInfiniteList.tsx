@@ -24,6 +24,7 @@ interface ReviewInfiniteListProps {
   foodId: number;
   initialData: PagedReviewResponse;
   sort?: ReviewSort;
+  hasImage?: boolean;
 }
 
 export default function ReviewInfiniteList({
@@ -31,13 +32,14 @@ export default function ReviewInfiniteList({
   foodId,
   initialData,
   sort,
+  hasImage,
 }: ReviewInfiniteListProps) {
   const getKey = (
     pageIndex: number,
     previousPageData: PagedReviewResponse | null,
   ) => {
     if (previousPageData && previousPageData.last) return null;
-    return reviewKeys.paged(type, foodId, pageIndex, sort);
+    return reviewKeys.paged(type, foodId, pageIndex, sort, hasImage);
   };
 
   const { data, size, setSize, isValidating, mutate } =
@@ -52,6 +54,13 @@ export default function ReviewInfiniteList({
   useEffect(() => {
     mutate([initialData], { revalidate: false });
   }, [initialData, mutate]);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash) return;
+    const el = document.getElementById(hash.slice(1));
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
 
   const reviews = data ? data.flatMap(page => page.content) : [];
   const isEmpty = data?.[0]?.content.length === 0;
