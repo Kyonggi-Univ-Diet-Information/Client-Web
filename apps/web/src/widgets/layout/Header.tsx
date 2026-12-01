@@ -50,6 +50,7 @@ export default function Header() {
         pathname === '/' && 'bg-grey-100/70 backdrop-blur-md',
       )}
     >
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='md:px-gutter flex h-16 w-full items-center justify-between px-4 lg:mx-auto lg:max-w-[1180px]'>
         <MobileHeader />
         <DesktopNav pathname={pathname} />
@@ -60,7 +61,7 @@ export default function Header() {
               onClick={() => setIsSearchOpen(true)}
               className='cursor-pointer transition-transform hover:scale-110'
             >
-              <Search size={20} className='text-accent-foreground' />
+              <Search size={20} className='text-grey-700' />
             </button>
           )}
 
@@ -70,7 +71,7 @@ export default function Header() {
           >
             <MessageSquareWarning
               size={20}
-              className='text-accent-foreground'
+              className='text-grey-700'
             />
           </ExternalLink>
           <AuthButton /> */}
@@ -96,7 +97,7 @@ function DesktopNav({ pathname }: { pathname: string }) {
             href={item.href}
             prefetch
             className={cn(
-              'text-[15px] font-semibold transition-colors hover:text-grey-900',
+              'text-body font-semibold transition-colors hover:text-grey-900',
               isNavItemActive(pathname, item.href)
                 ? 'text-grey-900'
                 : 'text-grey-400',

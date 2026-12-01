@@ -118,11 +118,12 @@ function ReviewActionSelect({
       >
         <MoreVertical className='size-5 text-grey-400' />
       </SelectTrigger>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <SelectContent align='end' className='min-w-[120px]'>
         {isMyReview ? (
           <SelectItem
             value='delete'
-            className='text-destructive focus:text-destructive'
+            className='text-danger focus:text-danger'
           >
             <div className='flex items-center gap-2'>
               <Trash2Icon className='size-4' />
@@ -139,7 +140,7 @@ function ReviewActionSelect({
             </SelectItem>
             <SelectItem
               value='report'
-              className='text-destructive focus:text-destructive'
+              className='text-danger focus:text-danger'
             >
               <div className='flex items-center gap-2'>
                 <AlertCircle className='size-4' />
@@ -204,6 +205,7 @@ function ReviewReportReasonList({
   }
 
   return (
+    // eslint-disable-next-line tailwindcss/no-arbitrary-value
     <div className='flex max-h-[300px] flex-col gap-2 overflow-y-auto'>
       {reasons
         .filter(reason => reason.type !== 'ETC')
@@ -213,7 +215,8 @@ function ReviewReportReasonList({
             onClick={() => onSelectReason(reason.type)}
             disabled={pending}
             className={cn(
-              'w-full rounded-xl border p-4 text-left text-sm transition-all active:scale-[0.98]',
+      // eslint-disable-next-line tailwindcss/no-arbitrary-value
+      'w-full rounded-xl border p-4 text-left text-sm transition-all active:scale-[0.98]',
               selectedReason === reason.type
                 ? 'border-primary-500 bg-primary-500/5 text-primary-500 font-semibold'
                 : 'border-grey-100 bg-grey-50 text-grey-600 hover:bg-grey-100',
