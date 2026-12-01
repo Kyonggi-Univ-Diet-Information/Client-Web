@@ -12,6 +12,7 @@ interface ReviewPagedViewProps {
   foodId: number;
   initialData: PagedReviewResponse;
   sort?: ReviewSort;
+  hasImage?: boolean;
 }
 
 export default function ReviewPagedView({
@@ -19,22 +20,28 @@ export default function ReviewPagedView({
   foodId,
   initialData,
   sort,
+  hasImage,
 }: ReviewPagedViewProps) {
   if (initialData.content.length === 0) {
+    const emptyMessage = hasImage
+      ? '사진이 첨부된 리뷰가 없어요.'
+      : '아직 작성된 리뷰가 없어요.';
+
     return (
       <div className='mt-10 text-center font-medium text-grey-500'>
-        아직 작성된 리뷰가 없어요.
+        {emptyMessage}
       </div>
     );
   }
 
   return (
     <ReviewInfiniteList
-      key={sort}
+      key={`${sort}-${hasImage ?? ''}`}
       type={type}
       foodId={foodId}
       initialData={initialData}
       sort={sort}
+      hasImage={hasImage}
     />
   );
 }

@@ -55,10 +55,23 @@ export const reviewKeys = {
     (type: FoodCourt, foodId: number) => ['reviews', type, foodId] as const,
   ),
   paged: createQueryKeyFactory(
-    (type: FoodCourt, foodId: number, pageIndex: number = 0, sort?: string) =>
-      sort
-        ? (['reviews', type, foodId, pageIndex, sort] as const)
-        : (['reviews', type, foodId, pageIndex] as const),
+    (
+      type: FoodCourt,
+      foodId: number,
+      pageIndex: number = 0,
+      sort?: string,
+      hasImage?: boolean,
+    ) => {
+      const base = ['reviews', type, foodId, pageIndex] as const;
+      if (sort && hasImage) return [...base, sort, hasImage] as const;
+      if (sort) return [...base, sort] as const;
+      if (hasImage) return [...base, undefined, hasImage] as const;
+      return base;
+    },
+  ),
+  imageCount: createQueryKeyFactory(
+    (type: FoodCourt, foodId: number) =>
+      ['reviews', 'image-count', type, foodId] as const,
   ),
   count: createQueryKeyFactory(
     (type: FoodCourt, foodId: number) =>

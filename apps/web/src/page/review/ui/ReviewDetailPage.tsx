@@ -2,10 +2,12 @@ import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import PhotoReviewFilterCheckbox from '@/widgets/review/PhotoReviewFilterCheckbox';
 import ReviewPagedView from '@/widgets/review/ReviewPagedView';
 import ReviewRating from '@/widgets/review/ReviewRating';
 
 import { fetchReviewCount } from '@/features/review/api/fetchReviewCount';
+import { fetchReviewImageCount } from '@/features/review/api/fetchReviewImageCount';
 import { getReviewsAction } from '@/features/review/api/getReviewsAction';
 
 import type { ReviewSort } from '@/entities/review/api/api.type';
@@ -29,15 +31,20 @@ const SORT_LABEL: Record<ReviewSort, string> = {
 
 export interface ReviewDetailPageProps {
   params: Promise<{ foodCourtId: string; foodId: string }>;
-  searchParams: Promise<{ sort?: ReviewSort }>;
+  searchParams: Promise<{ sort?: ReviewSort; hasImage?: string }>;
 }
 
 export default async function ReviewDetailPage({
   params,
   searchParams,
 }: ReviewDetailPageProps) {
-  const [{ foodCourtId, foodId: foodIdParam }, { sort }, isAuthenticated] =
-    await Promise.all([params, searchParams, AuthService.isAuthenticated()]);
+  const [
+    { foodCourtId, foodId: foodIdParam },
+    { sort, hasImage: hasImageParam },
+    isAuthenticated,
+  ] = await Promise.all([params, searchParams, AuthService.isAuthenticated()]);
+
+  const hasImage = hasImageParam === 'true';
 
   const foodCourt = getFoodCourtById(foodCourtId);
   if (!foodCourt) {
@@ -69,6 +76,7 @@ export default async function ReviewDetailPage({
           foodId={foodId}
           currentPath={currentPath}
           sort={sort}
+          hasImage={hasImage}
         />
       </AsyncBoundary>
 
@@ -76,7 +84,12 @@ export default async function ReviewDetailPage({
         pendingFallback={<ReviewItemListSkeleton />}
         rejectedFallback={SectionErrorFallback}
       >
-        <ReviewPagedSection type={foodCourt} foodId={foodId} sort={sort} />
+        <ReviewPagedSection
+          type={foodCourt}
+          foodId={foodId}
+          sort={sort}
+          hasImage={hasImage}
+        />
       </AsyncBoundary>
 
       <ReviewWriteButton
@@ -94,14 +107,20 @@ async function ReviewCountSection({
   foodId,
   currentPath,
   sort,
+  hasImage,
 }: {
   type: Parameters<typeof fetchReviewCount>[0];
   foodId: number;
   currentPath: string;
   sort: ReviewSort | undefined;
+  hasImage: boolean;
 }) {
-  const reviewCount = await fetchReviewCount(type, foodId);
-  const sortHref = `/review/sort?from=${encodeURIComponent(currentPath)}${sort ? `&sort=${sort}` : ''}`;
+  const [reviewCount, imageCount] = await Promise.all([
+    fetchReviewCount(type, foodId),
+    fetchReviewImageCount(type, foodId),
+  ]);
+  const fromPath = hasImage ? `${currentPath}?hasImage=true` : currentPath;
+  const sortHref = `/review/sort?from=${encodeURIComponent(fromPath)}${sort ? `&sort=${sort}` : ''}`;
 
   return (
     <>
@@ -111,7 +130,13 @@ async function ReviewCountSection({
         </h1>
       </div>
 
-      <div className='md:px-gutter flex justify-end px-4 py-2'>
+      <div className='md:px-gutter flex items-center justify-between px-4 py-2'>
+        <PhotoReviewFilterCheckbox
+          checked={hasImage}
+          count={imageCount}
+          currentPath={currentPath}
+          sort={sort}
+        />
         <Link
           href={sortHref}
           className='flex items-center gap-1 py-1 text-[13px] font-medium text-grey-500'
@@ -128,12 +153,20 @@ async function ReviewPagedSection({
   type,
   foodId,
   sort,
+  hasImage,
 }: {
   type: Parameters<typeof getReviewsAction>[0];
   foodId: number;
   sort: ReviewSort | undefined;
+  hasImage: boolean;
 }) {
-  const initialReviews = await getReviewsAction(type, foodId, 0, sort);
+  const initialReviews = await getReviewsAction(
+    type,
+    foodId,
+    0,
+    sort,
+    hasImage || undefined,
+  );
 
   return (
     <ReviewPagedView
@@ -141,6 +174,7 @@ async function ReviewPagedSection({
       foodId={foodId}
       initialData={initialReviews}
       sort={sort}
+      hasImage={hasImage || undefined}
     />
   );
 }
