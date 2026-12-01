@@ -30,6 +30,9 @@ jest.mock('swr', () => ({
   ...jest.requireActual('swr'),
   useSWRConfig: () => ({ mutate: jest.fn() }),
 }));
+jest.mock('@/features/auth/model/useIsAuthenticated', () => ({
+  useAuth: () => ({ isAuthenticated: true, isLoading: false }),
+}));
 jest.mock('@/features/review/api/submitReview');
 jest.mock('@/features/review/api/uploadReviewImages');
 jest.mock('@/shared/utils/version');
