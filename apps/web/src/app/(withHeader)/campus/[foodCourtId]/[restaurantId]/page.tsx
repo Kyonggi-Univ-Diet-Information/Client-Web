@@ -1,6 +1,5 @@
 
-
-import { CampusRestaurantPage, CampusFoodCourtPage } from '@/page/campus';
+import { CampusFoodCourtPage, CampusRestaurantPage } from '@/page/campus';
 
 import type { CampusMenuSort, CategoryMenuResponse } from '@/entities/campus/api/api.type';
 
