@@ -1,4 +1,3 @@
-import { AnimatedCard } from '@kiryong/design-system';
 import { ChevronRight, Star } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -19,6 +18,10 @@ import { AuthService } from '@/shared/lib/auth';
 import { AsyncBoundary, Loader, SectionErrorFallback } from '@/shared/ui';
 
 import RecordRecentMenu from './RecordRecentMenu';
+import {
+  ReviewCountSectionSkeleton,
+  ReviewPreviewCarouselSkeleton,
+} from './ReviewPageSkeleton';
 import ReviewWriteButton from './ReviewWriteButton';
 
 export interface ReviewPageProps {
@@ -55,8 +58,7 @@ export default async function ReviewPage({
         name={menuDetail.name}
         subRestaurant={menuDetail.subRestaurant}
       />
-      <AnimatedCard index={0}>
-        <div className='flex flex-col'>
+      <div className='flex flex-col'>
           <CampusMenuImage
             foodCourt={foodCourt}
             menuId={foodId}
@@ -105,7 +107,7 @@ export default async function ReviewPage({
           <div className='border-grey-100 mt-5 border-t-6' />
 
           <AsyncBoundary
-            pendingFallback={<Loader />}
+            pendingFallback={<ReviewCountSectionSkeleton />}
             rejectedFallback={SectionErrorFallback}
           >
             <ReviewCountSection
@@ -117,7 +119,7 @@ export default async function ReviewPage({
           </AsyncBoundary>
 
           <AsyncBoundary
-            pendingFallback={<Loader />}
+            pendingFallback={<ReviewPreviewCarouselSkeleton />}
             rejectedFallback={SectionErrorFallback}
           >
             <ReviewPreviewSection
@@ -128,7 +130,6 @@ export default async function ReviewPage({
             />
           </AsyncBoundary>
         </div>
-      </AnimatedCard>
 
       <Suspense fallback={<Loader />}>
         {foodCourt === FOOD_COURT.KYONGSUL && (
