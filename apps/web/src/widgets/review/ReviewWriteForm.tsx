@@ -1,6 +1,6 @@
 'use client';
 
-import { BottomSheet, snackbar } from '@kiryong/design-system';
+import { Dialog, snackbar } from '@kiryong/design-system';
 import { XIcon } from 'lucide-react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -342,12 +342,16 @@ export default function ReviewWriteForm({
         </div>
       </form>
 
-      {showLoginDialog && (
-        <LoginDialog
-          returnHref={loginReturnHref}
-          onClose={() => setShowLoginDialog(false)}
-        />
-      )}
+      <Dialog
+        open={showLoginDialog}
+        title='로그인이 필요해요'
+        description='작성한 내용은 로그인 후에도 그대로 유지돼요.'
+        confirmText='로그인하기'
+        onClose={() => setShowLoginDialog(false)}
+        onConfirm={() => {
+          window.location.href = `/auth/login?returnUrl=${encodeURIComponent(loginReturnHref)}`;
+        }}
+      />
     </FormProvider>
   );
 }
@@ -574,40 +578,3 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
   );
 }
 
-function LoginDialog({
-  returnHref,
-  onClose,
-}: {
-  returnHref: string;
-  onClose: () => void;
-}) {
-  return (
-    <BottomSheet onClose={onClose}>
-      <div className='flex flex-col gap-5 px-5 pt-5 pb-[calc(24px+var(--safe-area-bottom))]'>
-        <div className='flex flex-col gap-2'>
-          <p className='text-xl font-semibold text-grey-900'>로그인이 필요해요</p>
-          <p className='text-sm text-grey-500'>
-            리뷰를 등록하려면 로그인이 필요해요.
-            <br />
-            작성한 내용은 로그인 후에도 그대로 유지돼요.
-          </p>
-        </div>
-        <div className='flex flex-col gap-2'>
-          <a
-            href={`/auth/login?returnUrl=${encodeURIComponent(returnHref)}`}
-            className='flex h-[46px] w-full items-center justify-center rounded-lg bg-[#25251f] text-base font-semibold text-white'
-          >
-            로그인하기
-          </a>
-          <button
-            type='button'
-            onClick={onClose}
-            className='flex h-[46px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#e5e7eb] text-base font-semibold text-[#333]'
-          >
-            취소
-          </button>
-        </div>
-      </div>
-    </BottomSheet>
-  );
-}
