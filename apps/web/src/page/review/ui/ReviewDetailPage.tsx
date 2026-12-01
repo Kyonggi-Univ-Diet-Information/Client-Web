@@ -12,8 +12,13 @@ import type { ReviewSort } from '@/entities/review/api/api.type';
 
 import { getFoodCourtById } from '@/shared/api';
 import { AuthService } from '@/shared/lib/auth';
-import { AsyncBoundary, Loader, SectionErrorFallback } from '@/shared/ui';
+import { AsyncBoundary, SectionErrorFallback } from '@/shared/ui';
 
+import {
+  ReviewDetailCountSectionSkeleton,
+  ReviewItemListSkeleton,
+  ReviewRatingSkeleton,
+} from './ReviewDetailPageSkeleton';
 import ReviewWriteButton from './ReviewWriteButton';
 
 const SORT_LABEL: Record<ReviewSort, string> = {
@@ -49,14 +54,14 @@ export default async function ReviewDetailPage({
   return (
     <div className='flex flex-col pb-28'>
       <AsyncBoundary
-        pendingFallback={<Loader />}
+        pendingFallback={<ReviewRatingSkeleton />}
         rejectedFallback={SectionErrorFallback}
       >
         <ReviewRating type={foodCourt} foodId={foodId} />
       </AsyncBoundary>
 
       <AsyncBoundary
-        pendingFallback={<Loader />}
+        pendingFallback={<ReviewDetailCountSectionSkeleton />}
         rejectedFallback={SectionErrorFallback}
       >
         <ReviewCountSection
@@ -68,7 +73,7 @@ export default async function ReviewDetailPage({
       </AsyncBoundary>
 
       <AsyncBoundary
-        pendingFallback={<Loader />}
+        pendingFallback={<ReviewItemListSkeleton />}
         rejectedFallback={SectionErrorFallback}
       >
         <ReviewPagedSection type={foodCourt} foodId={foodId} sort={sort} />
