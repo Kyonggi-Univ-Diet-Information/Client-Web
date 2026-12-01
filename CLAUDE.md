@@ -42,11 +42,10 @@ pnpm test -- --testPathPattern="ReviewItem"
 ```
 apps/
   web/          # Main Next.js 15 app (App Router) — primary focus
-  mobile/       # Expo React Native app
   land/         # SolidJS landing page
-  web-legacy/   # Legacy React Router version (reference only)
 packages/
-  config/       # Shared ESLint and TypeScript configs
+  config/       # @kiryong/config — shared ESLint and TypeScript configs
+  design-system/ # @kiryong/design-system — UI component library + Storybook
 ```
 
 ## Web App Architecture (Feature Sliced Design)
@@ -55,62 +54,80 @@ The web app (`apps/web/src/`) strictly follows **FSD (Feature Sliced Design)**. 
 
 | Layer | Path | Purpose |
 |---|---|---|
-| `app/` | Next.js App Router | Routes, layouts, providers, API routes |
-| `page/` | `src/page/` | Page-level components with business logic |
-| `components/` | `src/components/` | Reusable UI components |
-| `api/` | `src/api/` | Data fetching functions (no hooks) |
-| `model/` | `src/model/` | Hooks, business logic, utilities |
-| `constants/` | `src/constants/` | Static data |
-| `types/` | `src/types/` | TypeScript type definitions |
+| `app/` | Next.js App Router | Routes, layouts, global styles, API routes |
+| `page/` | `src/page/` | Page-level components (FSD "pages" layer, renamed to avoid Next.js conflict) |
+| `widgets/` | `src/widgets/` | Composite components assembling features/entities |
+| `features/` | `src/features/` | Feature slices — each has `api/`, `model/`, `ui/` |
+| `entities/` | `src/entities/` | Domain entity models and UI |
+| `shared/` | `src/shared/` | Shared infra — HTTP client, query keys, UI primitives, utils |
+
+Layer rule: `app → page → widgets → features → entities → shared`
+
+Cross-slice rules (enforced by ESLint):
+- `features/{slice}` can only be imported from `page/`, `widgets/`, or the same slice
+- `widgets/{slice}` cannot import another `widgets/{slice}`
+- `entities/{slice}` cannot import another `entities/{slice}`
 
 ### Directory Structure
 
 ```
 src/
-├── api/
-│   ├── auth/       # OAuth login/refresh
-│   ├── campus/     # Campus menu fetching
-│   ├── config/     # Http client, endpoints, base types
-│   ├── dorm/       # Dormitory menu fetching
-│   ├── review/     # Review fetch + server actions
-│   ├── search/     # Menu search
-│   └── user/       # Member info, revoke
 ├── app/
-│   ├── (withHeader)/   # Routes with header+nav (campus, review, search, user)
-│   ├── (withoutHeader)/ # Full-screen routes (auth, entry, maintenance)
-│   ├── _layout/    # Header, BottomNavBar
-│   ├── _providers/ # ErrorProvider, SwrProvider
-│   └── api/        # BFF proxy, auth callbacks, purge-dorm
-├── components/
-│   ├── auth/
-│   ├── campus/
-│   ├── common/
-│   ├── dorm/
-│   └── review/
-├── constants/
-│   └── campus/     # Menu and restaurant static data
-├── model/
-│   ├── auth/       # Auth hooks (useIsAuthenticated, useSocialLogin)
-│   ├── campus/     # Campus tab utilities (getCampusMainTabs)
-│   ├── common/     # Shared infra: queryKey, serverAction, date, auth service
-│   ├── dorm/       # Dorm date/time utilities
-│   ├── review/     # Cache invalidation, review action hooks
-│   └── search/     # Search constants (FOOD_TYPE, SORTING_TYPE)
+│   ├── (withHeader)/          # Routes with header + bottom nav
+│   │   ├── @modal/            # Parallel route — modal overlays (campus, review, search)
+│   │   ├── campus/
+│   │   ├── review/
+│   │   ├── search/
+│   │   └── user/
+│   ├── (withoutHeader)/       # Full-screen routes
+│   │   ├── auth/
+│   │   ├── entry/
+│   │   ├── maintenance/
+│   │   └── review/
+│   ├── _styles/               # Global CSS
+│   ├── api/                   # BFF proxy, auth callbacks, purge-dorm
+│   └── layout.tsx
 ├── page/
 │   ├── campus/
 │   ├── dorm/
 │   ├── entry/
 │   ├── home/
 │   ├── review/
-│   ├── search/     # UI components only (api/model moved to src/api, src/model)
-│   └── user/       # UI components only (api moved to src/api/user)
-└── types/
+│   ├── search/
+│   └── user/
+├── widgets/
+│   ├── layout/                # Header, BottomNavBar
+│   ├── providers/             # ErrorProvider, SwrProvider
+│   ├── campus/
+│   ├── dorm/
+│   ├── review/
+│   └── search/
+├── features/
+│   ├── auth/                  # OAuth login, useIsAuthenticated
+│   ├── campus/
+│   ├── dorm/
+│   ├── review/
+│   ├── search/
+│   └── user/
+├── entities/
+│   ├── campus/
+│   ├── dorm/
+│   ├── review/
+│   └── search/
+└── shared/
+    ├── api/                   # Http client, endpoints, query keys, base types
+    ├── constants/
+    ├── lib/
+    ├── types/
+    ├── ui/                    # UI primitives (shadcn-style)
+    └── utils/
 ```
 
 ### Routing
 
-- **`(withHeader)`** layout group — pages rendered with top header + bottom nav (campus, user, search, review)
-- **`(withoutHeader)`** layout group — full-screen pages (auth, entry, maintenance)
+- **`(withHeader)`** layout group — pages rendered with top header + bottom nav
+- **`(withoutHeader)`** layout group — full-screen pages
+- **`@modal`** parallel route — modal overlays within the `(withHeader)` group
 - Dynamic segments: `[foodCourtId]`, `[restaurantId]`, `[categoryKey]`, `[day]`
 - Campus food court pages use `generateStaticParams()` for pre-rendering
 
@@ -118,15 +135,12 @@ src/
 
 - **Server components**: `fetch()` with Next.js cache tags (`next.tags` + `revalidate`) for ISR
 - **Client components**: SWR for client-side data fetching
-- **HTTP client**: Custom `Http` class in `src/api/config/api-handlers.ts`
+- **HTTP client**: Custom `Http` class in `src/shared/api/api-handlers.ts`
   - `Http.get/post/del` — goes through BFF route (`/api/bff/*`)
   - `Http.getDirect/postDirect` — calls external API directly (build-time / auth only)
   - 401 responses trigger auto-redirect to login
-- **Query keys**: `queryKey` factory in `src/model/common/queryKey.ts` — shared between SWR and Next.js cache tags
-  - Tag format: array → colon-joined string (e.g., `['reviews', 'campus', '1']` → `'reviews:campus:1'`)
-  - Domains: `authKeys`, `reviewKeys`, `memberKeys`, `menuKeys`
-- **Cache invalidation**: `revalidateReviewCache()` in `src/model/review/` invalidates both SWR and Next.js caches simultaneously
-- **Server actions**: all in `src/api/review/` — use `runServerAction()` wrapper from `src/model/common/serverAction.ts`
+- **Query keys**: factory in `src/shared/api/api-keys.ts` — shared between SWR and Next.js cache tags
+- **Server actions**: in each `features/{slice}/api/` — use `runServerAction()` from `src/shared`
 
 ### State Management
 
@@ -138,7 +152,7 @@ src/
 - OAuth providers: Kakao, Google, Apple
 - Flow: social login code → `/api/bff/auth/*` → token cookies set
 - Cookie handling is automatic in SSR context
-- Key hooks: `useIsAuthenticated`, `useSocialLogin` in `src/model/auth/`
+- Key hooks in `src/features/auth/model/`
 
 ## ESLint Import Order (enforced)
 
@@ -149,11 +163,10 @@ Imports must be ordered in groups with blank lines between each group:
 3. Internal path aliases in this order:
    - `@/app/**`
    - `@/page/**`
-   - `@/components/**`
-   - `@/api/**`
-   - `@/model/**`
-   - `@/constants/**`
-   - `@/types/**`
+   - `@/widgets/**`
+   - `@/features/**`
+   - `@/entities/**`
+   - `@/shared/**`
 4. Relative imports
 
 Alphabetical ordering is required within each group. Run `pnpm lint:fix` to auto-fix.
@@ -165,7 +178,6 @@ Alphabetical ordering is required within each group. Run `pnpm lint:fix` to auto
 - **Component marking**: Client components require `'use client'`; server components are async
 - **Animations**: Use `motion` (Framer Motion equivalent)
 - **Accessible primitives**: Radix UI for interactive components
-- **Commit style**: Conventional commits — `feat:`, `fix:`, `refactor:`, `style:`, `ci:`
 
 ## Tech Stack
 
