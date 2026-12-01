@@ -12,6 +12,7 @@ export default function CampusFoodCourtGrid({
       {campusFoodCourts.map(campusFoodCourt => (
         <div
           key={campusFoodCourt.href}
+          // eslint-disable-next-line tailwindcss/no-arbitrary-value
           className='flex flex-col gap-3 rounded-[16px] bg-white p-4'
         >
           <span className='px-1 text-base font-semibold text-grey-900'>

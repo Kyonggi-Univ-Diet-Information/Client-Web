@@ -137,6 +137,7 @@ function UserRevokeReasonStep({
                 key={reason.type}
                 onClick={() => setSelectedReasonType(reason.type)}
                 className={cn(
+                  // eslint-disable-next-line tailwindcss/no-arbitrary-value
                   'w-full rounded-xl border p-4 text-left text-sm transition-all active:scale-[0.98]',
                   selectedReasonType === reason.type
                     ? 'border-primary-500 bg-primary-500/5 text-primary-500 font-semibold'
@@ -169,7 +170,7 @@ function UserRevokeConfirmStep() {
           <li>계정 정보는 즉시 파기되며 복구할 수 없습니다.</li>
         </ul>
       </div>
-      <p className='px-1 text-[15px] text-grey-600'>정말로 탈퇴하시겠습니까?</p>
+      <p className='px-1 text-body text-grey-600'>정말로 탈퇴하시겠습니까?</p>
     </div>
   );
 }

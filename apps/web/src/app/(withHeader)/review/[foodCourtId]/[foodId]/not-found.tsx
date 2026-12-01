@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
+    // eslint-disable-next-line tailwindcss/no-arbitrary-value
     <div className='flex min-h-[60vh] flex-col items-center justify-center gap-4'>
       <Title>페이지를 찾을 수 없어요</Title>
       <p className='text-grey-600'>

@@ -41,27 +41,29 @@ export default async function HomePage() {
 
   return (
     <PageContainer className='gap-0 bg-grey-100 p-0 lg:px-0'>
-      <div className='lg:px-gutter flex flex-1 flex-col lg:mx-auto lg:grid lg:w-full lg:max-w-[1180px] lg:grid-cols-3 lg:content-start lg:gap-x-4 lg:gap-y-6 lg:pt-[calc(6rem+var(--safe-area-top))] lg:pb-16'>
-        <Section className='md:px-gutter px-4 pt-[calc(5rem+var(--safe-area-top))] lg:col-span-3 lg:p-0'>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+      <div className='lg:px-gutter flex flex-1 flex-col lg:mx-auto lg:grid lg:w-full lg:max-w-[1180px] lg:grid-cols-3 lg:content-start lg:gap-x-4 lg:gap-y-6 lg:pt-safe-6rem lg:pb-16'>
+        <Section className='md:px-gutter px-4 pt-safe-5rem lg:col-span-3 lg:p-0'>
           <div className='lg:hidden'>
             <CampusFoodCourtSwitcher campusFoodCourts={CampusFoodCourts} />
           </div>
           <div className='hidden lg:flex lg:flex-col lg:gap-3'>
-            <h2 className='px-1 text-lg leading-[26px] font-semibold tracking-[-0.36px] text-grey-900'>
+            <h2 className='px-1 text-lg leading-26 font-semibold tracking-tight-5 text-grey-900'>
               교내 식당
             </h2>
             <CampusFoodCourtGrid campusFoodCourts={CampusFoodCourts} />
           </div>
         </Section>
-        <Section className='md:px-gutter p-4 lg:sticky lg:top-[calc(5rem+var(--safe-area-top))] lg:col-start-3 lg:row-start-2 lg:p-0'>
+        <Section className='md:px-gutter p-4 lg:sticky lg:top-safe-5rem lg:col-start-3 lg:row-start-2 lg:p-0'>
           <ReviewLinkButton />
           <GoogleAdSlot
             slotId={process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT_ID}
           />
         </Section>
-        <div className='flex flex-1 flex-col bg-white pb-[calc(5rem+var(--safe-area-bottom))] lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:overflow-hidden lg:rounded-2xl lg:pb-6'>
+        <div className='flex flex-1 flex-col bg-white pb-safe-5rem lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:overflow-hidden lg:rounded-2xl lg:pb-6'>
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
           <header className='md:px-gutter pt-[18px] pr-5 pb-3.5 pl-6 lg:px-6'>
-            <h2 className='text-lg leading-[26px] font-semibold tracking-[-0.36px] text-grey-900'>
+            <h2 className='text-lg leading-26 font-semibold tracking-tight-5 text-grey-900'>
               이번주 기숙사 메뉴
             </h2>
           </header>
@@ -80,13 +82,14 @@ function ReviewLinkButton() {
       <AnimatedCard index={0} animationType='spring'>
         <div className='flex items-center gap-3'>
           <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-grey-50'>
-            <ChatIcon className='text-primary-500 size-[26px] opacity-80' />
+            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+          <ChatIcon className='text-primary-500 size-[26px] opacity-80' />
           </div>
           <div className='flex flex-col'>
             <span className='text-base font-semibold text-grey-900'>
               식사 후기 남기기
             </span>
-            <span className='text-[13px] text-grey-600'>
+            <span className='text-body-sm text-grey-600'>
               최근 본 메뉴에서 골라보세요
             </span>
           </div>

@@ -27,7 +27,7 @@ export default async function ReviewWritePage({
   const menuDetail = await fetchCampusMenuDetail(foodCourt, foodId);
 
   return (
-    <div className='mx-auto flex h-dvh w-full max-w-md flex-col overflow-hidden bg-[#fefefe]'>
+    <div className='mx-auto flex h-dvh w-full max-w-md flex-col overflow-hidden bg-white'>
       <ReviewWriteHeader />
       <ReviewWriteForm
         foodCourt={foodCourt}
@@ -38,6 +38,7 @@ export default async function ReviewWritePage({
           <CampusMenuImage
             foodCourt={foodCourt}
             menuId={foodId}
+            // eslint-disable-next-line tailwindcss/no-arbitrary-value
             className='h-[94px] w-[90px] shrink-0 rounded-none'
             sizes='90px'
           />

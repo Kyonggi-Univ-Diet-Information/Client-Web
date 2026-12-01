@@ -32,6 +32,7 @@ export default async function SearchResult({
 
   if (!results || results.length === 0) {
     return (
+      // eslint-disable-next-line tailwindcss/no-arbitrary-value
       <div className='flex h-[300px] w-full items-center justify-center text-center text-grey-600'>
         해당 조건에 대한 검색 결과가 없습니다.
       </div>
@@ -48,6 +49,7 @@ export default async function SearchResult({
         totalCount={results.length}
         sortHref={sortHref}
         sortLabel={SORTING_TYPE_NAME[sort]}
+        // eslint-disable-next-line tailwindcss/no-arbitrary-value
         className='h-[46px]'
       />
       <div className='flex flex-col md:grid md:grid-cols-2 md:gap-4'>

@@ -14,7 +14,9 @@ export default function EntryLogoSection() {
           whileTap={{ scale: 0.95 }}
           className='relative mb-8 cursor-pointer'
         >
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
           <div className='bg-primary-500/10 absolute inset-0 -m-6 rounded-[48px] blur-2xl' />
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
           <div className='bg-primary-500 size-26 flex shrink-0 items-center justify-center rounded-[32px] shadow-2xl shadow-orange-200'>
             <span className='font-gyeonggiTitleBold text-4xl text-white'>기밥</span>
           </div>

@@ -19,6 +19,7 @@ export default function CampusFoodCourtSwitcher({
     ) ?? campusFoodCourts[0];
 
   return (
+    // eslint-disable-next-line tailwindcss/no-arbitrary-value
     <div className='flex flex-col gap-4 rounded-[16px] bg-white p-4'>
       <SegmentedControl
         options={campusFoodCourts.map(campusFoodCourt => ({

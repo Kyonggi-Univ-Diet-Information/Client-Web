@@ -66,7 +66,7 @@ function KakaoLoginButton() {
     <LoginButton
       iconSrc='/icons/icon-kakao.svg'
       iconAlt='kakao'
-      className='bg-[#FEE500] text-grey-900 hover:bg-[#e8d102]'
+      className='bg-kakao text-grey-900 hover:bg-kakao-hover'
       iconClassName='mr-2'
       onClick={login}
     >
@@ -122,10 +122,8 @@ function LoginButtonL({
   return (
     <Button
       onClick={onClick}
-      className={cn(
-        'h-[52px] w-full gap-2.5 rounded-lg px-5 text-base leading-6 font-semibold text-[#1a1a1a] transition-all active:scale-[0.98]',
-        className,
-      )}
+      // eslint-disable-next-line tailwindcss/no-arbitrary-value -- h-[52px] active:scale-[0.98]
+      className={cn('h-[52px] w-full gap-2.5 rounded-lg px-5 text-base leading-6 font-semibold text-grey-900 transition-all active:scale-[0.98]', className)}
     >
       {icon}
       {children}
@@ -139,7 +137,7 @@ function KakaoLoginButtonL() {
   return (
     <LoginButtonL
       onClick={login}
-      className='bg-[#fde500] hover:bg-[#e8d102]'
+      className='bg-kakao hover:bg-kakao-hover'
       icon={
         <Image src='/icons/icon-kakao-talk.svg' alt='' width={20} height={20} />
       }
@@ -162,6 +160,7 @@ function AppleLoginButtonL() {
           alt=''
           width={28}
           height={28}
+          // eslint-disable-next-line tailwindcss/no-arbitrary-value
           className='mt-[3px] scale-150'
         />
       }
@@ -177,7 +176,7 @@ function GoogleLoginButtonL() {
   return (
     <LoginButtonL
       onClick={login}
-      className='border border-[#e4e6ea] bg-white hover:bg-grey-50'
+      className='border border-grey-200 bg-white hover:bg-grey-50'
       icon={
         <Image
           src='/icons/icon-google-logo.svg'

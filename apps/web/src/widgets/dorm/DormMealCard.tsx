@@ -81,7 +81,7 @@ export default function DormMealCard({
 function ServingStatusBadge({ status }: { status: ServingStatus }) {
   return (
     <span
-      className={`rounded-lg px-3 py-1.5 text-xs leading-[18px] font-medium tracking-[-0.2px] ${SERVING_STATUS_CLASS[status]}`}
+      className={`rounded-lg px-3 py-1.5 text-xs leading-18 font-medium tracking-tight-1 ${SERVING_STATUS_CLASS[status]}`}
     >
       {status}
     </span>

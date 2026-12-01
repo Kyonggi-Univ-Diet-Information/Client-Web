@@ -56,6 +56,7 @@ export default function CampusMenuImage({
   return (
     <div
       className={cn(
+        // eslint-disable-next-line tailwindcss/no-arbitrary-value
         'relative h-[100px] w-[100px] overflow-hidden rounded-xl focus:outline-none',
         className,
       )}

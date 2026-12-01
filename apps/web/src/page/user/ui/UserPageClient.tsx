@@ -97,11 +97,13 @@ export default function UserPageClient({
           {userInfo.email}
         </p>
       </div>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='md:px-gutter border-grey-200 flex gap-2.5 border-t bg-white px-5 pt-[18px] pb-6'>
         {stats.map(stat => (
           <Link
             key={stat.href}
             href={stat.href}
+            // eslint-disable-next-line tailwindcss/no-arbitrary-value
             className='flex w-[110px] flex-col gap-0.5'
           >
             <span className='text-grey-900 text-sm font-semibold'>
@@ -113,6 +115,7 @@ export default function UserPageClient({
           </Link>
         ))}
       </div>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='md:mx-gutter mx-4 mt-3.5 flex flex-col rounded-[14px] bg-white py-2'>
         <p className='text-grey-900 px-3.5 py-1.5 text-sm font-semibold'>
           고객지원

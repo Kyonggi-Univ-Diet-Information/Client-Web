@@ -39,6 +39,7 @@ export default function HeaderSearchOverlay({
 
   // 헤더가 fixed·z-50 스태킹 컨텍스트라 내부에 그리면 BottomNavBar(z-50) 아래로 깔려요
   return createPortal(
+    // eslint-disable-next-line tailwindcss/no-arbitrary-value
     <div className='fixed inset-0 z-[60]'>
       <button
         type='button'
@@ -68,7 +69,7 @@ export default function HeaderSearchOverlay({
 
         {recentSearches.length > 0 && (
           <div className='flex flex-col'>
-            <p className='md:px-gutter px-6 py-2.5 text-[13px] font-semibold text-grey-500'>
+            <p className='md:px-gutter px-6 py-2.5 text-body-sm font-semibold text-grey-500'>
               최근 검색어
             </p>
             <div className='md:px-gutter flex flex-wrap gap-2 px-5'>
@@ -80,7 +81,7 @@ export default function HeaderSearchOverlay({
                   <button
                     type='button'
                     onClick={() => search(term)}
-                    className='text-[13px] font-medium text-grey-900'
+                    className='text-body-sm font-medium text-grey-900'
                   >
                     {term}
                   </button>

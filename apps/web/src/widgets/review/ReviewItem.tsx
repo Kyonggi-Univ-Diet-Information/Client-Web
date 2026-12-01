@@ -65,6 +65,7 @@ export default function ReviewItem({
                 alt=''
                 width={24}
                 height={21}
+                // eslint-disable-next-line tailwindcss/no-arbitrary-value
                 className='h-[21px] w-[24px] object-contain'
               />
             </AvatarFallback>
@@ -101,7 +102,8 @@ export default function ReviewItem({
               ))}
             </div>
             {isBest && (
-              <span className='border-primary-500 text-primary-500 rounded-[2px] border-[0.4px] bg-white px-1 py-0.5 text-xs font-medium tracking-[-0.72px]'>
+              // eslint-disable-next-line tailwindcss/no-arbitrary-value
+              <span className='border-primary-500 text-primary-500 rounded-[2px] border-[0.4px] bg-white px-1 py-0.5 text-xs font-medium tracking-tight-8'>
                 BEST 리뷰
               </span>
             )}
@@ -113,6 +115,7 @@ export default function ReviewItem({
         {images && images.length > 0 && (
           <ul className='md:-mr-gutter mt-1 -mr-4 flex gap-0.5 overflow-x-auto rounded-l-lg [scrollbar-width:none]'>
             {images.map(({ id, url }, i) => (
+              // eslint-disable-next-line tailwindcss/no-arbitrary-value
               <li key={id} className='border-grey-100 size-[154px] shrink-0'>
                 {/* S3 presigned URL이 10분 뒤 만료돼서 next/image 캐시를 쓰면 깨져요 */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -129,7 +132,7 @@ export default function ReviewItem({
           keywords={{ saltLevel, spicyLevel, portionLevel, valueLevel }}
           className='pt-1.5 pb-1'
         />
-        <p className='text-sm leading-[21px] font-medium break-words whitespace-pre-wrap text-[#191919]'>
+        <p className='text-sm leading-21 font-medium break-words whitespace-pre-wrap text-grey-900'>
           {content}
         </p>
       </div>

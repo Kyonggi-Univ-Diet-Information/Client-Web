@@ -34,7 +34,7 @@ export default function CampusFoodCourtCard({
       </div>
       <div className='mt-1 flex items-center gap-1'>
         <span className='size-1.5 rounded-full bg-primary-500' />
-        <span className='text-[13px] font-medium text-grey-600'>
+        <span className='text-body-sm font-medium text-grey-600'>
           {isOpen ? '운영중' : '운영종료'}
         </span>
       </div>
@@ -44,14 +44,14 @@ export default function CampusFoodCourtCard({
             <CalendarIcon className='size-4 text-grey-900' />
             <span className='text-sm font-medium text-grey-900'>평일 운영</span>
           </div>
-          <span className='text-[13px] text-grey-900'>{operatingHours}</span>
+          <span className='text-body-sm text-grey-900'>{operatingHours}</span>
         </div>
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-1.5'>
             <ClockIcon className='size-4 text-grey-900' />
             <span className='text-sm font-medium text-grey-900'>주문 마감</span>
           </div>
-          <span className='text-[13px] text-grey-900'>{orderDeadline}</span>
+          <span className='text-body-sm text-grey-900'>{orderDeadline}</span>
         </div>
       </div>
     </Link>

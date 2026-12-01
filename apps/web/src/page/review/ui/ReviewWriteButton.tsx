@@ -45,7 +45,7 @@ export default function ReviewWriteButton({
   });
 
   return (
-    <div className='pointer-events-none fixed bottom-[calc(3rem+var(--safe-area-bottom))] left-1/2 z-40 flex w-full max-w-md -translate-x-1/2 justify-center px-6'>
+    <div className='pointer-events-none fixed bottom-safe-3rem left-1/2 z-40 flex w-full max-w-md -translate-x-1/2 justify-center px-6'>
       <Link
         href={withReviewReferrer(
           `/review/${foodCourtId}/${foodId}/write`,
@@ -64,7 +64,7 @@ export default function ReviewWriteButton({
         <div ref={ctaRef}>
           <Button className='bg-grey-900 hover:bg-grey-900 flex h-11 items-center gap-2 rounded-full px-4! text-white shadow-lg transition-all active:scale-95'>
             <PencilIcon size={16} />
-            <span className='text-[13px] font-semibold'>리뷰 작성</span>
+            <span className='text-body-sm font-semibold'>리뷰 작성</span>
           </Button>
         </div>
       </Link>

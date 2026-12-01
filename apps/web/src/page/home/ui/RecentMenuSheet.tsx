@@ -51,6 +51,7 @@ export default function RecentMenuSheet({
               `/review/${FOOD_COURT_ID[menu.foodCourt]}/${menu.foodId}/write`,
               'home_recent',
             )}
+            // eslint-disable-next-line tailwindcss/no-arbitrary-value
             className='flex h-[76px] items-center gap-3 border-t border-grey-100 px-5 active:bg-grey-50'
           >
             <CampusMenuImage
@@ -60,7 +61,7 @@ export default function RecentMenuSheet({
               sizes='48px'
             />
             <div className='flex min-w-0 flex-1 flex-col gap-0.5'>
-              <span className='flex items-center text-[13px] text-grey-500'>
+              <span className='flex items-center text-body-sm text-grey-500'>
                 {FOOD_COURT_NAME[menu.foodCourt]}
                 {menu.subRestaurant && (
                   <>
@@ -78,7 +79,7 @@ export default function RecentMenuSheet({
         ))}
       </div>
 
-      <div className='mt-4 border-t border-grey-100 pt-4 text-center text-[13px] text-grey-500'>
+      <div className='mt-4 border-t border-grey-100 pt-4 text-center text-body-sm text-grey-500'>
         찾는 메뉴가 없나요?{' '}
         <Link href={campusHref} className='text-primary-500 font-medium underline'>
           다른 메뉴 찾기

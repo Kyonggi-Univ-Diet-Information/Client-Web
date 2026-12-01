@@ -62,6 +62,7 @@ export default async function ReviewPage({
           <CampusMenuImage
             foodCourt={foodCourt}
             menuId={foodId}
+            // eslint-disable-next-line tailwindcss/no-arbitrary-value
             className='h-[380px] w-full rounded-none'
             sizes='100vw'
           />
@@ -72,6 +73,7 @@ export default async function ReviewPage({
                 {menuDetail.name}
               </h1>
               {menuDetail.averageRating != null && (
+                // eslint-disable-next-line tailwindcss/no-arbitrary-value
                 <div className='flex items-center gap-[1px]'>
                   {Array.from({ length: 5 }).map((_, index) => (
                     <Star

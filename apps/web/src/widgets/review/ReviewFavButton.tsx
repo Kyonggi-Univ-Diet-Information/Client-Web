@@ -94,7 +94,7 @@ export default function ReviewLikeButton({
       variant='ghost'
       size='sm'
       onClick={handleLikeToggle}
-      className='gap-1.5 rounded-md border border-[#ecedee] bg-white px-2.5 transition-all hover:bg-grey-50 active:scale-95'
+      className='gap-1.5 rounded-md border border-grey-200 bg-white px-2.5 transition-all hover:bg-grey-50 active:scale-95'
     >
       <motion.div
         animate={
@@ -106,13 +106,13 @@ export default function ReviewLikeButton({
       </motion.div>
       <span
         className={cn(
-          'text-[13px] font-medium',
-          optimisticState.isLiked ? 'text-[#191919]' : 'text-[#767676]',
+          'text-body-sm font-medium',
+          optimisticState.isLiked ? 'text-grey-900' : 'text-grey-500',
         )}
       >
         도움돼요
       </span>
-      <span className='text-[13px] font-medium tabular-nums text-[#191919]'>
+      <span className='text-body-sm font-medium tabular-nums text-grey-900'>
         {optimisticState.likedCount}
       </span>
     </Button>

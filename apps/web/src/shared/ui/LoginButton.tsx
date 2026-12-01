@@ -24,10 +24,8 @@ export default function LoginButton({
 }: LoginButtonProps) {
   return (
     <Button
-      className={cn(
-        'h-14 w-full rounded-2xl border-none text-base font-semibold transition-all active:scale-[0.98]',
-        className,
-      )}
+      // eslint-disable-next-line tailwindcss/no-arbitrary-value -- active:scale-[0.98]
+      className={cn('h-14 w-full rounded-2xl border-none text-base font-semibold transition-all active:scale-[0.98]', className)}
       onClick={onClick}
     >
       <Image

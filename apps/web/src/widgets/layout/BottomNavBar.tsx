@@ -23,6 +23,7 @@ export default function BottomNavBar() {
 
   // 구버전 iOS 앱은 네이티브 SafeAreaView가 하단 inset을 일부 상쇄해서(paddingBottom -24) 최소 24px을 직접 확보해요
   return (
+    // eslint-disable-next-line tailwindcss/no-arbitrary-value
     <div className='fixed bottom-0 z-50 grid lg:hidden w-full grid-cols-4 items-center justify-items-center border-t border-grey-50 bg-white/70 px-[23px] pb-(--safe-area-bottom) backdrop-blur-md [html[data-native-inset=ios]_&]:pb-6'>
       {NAV_ITEMS.map(item => {
         const isActive = isNavItemActive(pathname, item.href);

@@ -47,7 +47,8 @@ export default async function SearchPage({
         key={`${q}-${restaurantType}-${sort}`}
         fallback={
           <>
-            <div className='h-[46px]' />
+            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+          <div className='h-[46px]' />
             <SearchSkeleton />
             <SearchSkeleton />
             <SearchSkeleton />

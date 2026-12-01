@@ -28,6 +28,7 @@ export default async function CampusMenuSet({
       <div className='flex flex-col gap-2.5'>
         {setMenus.map(setMenu => (
           <div
+            // eslint-disable-next-line tailwindcss/no-arbitrary-value
             className='flex items-start flex-col gap-1.5 p-4 border border-grey-100 rounded-[8px]'
             key={setMenu.id}
           >
