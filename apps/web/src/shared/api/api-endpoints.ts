@@ -98,6 +98,7 @@ export const ENDPOINT = {
   },
   REVIEW_R: {
     RECENT_REVIEW: '/review/top5-recent',
+    RECENT: '/review/recent',
     COUNT: (foodCourt: FoodCourt, foodId: number) =>
       `/review/${foodCourt}/count/${foodId}`,
     PAGED: (foodCourt: FoodCourt, foodId: number) =>
