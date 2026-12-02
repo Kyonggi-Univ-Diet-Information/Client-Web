@@ -17,10 +17,12 @@ const setUserAgent = (userAgent: string) =>
 
 const run = () => new Function(SAFE_AREA_SCRIPT)();
 const nativeInset = () => document.documentElement.dataset.nativeInset;
+const nativeIos = () => document.documentElement.dataset.nativeIos;
 
 describe('SAFE_AREA_SCRIPT', () => {
   afterEach(() => {
     delete document.documentElement.dataset.nativeInset;
+    delete document.documentElement.dataset.nativeIos;
     delete window.APP_VERSION;
     delete window.Android;
   });
@@ -44,11 +46,20 @@ describe('SAFE_AREA_SCRIPT', () => {
     expect(nativeInset()).toBe('android');
   });
 
-  it('기준 이상 버전 앱이면 표시하지 않아요', () => {
+  it('기준 이상 버전 iOS 앱이면 nativeInset은 없고 nativeIos가 표시돼요', () => {
     setUserAgent(IOS_APP_UA);
     window.APP_VERSION = '2.10.0';
     run();
     expect(nativeInset()).toBeUndefined();
+    expect(nativeIos()).toBe('');
+  });
+
+  it('기준 이상 버전 Android 앱이면 nativeInset도 nativeIos도 없어요', () => {
+    setUserAgent(ANDROID_APP_UA);
+    window.APP_VERSION = '2.10.0';
+    run();
+    expect(nativeInset()).toBeUndefined();
+    expect(nativeIos()).toBeUndefined();
   });
 
   it('window.Android 브릿지로 버전을 읽어요', () => {
@@ -68,5 +79,6 @@ describe('SAFE_AREA_SCRIPT', () => {
     window.APP_VERSION = MIN_APP_VERSION.WEB_SAFE_AREA;
     document.dispatchEvent(new Event('DOMContentLoaded'));
     expect(nativeInset()).toBeUndefined();
+    expect(nativeIos()).toBe('');
   });
 });
