@@ -19,7 +19,7 @@ export default function ReviewPreviewCarousel({
         <ReviewPreviewCard
           key={review.id}
           {...review}
-          href={href}
+          href={`${href}#review-${review.id}`}
           menuName={menuName}
           dateLabel={formatDotDate(parseReviewDate(review.createdAt))}
           // eslint-disable-next-line tailwindcss/no-arbitrary-value

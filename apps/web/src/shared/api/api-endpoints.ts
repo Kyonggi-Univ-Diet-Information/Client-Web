@@ -102,6 +102,8 @@ export const ENDPOINT = {
       `/review/${foodCourt}/count/${foodId}`,
     PAGED: (foodCourt: FoodCourt, foodId: number) =>
       `/review/${foodCourt}/paged/${foodId}`,
+    IMAGE_COUNT: (foodCourt: FoodCourt, foodId: number) =>
+      `/review/${foodCourt}/image-count/${foodId}`,
     RATING: (foodCourt: FoodCourt, foodId: number) =>
       `/review/${foodCourt}/rating-count/${foodId}`,
     AVERAGE_RATING: (foodCourt: FoodCourt, foodId: number) =>

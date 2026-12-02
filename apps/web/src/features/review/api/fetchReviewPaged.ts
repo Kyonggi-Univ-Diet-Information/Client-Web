@@ -13,18 +13,19 @@ export const fetchReviewPaged = async (
   foodId: number,
   page: number = 0,
   sort?: ReviewSort,
+  hasImage?: boolean,
 ): Promise<BasePagedResponse<Review[]>> => {
   const isAuthenticated = await AuthService.isAuthenticated();
 
   const data = await Http.get<BasePagedResponse<Review[]>>({
     request: ENDPOINT.REVIEW_R.PAGED(type, foodId),
-    params: { pageNo: page, sort },
+    params: { pageNo: page, sort, hasImage: hasImage || undefined },
     cache: 'no-store',
     authorize: isAuthenticated,
     next: {
       tags: [
         reviewKeys.byFood.tag(type, foodId),
-        reviewKeys.paged.tag(type, foodId, page, sort),
+        reviewKeys.paged.tag(type, foodId, page, sort, hasImage),
       ],
     },
   });

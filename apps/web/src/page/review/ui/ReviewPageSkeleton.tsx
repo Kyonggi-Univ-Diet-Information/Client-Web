@@ -40,6 +40,28 @@ export function ReviewCountSectionSkeleton() {
   );
 }
 
+export function CampusMenuSetSkeleton() {
+  return (
+    <div className='md:px-gutter border-grey-100 flex animate-pulse flex-col border-t-6 px-4 pt-4'>
+      <div className='mb-4 h-6 w-24 rounded-md bg-grey-100' />
+      <div className='flex flex-col gap-2.5'>
+        {Array.from({ length: 2 }).map((_, i) => (
+          <div
+            key={i}
+            className='flex flex-col gap-1.5 rounded-[8px] border border-grey-100 p-4'
+          >
+            <div className='h-5 w-40 rounded-md bg-grey-100' />
+            <div className='h-4 w-32 rounded-md bg-grey-100' />
+            <div className='flex justify-end'>
+              <div className='h-7 w-20 rounded-md bg-grey-100' />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ReviewPreviewCarouselSkeleton() {
   return (
     <div className='scrollbar-hide md:px-gutter flex gap-2.5 overflow-x-hidden px-4 pt-2.5 pb-9'>

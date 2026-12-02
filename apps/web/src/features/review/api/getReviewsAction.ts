@@ -52,11 +52,12 @@ export async function getReviewsAction(
   foodId: number,
   pageNo: number,
   sort?: ReviewSort,
+  hasImage?: boolean,
 ) {
   const [isAuthenticated, userInfo, reviews] = await Promise.all([
     AuthService.isAuthenticated(),
     AuthService.getUserInfo(),
-    fetchReviewPaged(type, foodId, pageNo, sort),
+    fetchReviewPaged(type, foodId, pageNo, sort, hasImage),
   ]);
 
   const likedReviewItems = isAuthenticated ? await fetchReviewFaved(type) : [];

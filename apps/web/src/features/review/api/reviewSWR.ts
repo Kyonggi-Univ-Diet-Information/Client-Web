@@ -6,15 +6,16 @@ import { getReviewsAction, ReviewWithMetadata } from './getReviewsAction';
 
 
 
-/** SWR infinite 사용 시 키는 reviewKeys.paged(type, foodId, pageIndex, sort) */
-export const reviewsFetcher = async ([, type, foodId, page, sort]: [
+/** SWR infinite 사용 시 키는 reviewKeys.paged(type, foodId, pageIndex, sort, hasImage) */
+export const reviewsFetcher = async ([, type, foodId, page, sort, hasImage]: [
   string,
   FoodCourt,
   number,
   number,
   ReviewSort | undefined,
+  boolean | undefined,
 ]) => {
-  return await getReviewsAction(type, foodId, page, sort);
+  return await getReviewsAction(type, foodId, page, sort, hasImage);
 };
 
 export interface PagedReviewResponse {

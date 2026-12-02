@@ -7,9 +7,8 @@ import { fetchUserFavReview } from '@/features/user/api/fetchUserFavReview';
 import { fetchUserInfo } from '@/features/user/api/fetchUserInfo';
 import { fetchUserReview } from '@/features/user/api/fetchUserReview';
 
-import { Loader } from '@/shared/ui';
-
 import UserPageClient from './UserPageClient';
+import UserPageSkeleton from './UserPageSkeleton';
 
 
 
@@ -21,7 +20,7 @@ export default async function UserPage() {
   ]);
 
   return (
-    <Suspense fallback={<Loader />}>
+    <Suspense fallback={<UserPageSkeleton />}>
       <UserPageClient
         userInfo={userInfo}
         likedReviewCount={userFavReview.totalElements}

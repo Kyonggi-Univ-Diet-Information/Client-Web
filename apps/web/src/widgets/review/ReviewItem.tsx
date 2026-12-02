@@ -55,7 +55,7 @@ export default function ReviewItem({
   const formattedDate = formatShortDate(parseReviewDate(createdAt));
 
   return (
-    <div className='md:px-gutter border-grey-100 flex w-full flex-col gap-3 border-t px-4 py-5'>
+    <div id={`review-${id}`} className='md:px-gutter border-grey-100 flex w-full flex-col gap-3 border-t px-4 py-5'>
       <div className='flex items-center justify-between'>
         <div className='flex items-center gap-2'>
           <Avatar className='bg-grey-100 size-9'>
@@ -88,7 +88,7 @@ export default function ReviewItem({
       <div className='flex flex-col gap-2'>
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-2'>
-            <div className='flex items-center'>
+            <div className='flex items-center gap-1'>
               {Array.from({ length: 5 }).map((_, index) => (
                 <Star
                   key={index}
@@ -113,7 +113,7 @@ export default function ReviewItem({
           </span>
         </div>
         {images && images.length > 0 && (
-          <ul className='md:-mr-gutter mt-1 -mr-4 flex gap-0.5 overflow-x-auto rounded-l-lg [scrollbar-width:none]'>
+          <ul className='md:-mr-gutter mt-1 -mr-4 flex gap-0.5 overflow-x-auto rounded-lg [scrollbar-width:none]'>
             {images.map(({ id, url }, i) => (
               // eslint-disable-next-line tailwindcss/no-arbitrary-value
               <li key={id} className='border-grey-100 size-[154px] shrink-0'>
@@ -122,7 +122,7 @@ export default function ReviewItem({
                 <img
                   src={url}
                   alt={`리뷰 사진 ${i + 1}`}
-                  className='size-full object-cover'
+                  className='size-full rounded-lg object-cover'
                 />
               </li>
             ))}

@@ -27,7 +27,9 @@ describe('ReviewPreviewCarousel', () => {
 
     const links = screen.getAllByRole('link');
     expect(links).toHaveLength(2);
-    links.forEach(link => expect(link).toHaveAttribute('href', href));
+    links.forEach((link, index) =>
+      expect(link).toHaveAttribute('href', `${href}#review-${index + 1}`),
+    );
   });
 
   it('리뷰에 키워드가 있으면 카드에 키워드 chip을 보여준다', () => {
