@@ -14,6 +14,14 @@ import DormMenuAll from './DormMenuAll';
 import DormMenuAnimatedWrapper from './DormMenuAnimatedWrapper';
 import WeeklyCalendar from './WeeklyCalendar';
 
+function getCurrentMealTime(): DormTime {
+  const now = new Date();
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  if (minutes < 11 * 60 + 30) return 'BREAKFAST';
+  if (minutes < 17 * 60 + 30) return 'LUNCH';
+  return 'DINNER';
+}
+
 const MEAL_TIME_OPTIONS: { value: DormTime; label: string }[] = [
   { value: 'BREAKFAST', label: '조식' },
   { value: 'LUNCH', label: '중식' },
@@ -33,7 +41,7 @@ export default function DormSection({
   const [currentDay, setCurrentDay] = useState<DormDay>(
     initialDay ?? DORM_DAY_KEY[today],
   );
-  const [mealTime, setMealTime] = useState<DormTime>('BREAKFAST');
+  const [mealTime, setMealTime] = useState<DormTime>(getCurrentMealTime);
   const isWeekMenuUploaded = Object.values(dormMenu ?? {}).some(dayMenu =>
     Object.values(dayMenu).some(timeMenu => timeMenu.status === 'OPEN'),
   );
