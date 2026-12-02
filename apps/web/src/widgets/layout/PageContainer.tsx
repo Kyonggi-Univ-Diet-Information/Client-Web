@@ -13,7 +13,7 @@ export default function PageContainer({
     <div
       id='page-container'
       className={cn(
-        'scrollbar-hide absolute inset-0 flex flex-col gap-8 overflow-x-visible overflow-y-scroll pt-[calc(4rem+var(--safe-area-top))] pb-[calc(5rem+var(--safe-area-bottom))] bg-white focus:outline-none lg:px-[max(0px,calc((100%-1180px)/2))]',
+        'scrollbar-hide absolute inset-0 flex flex-col gap-8 overflow-x-visible overflow-y-scroll pt-safe-4rem pb-safe-5rem bg-white focus:outline-none lg:px-page-center',
         className,
       )}
     >

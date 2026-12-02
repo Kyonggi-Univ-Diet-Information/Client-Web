@@ -21,7 +21,7 @@ export default function ReviewKeywordChips({
       {labels.map(label => (
         <li
           key={label}
-          className='rounded-full bg-[#f2f2f7] px-2.5 py-1 text-xs leading-[18px] text-[#555]'
+          className='rounded-full bg-grey-50 px-2.5 py-1 text-xs leading-18 text-grey-600'
         >
           {label}
         </li>

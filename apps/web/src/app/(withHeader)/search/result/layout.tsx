@@ -9,6 +9,7 @@ export default function SearchResultLayout({
 }) {
   return (
     <div className='flex min-h-0 flex-1 flex-col'>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <Suspense fallback={<div className='h-[68px]' />}>
         <SearchInput />
       </Suspense>

@@ -139,7 +139,7 @@ async function ReviewCountSection({
         />
         <Link
           href={sortHref}
-          className='flex items-center gap-1 py-1 text-[13px] font-medium text-grey-500'
+          className='flex items-center gap-1 py-1 text-body-sm font-medium text-grey-500'
         >
           {SORT_LABEL[sort ?? 'recent']}
           <ChevronDown size={14} className='text-grey-500' />

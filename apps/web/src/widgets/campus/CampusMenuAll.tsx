@@ -30,6 +30,7 @@ export default async function CampusMenuAll() {
                   className='flex items-center justify-between text-grey-600'
                   key={menu.id}
                 >
+                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
                   <span className='max-w-[70%] truncate'>{menu.name}</span>
                   <span className='text-sm text-grey-900/40'>
                     {menu.price}원

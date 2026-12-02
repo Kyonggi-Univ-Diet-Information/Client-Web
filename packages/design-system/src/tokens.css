@@ -21,6 +21,33 @@
   --color-grey-800: #212936;
   --color-grey-900: #131927;
 
+  --text-caption: 0.6875rem;
+  --text-body-sm: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-title-lg: 1.75rem;
+
+  --leading-18: 1.125rem;
+  --leading-19: 1.1875rem;
+  --leading-21: 1.3125rem;
+  --leading-26: 1.625rem;
+  --leading-38: 2.375rem;
+  --leading-loose-title: 1.45;
+
+  --tracking-tight-1: -0.2px;
+  --tracking-tight-2: -0.26px;
+  --tracking-tight-3: -0.28px;
+  --tracking-tight-4: -0.32px;
+  --tracking-tight-5: -0.36px;
+  --tracking-tight-6: -0.48px;
+  --tracking-tight-7: -0.7px;
+  --tracking-tight-8: -0.72px;
+
+  --color-kakao: #fee500;
+  --color-kakao-hover: #e8d102;
+  --color-kakao-label: #25251f;
+
+  --color-danger: #ef4444;
+
   --breakpoint-*: initial;
   --breakpoint-sm: 480px;
   --breakpoint-md: 768px;

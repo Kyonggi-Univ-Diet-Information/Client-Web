@@ -6,8 +6,10 @@ export default function UserPageSkeleton() {
         <div className='h-5 w-40 rounded-md bg-grey-100' />
       </div>
 
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='md:px-gutter flex animate-pulse gap-2.5 border-t border-grey-200 bg-white px-5 pt-[18px] pb-6'>
         {Array.from({ length: 2 }).map((_, i) => (
+          // eslint-disable-next-line tailwindcss/no-arbitrary-value
           <div key={i} className='flex w-[110px] flex-col gap-0.5'>
             <div className='h-4 w-16 rounded-md bg-grey-100' />
             <div className='mt-1 h-12 w-10 rounded-md bg-grey-100' />
@@ -15,6 +17,7 @@ export default function UserPageSkeleton() {
         ))}
       </div>
 
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='md:mx-gutter mx-4 mt-3.5 flex animate-pulse flex-col rounded-[14px] bg-white py-2'>
         <div className='h-5 w-16 rounded-md bg-grey-100 px-3.5 py-1.5 mx-3.5 my-1.5' />
         {Array.from({ length: 4 }).map((_, i) => (
@@ -86,13 +89,16 @@ export function UserFavReviewPageSkeleton({ count = 4 }: { count?: number }) {
               <div className='flex items-center justify-between'>
                 <div className='flex gap-0.5'>
                   {Array.from({ length: 5 }).map((_, j) => (
+                    // eslint-disable-next-line tailwindcss/no-arbitrary-value
                     <div key={j} className='size-[18px] rounded-sm bg-grey-100' />
                   ))}
                 </div>
                 <div className='h-4 w-16 rounded-md bg-grey-100' />
               </div>
               <div className='flex flex-col gap-1 pt-1'>
+                {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
                 <div className='h-[21px] w-full rounded-md bg-grey-100' />
+                {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
                 <div className='h-[21px] w-4/5 rounded-md bg-grey-100' />
               </div>
             </div>

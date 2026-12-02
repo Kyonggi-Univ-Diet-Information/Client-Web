@@ -36,6 +36,7 @@ export default async function CampusMenuCard({
       <CampusMenuImage
         foodCourt={foodCourt}
         menuId={id}
+        // eslint-disable-next-line tailwindcss/no-arbitrary-value
         className='size-[116px] rounded-lg'
         sizes='116px'
       />
@@ -44,7 +45,7 @@ export default async function CampusMenuCard({
           <div className='flex flex-col'>
             <span className='text-base font-medium text-grey-900'>{name}</span>
             {location && (
-              <span className='flex items-center gap-0.5 text-[13px] text-grey-500'>
+              <span className='flex items-center gap-0.5 text-body-sm text-grey-500'>
                 {location.map((label, index) => (
                   <span key={label} className='flex items-center gap-0.5'>
                     {index > 0 && <ChevronRight size={12} />}

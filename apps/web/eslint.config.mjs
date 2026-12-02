@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { FlatCompat } from '@eslint/eslintrc';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import importPlugin from 'eslint-plugin-import';
+import tailwindPlugin from 'eslint-plugin-tailwindcss';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -214,12 +215,26 @@ export default defineConfig([
     plugins: {
       import: importPlugin,
       'feature-slice': featureSlicePlugin,
+      tailwindcss: tailwindPlugin,
+    },
+    settings: {
+      tailwindcss: {
+        cssConfigPath: 'src/app/_styles/globals.css',
+        callees: ['cn', 'clsx', 'cva', 'classnames'],
+      },
     },
     rules: {
       'feature-slice/no-cross-slice-import': 'error',
       'feature-slice/no-cross-entity-import': 'error',
       'feature-slice/no-upper-layer-import': 'error',
       'feature-slice/no-cross-widget-import': 'error',
+      'tailwindcss/no-arbitrary-value': 'error',
+      'tailwindcss/no-custom-classname': [
+        'warn',
+        {
+          whitelist: ['scrollbar-hide', 'font-gyeonggiTitleBold', 'font-tossFace', 'adsbygoogle', 'custom-.*'],
+        },
+      ],
       'import/order': [
         'error',
         {

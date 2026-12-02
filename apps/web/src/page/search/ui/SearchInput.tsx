@@ -31,6 +31,7 @@ export default function SearchInput() {
       className='md:px-gutter bg-white px-4 pt-2.5 pb-1.5'
       onSubmit={handleSubmit}
     >
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='flex items-center gap-2.5 rounded-lg border border-grey-900 bg-white px-4 py-3.5 shadow-[0px_2px_4px_rgba(0,0,0,0.1)]'>
         <SearchIcon size={18} className='shrink-0 text-grey-900' />
         <input

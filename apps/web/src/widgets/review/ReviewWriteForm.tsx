@@ -261,11 +261,12 @@ export default function ReviewWriteForm({
       {menuImage}
       <div className='flex flex-col gap-3'>
         <div className='flex flex-col gap-1 px-1'>
-          <div className='flex items-center gap-[9px] text-sm leading-[21px] tracking-[-0.28px] text-[#333]'>
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+          <div className='flex items-center gap-[9px] text-sm leading-21 tracking-tight-3 text-grey-800'>
             <span>{FOOD_COURT_NAME[foodCourt]}</span>
             <span>{price.toLocaleString()}원</span>
           </div>
-          <p className='text-base leading-6 font-semibold tracking-[-0.32px] text-[#191919]'>
+          <p className='text-base leading-6 font-semibold tracking-tight-4 text-grey-900'>
             {menuName}
           </p>
         </div>
@@ -279,26 +280,28 @@ export default function ReviewWriteForm({
       <FormProvider {...form}>
         <div className='flex min-h-0 flex-1 flex-col'>
           <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
+            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
             <section className='flex flex-col gap-[38px] bg-white px-5 pt-[30px] pb-8'>
-              <h2 className='flex gap-0.5 text-[28px] leading-8 font-semibold tracking-[-0.48px] text-[#333]'>
+              <h2 className='flex gap-0.5 text-title-lg leading-8 font-semibold tracking-tight-6 text-grey-800'>
                 <span>
                   식사는
                   <br />
                   어떠셨나요?
                 </span>
-                <span className='text-2xl leading-normal font-bold text-[#ff6b2c]'>
+                <span className='text-2xl leading-normal font-bold text-primary-500'>
                   *
                 </span>
               </h2>
               {menuSummary}
             </section>
 
-            <section className='border-t-2 border-[#f9f9f9] bg-white px-5 pt-[46px] pb-40'>
+            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+            <section className='border-t-2 border-grey-100 bg-white px-5 pt-[46px] pb-40'>
               <KeywordField />
             </section>
           </div>
 
-          <div className='shrink-0 border-t border-[#f1f1f1] bg-white px-5 pt-3 pb-[calc(24px+var(--safe-area-bottom))]'>
+          <div className='shrink-0 border-t border-grey-100 bg-white px-5 pt-3 pb-safe-24'>
             <button
               type='button'
               disabled={!canProceed}
@@ -312,7 +315,8 @@ export default function ReviewWriteForm({
                 nextParams.set('step', 'detail');
                 router.push(`${pathname}?${nextParams.toString()}`);
               }}
-              className='flex h-[46px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#25251f] text-base leading-6 font-semibold text-white disabled:cursor-default disabled:opacity-40'
+              // eslint-disable-next-line tailwindcss/no-arbitrary-value
+              className='flex h-[46px] w-full cursor-pointer items-center justify-center rounded-lg bg-kakao-label text-base leading-6 font-semibold text-white disabled:cursor-default disabled:opacity-40'
             >
               다음
             </button>
@@ -337,7 +341,7 @@ export default function ReviewWriteForm({
           </section>
         </div>
 
-        <div className='shrink-0 border-t border-[#f1f1f1] bg-white px-5 pt-3 pb-[calc(24px+var(--safe-area-bottom))]'>
+        <div className='shrink-0 border-t border-grey-100 bg-white px-5 pt-3 pb-safe-24'>
           <SubmitButton isPending={isPending} />
         </div>
       </form>
@@ -391,9 +395,10 @@ function KeywordField() {
     <div className='flex flex-col gap-11'>
       {REVIEW_KEYWORD_GROUPS.map(({ key, question, options }) => (
         <div key={key} className='flex flex-col gap-4'>
-          <h2 className='pl-1 text-xl leading-7 font-semibold tracking-[-0.48px] text-[#333]'>
+          <h2 className='pl-1 text-xl leading-7 font-semibold tracking-tight-6 text-grey-800'>
             {question}
           </h2>
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
           <div className='flex gap-[7px]' role='group' aria-label={question}>
             {options.map(({ level, label }) => {
               const selected = field.value[key] === level;
@@ -409,10 +414,11 @@ function KeywordField() {
                     })
                   }
                   className={cn(
+                    // eslint-disable-next-line tailwindcss/no-arbitrary-value
                     'flex flex-1 cursor-pointer items-center justify-center gap-2 border-[1.8px] py-2 text-base leading-5 font-medium',
                     selected
-                      ? 'border-[#ff652e] text-[#ff652e]'
-                      : 'border-[#ededed] text-[#999]',
+                      ? 'border-primary-500 text-primary-500'
+                      : 'border-grey-100 text-grey-400',
                   )}
                 >
                   {label}
@@ -434,22 +440,23 @@ function ContentField() {
   return (
     <div className='flex flex-col gap-4'>
       <div className='flex items-center gap-1.5'>
-        <h2 className='text-lg leading-6 font-semibold tracking-[-0.32px] text-[#191919]'>
+        <h2 className='text-lg leading-6 font-semibold tracking-tight-4 text-grey-900'>
           더 남길 이야기가 있나요?
         </h2>
       </div>
-      <div className='relative h-[152px] rounded-lg border border-[#e5e7eb] bg-white'>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+      <div className='relative h-[152px] rounded-lg border border-grey-200 bg-white'>
         <textarea
           {...register('content')}
           maxLength={MAX_CONTENT_LENGTH}
           placeholder='식감, 재료 등 음식에 대한 리뷰를 자유롭게 적어주세요'
-          className='size-full resize-none rounded-lg px-3.5 pt-3 pb-10 text-sm leading-6 tracking-[-0.28px] text-[#191919] outline-none placeholder:text-[#999]'
+          className='size-full resize-none rounded-lg px-3.5 pt-3 pb-10 text-sm leading-6 tracking-tight-3 text-grey-900 outline-none placeholder:text-grey-400'
         />
-        <p className='absolute right-3 bottom-3 text-xs leading-[18px]'>
-          <span className='text-[#767676]'>
+        <p className='absolute right-3 bottom-3 text-xs leading-18'>
+          <span className='text-grey-500'>
             {content.length.toLocaleString()}{' '}
           </span>
-          <span className='text-[#ccc]'>
+          <span className='text-grey-300'>
             / {MAX_CONTENT_LENGTH.toLocaleString()}
           </span>
         </p>
@@ -504,6 +511,7 @@ function PhotoField() {
       {photos.length > 0 && (
         <ul className='flex gap-2'>
           {photos.map((src, i) => (
+            // eslint-disable-next-line tailwindcss/no-arbitrary-value
             <li key={i} className='relative size-[72px]'>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -519,7 +527,7 @@ function PhotoField() {
                     getValues('photos').filter((_, j) => j !== i),
                   )
                 }
-                className='absolute -top-1.5 -right-1.5 flex size-5 cursor-pointer items-center justify-center rounded-full bg-[#191919] text-white'
+                className='absolute -top-1.5 -right-1.5 flex size-5 cursor-pointer items-center justify-center rounded-full bg-grey-900 text-white'
                 aria-label={`사진 ${i + 1} 삭제`}
               >
                 <XIcon size={12} />
@@ -532,11 +540,12 @@ function PhotoField() {
         type='button'
         onClick={handleAttachClick}
         disabled={photos.length >= MAX_PHOTOS || isPicking}
-        className='flex h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-[#767676] bg-white text-sm leading-[21px] font-medium text-[#191919] disabled:cursor-default disabled:opacity-50'
+        // eslint-disable-next-line tailwindcss/no-arbitrary-value
+        className='flex h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-grey-500 bg-white text-sm leading-21 font-medium text-grey-900 disabled:cursor-default disabled:opacity-50'
       >
         <CameraIcon />
         <span>사진 첨부하기</span>
-        <span className='tracking-[-0.28px]'>
+        <span className='tracking-tight-3'>
           {photos.length}/{MAX_PHOTOS}
         </span>
       </button>
@@ -548,7 +557,7 @@ function PhotoField() {
         hidden
         onChange={handleFileChange}
       />
-      <p className='flex items-center gap-2 rounded-lg bg-[#f7f8fa] p-3 text-[13px] leading-[19px] tracking-[-0.26px] text-[#767676]'>
+      <p className='flex items-center gap-2 rounded-lg bg-grey-50 p-3 text-body-sm leading-19 tracking-tight-2 text-grey-500'>
         <MoodGoodIcon />
         직접 찍은 음식 사진은 메뉴 선택에 도움이 돼요!
       </p>
@@ -565,7 +574,8 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
       type='submit'
       disabled={!isValid || isPending}
       className={cn(
-        'flex h-[46px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#25251f] text-base leading-6 font-semibold text-white',
+        // eslint-disable-next-line tailwindcss/no-arbitrary-value
+        'flex h-[46px] w-full cursor-pointer items-center justify-center rounded-lg bg-kakao-label text-base leading-6 font-semibold text-white',
         'disabled:cursor-default disabled:opacity-40',
       )}
     >

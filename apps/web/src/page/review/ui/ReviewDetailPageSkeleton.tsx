@@ -11,7 +11,9 @@ export default function ReviewDetailPageSkeleton() {
 export function ReviewRatingSkeleton() {
   return (
     <div className='md:px-gutter flex animate-pulse items-end gap-8 bg-white pr-10 pb-4 pl-8'>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='flex h-full w-[72px] flex-col items-center justify-center gap-1.5'>
+        {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
         <div className='h-[38px] w-14 rounded-md bg-grey-100' />
         <div className='flex items-center gap-0.5'>
           {Array.from({ length: 5 }).map((_, i) => (
@@ -68,13 +70,16 @@ function ReviewItemSkeleton() {
         <div className='flex items-center justify-between'>
           <div className='flex gap-0.5'>
             {Array.from({ length: 5 }).map((_, i) => (
+              // eslint-disable-next-line tailwindcss/no-arbitrary-value
               <div key={i} className='size-[18px] rounded-sm bg-grey-100' />
             ))}
           </div>
           <div className='h-4 w-16 rounded-md bg-grey-100' />
         </div>
         <div className='flex flex-col gap-1 pt-1'>
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
           <div className='h-[21px] w-full rounded-md bg-grey-100' />
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
           <div className='h-[21px] w-4/5 rounded-md bg-grey-100' />
         </div>
       </div>

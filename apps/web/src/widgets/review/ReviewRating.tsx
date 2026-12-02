@@ -31,9 +31,10 @@ export default async function ReviewRating({
 
   return (
     <div className='md:px-gutter flex items-end gap-8 bg-white pr-10 pb-4 pl-8'>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='flex h-full w-[72px] flex-col justify-center'>
         <div className='flex flex-col items-center justify-center gap-1.5'>
-          <p className='text-[28px] leading-[38px] font-semibold text-grey-900'>
+          <p className='text-title-lg leading-38 font-semibold text-grey-900'>
             {(averageRating ?? 0).toFixed(1)}
           </p>
           <div className='flex items-center'>

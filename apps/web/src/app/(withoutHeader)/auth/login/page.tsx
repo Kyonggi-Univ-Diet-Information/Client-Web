@@ -10,7 +10,8 @@ import { ExternalLink } from '@/shared/ui';
 
 function LoginContent() {
   return (
-    <main className='mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-white pt-[var(--safe-area-top)] pb-[calc(122px+var(--safe-area-bottom))]'>
+    // eslint-disable-next-line tailwindcss/no-arbitrary-value
+    <main className='mx-auto flex min-h-dvh w-full max-w-[430px] flex-col bg-white pt-safe pb-safe-122'>
       <header className='flex h-14 items-center pr-4 pl-3'>
         <button
           type='button'
@@ -23,6 +24,7 @@ function LoginContent() {
       </header>
 
       <section className='flex flex-1 flex-col items-center justify-center gap-4 pb-9'>
+        {/* eslint-disable tailwindcss/no-arbitrary-value */}
         <Image
           src='/images/logo-kibap.png'
           alt='기룡아 밥먹자 로고'
@@ -31,15 +33,17 @@ function LoginContent() {
           priority
           className='size-[82px] rounded-[22px] object-cover'
         />
-        <h1 className='font-gyeonggiTitleBold text-[28px] leading-[1.45] tracking-[-0.7px] text-[#ff652e]'>
+        {/* eslint-enable tailwindcss/no-arbitrary-value */}
+        <h1 className='font-gyeonggiTitleBold text-title-lg leading-loose-title tracking-tight-7 text-primary-500'>
           기룡아 밥먹자
         </h1>
       </section>
 
       <section className='flex flex-col gap-4 px-5'>
+        {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
         <div className='flex items-center justify-center gap-[11px]'>
           <Image src='/icons/line-divider.svg' alt='' width={120} height={1} />
-          <p className='text-sm leading-8 font-medium tracking-[-0.36px] whitespace-nowrap text-[#767676]'>
+          <p className='text-sm leading-8 font-medium tracking-tight-5 whitespace-nowrap text-grey-500'>
             로그인/회원가입
           </p>
           <Image src='/icons/line-divider.svg' alt='' width={120} height={1} />
@@ -48,7 +52,7 @@ function LoginContent() {
         <div className='flex flex-col items-center gap-6'>
           <LoginSection variant='login' />
 
-          <p className='w-full text-center text-[13px] leading-8 font-medium tracking-[-0.36px] whitespace-pre-wrap text-[#767676]'>
+          <p className='w-full text-center text-body-sm leading-8 font-medium tracking-tight-5 whitespace-pre-wrap text-grey-500'>
             {'로그인 시  '}
             <ExternalLink
               href={POLICY_URL.PRIVACY_POLICY}

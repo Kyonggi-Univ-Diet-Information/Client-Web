@@ -22,6 +22,7 @@ export default function ReviewPreviewCarousel({
           href={`${href}#review-${review.id}`}
           menuName={menuName}
           dateLabel={formatDotDate(parseReviewDate(review.createdAt))}
+          // eslint-disable-next-line tailwindcss/no-arbitrary-value
           className='w-[293px] shrink-0'
         />
       ))}

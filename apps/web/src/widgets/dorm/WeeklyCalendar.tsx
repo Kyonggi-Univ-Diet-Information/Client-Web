@@ -39,6 +39,7 @@ export default function WeeklyCalendar({
             onClick={() => onSelectDay(day)}
             className={cn(
               'flex flex-1 flex-col items-center gap-1 rounded-2xl py-2.5',
+              // eslint-disable-next-line tailwindcss/no-arbitrary-value
               isSelected && 'bg-primary-500 shadow-[2px_4px_6px_rgba(255,101,46,0.2)]',
             )}
           >

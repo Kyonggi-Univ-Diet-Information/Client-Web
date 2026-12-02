@@ -18,7 +18,7 @@ export default async function RecentReviewView() {
     <Section className='min-w-0'>
       <Section.Header
         title={
-          <h2 className='text-grey-900 text-lg leading-[26px] font-semibold tracking-[-0.36px]'>
+          <h2 className='text-grey-900 text-lg leading-26 font-semibold tracking-tight-5'>
             <span className='font-tossFace'>✨</span> 최근 리뷰
           </h2>
         }
@@ -50,11 +50,12 @@ async function ReviewCard({
         href={`/review/${FOOD_COURT_ID[foodCourt]}/${review.foodId}`}
         menuName={menuName.name}
         menuPrefix={
-          <span className='shrink-0 rounded-full bg-[#f2f2f7] px-2 py-0.5 text-xs font-medium text-[#555]'>
+          <span className='shrink-0 rounded-full bg-grey-50 px-2 py-0.5 text-xs font-medium text-grey-600'>
             {FOOD_COURT_NAME[foodCourt]}
           </span>
         }
         dateLabel={getRelativeDate(parseReviewDate(review.createdAt))}
+        // eslint-disable-next-line tailwindcss/no-arbitrary-value
         className='w-[293px] pb-5'
       />
     </ReviewAnimatedCard>

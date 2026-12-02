@@ -38,12 +38,12 @@ export default function CampusMenuSortedList({
   return (
     <>
       <div className='md:px-gutter flex items-center justify-between px-4'>
-        <p className='text-[13px] text-grey-500'>
+        <p className='text-body-sm text-grey-500'>
           총 <span className='font-semibold text-grey-900'>{menus.length}개</span>
         </p>
         <Link
           href={sortHref}
-          className='flex items-center gap-1 py-1 text-[13px] font-medium text-grey-700'
+          className='flex items-center gap-1 py-1 text-body-sm font-medium text-grey-700'
         >
           {sort ? CAMPUS_SORT_LABEL[sort] : '정렬'}
           <ChevronDown size={14} className='text-grey-500' />
@@ -61,6 +61,7 @@ export default function CampusMenuSortedList({
             <CampusMenuImage
               foodCourt={foodCourt}
               menuId={menu.id}
+              // eslint-disable-next-line tailwindcss/no-arbitrary-value
               className='size-[116px] rounded-lg'
               sizes='116px'
             />

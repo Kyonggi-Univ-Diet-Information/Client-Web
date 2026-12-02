@@ -51,17 +51,18 @@ export default function ReviewPreviewCard({
     <Link
       href={href}
       className={cn(
-        'flex flex-col gap-[25px] rounded-lg border border-[#efefef] bg-white px-5 pt-5 pb-11',
+        // eslint-disable-next-line tailwindcss/no-arbitrary-value
+        'flex flex-col gap-[25px] rounded-lg border border-grey-100 bg-white px-5 pt-5 pb-11',
         className,
       )}
     >
       <div className='flex flex-col gap-2.5'>
         <div className='flex items-center justify-between gap-6'>
           <div className='flex min-w-0 flex-col gap-0.5'>
-            <p className='text-[13px] leading-[19px] font-semibold tracking-[-0.26px] text-[#191919]'>
+            <p className='text-body-sm leading-19 font-semibold tracking-tight-2 text-grey-900'>
               {maskMemberName(memberName)}
             </p>
-            <p className='text-xs leading-[21px] font-medium tracking-[-0.28px] text-[#878b93]'>
+            <p className='text-xs leading-21 font-medium tracking-tight-3 text-grey-500'>
               {dateLabel}
             </p>
           </div>
@@ -72,17 +73,17 @@ export default function ReviewPreviewCard({
               width={26}
               height={26}
             />
-            <span className='text-xl leading-7 font-medium tracking-[-0.48px] text-[#191919]'>
+            <span className='text-xl leading-7 font-medium tracking-tight-6 text-grey-900'>
               {rating.toFixed(1)}
             </span>
           </div>
         </div>
         <div className='flex flex-col gap-2 text-sm'>
-          <p className='flex items-center gap-1.5 leading-[19px] font-semibold tracking-[-0.26px] text-[#191919]'>
+          <p className='flex items-center gap-1.5 leading-19 font-semibold tracking-tight-2 text-grey-900'>
             {menuPrefix}
             <span className='truncate'>{menuName}</span>
           </p>
-          <p className='line-clamp-2 leading-[21px] font-medium tracking-[-0.28px] break-words whitespace-pre-wrap text-[#767676]'>
+          <p className='line-clamp-2 leading-21 font-medium tracking-tight-3 break-words whitespace-pre-wrap text-grey-500'>
             {content}
           </p>
         </div>
@@ -93,7 +94,8 @@ export default function ReviewPreviewCard({
       {images && images.length > 0 && (
         <ul className='flex gap-1'>
           {images.slice(0, MAX_PREVIEW_IMAGES).map(({ id, url }, i) => (
-            <li key={id} className='size-[84px] shrink-0 bg-[#d9d9d9]'>
+            // eslint-disable-next-line tailwindcss/no-arbitrary-value
+            <li key={id} className='size-[84px] shrink-0 bg-grey-300'>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={url}
