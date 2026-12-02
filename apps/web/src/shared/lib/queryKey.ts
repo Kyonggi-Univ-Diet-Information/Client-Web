@@ -110,6 +110,21 @@ export const memberKeys = {
 } as const;
 
 // ---------------------------------------------------------------------------
+// Menu Favorite
+// ---------------------------------------------------------------------------
+
+export const menuFavoriteKeys = {
+  all: createQueryKeyFactory(() => ['menu-favorites'] as const),
+  status: createQueryKeyFactory(
+    (type: FoodCourt, foodId: number) =>
+      ['menu-favorites', 'status', type, foodId] as const,
+  ),
+  list: createQueryKeyFactory(
+    (page: number = 0) => ['menu-favorites', 'list', page] as const,
+  ),
+} as const;
+
+// ---------------------------------------------------------------------------
 // Menu
 // ---------------------------------------------------------------------------
 

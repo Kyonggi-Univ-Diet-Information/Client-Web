@@ -6,6 +6,7 @@ export { default as CampusMenuByRestaurant } from './CampusMenuByRestaurant';
 export { default as CampusMenuCard } from './CampusMenuCard';
 export { default as CampusMenuSortedList } from './CampusMenuSortedList';
 export { default as CampusMenuImage } from './CampusMenuImage';
+export { default as MenuFavButton } from './MenuFavButton';
 export { default as CampusMenuName } from './CampusMenuName';
 export { default as CampusMenuPrice } from './CampusMenuPrice';
 export { default as CampusMenuSet } from './CampusMenuSet';
