@@ -1,8 +1,7 @@
-import type { SubRestaurant } from '@/shared/constants/campus/restaurant';
-
 import { ENDPOINT, type FoodCourt } from '@/shared/api';
 import type { BasePagedResponse } from '@/shared/api/api-base-types';
 import { Http } from '@/shared/api/api-handlers';
+import type { SubRestaurant } from '@/shared/constants/campus/restaurant';
 import { menuFavoriteKeys } from '@/shared/lib/queryKey';
 
 export type FavMenuFood = {

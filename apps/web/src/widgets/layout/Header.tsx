@@ -60,6 +60,7 @@ export default function Header() {
           onHome={() => router.push('/')}
         />
         {isDepthPage && appBarTitle && (
+          // eslint-disable-next-line tailwindcss/no-arbitrary-value
           <span className='text-grey-900 pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-lg font-semibold leading-[26px] tracking-[-0.36px] lg:hidden'>
             {appBarTitle}
           </span>

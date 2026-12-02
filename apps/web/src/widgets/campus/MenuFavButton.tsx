@@ -51,6 +51,7 @@ export default function MenuFavButton({
 
   return (
     <>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='fixed right-4 top-0 z-[51] pt-safe'>
         <div className='flex h-16 items-center'>
           <button

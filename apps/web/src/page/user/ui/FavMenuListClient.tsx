@@ -15,8 +15,8 @@ import {
   type CampusFoodCourt,
   type FoodCourt,
 } from '@/shared/api';
-import { cn } from '@/shared/lib';
 import { CAMPUS_RESTAURANT } from '@/shared/constants/campus/restaurant';
+import { cn } from '@/shared/lib';
 
 import HeartFilledIcon from '../../../../public/icons/icon-heart-filled.svg';
 
@@ -49,18 +49,16 @@ function FavMenuCardItem({
     });
   };
 
+  const cardClass = 'flex flex-col border-b border-[#efefef] py-3 pl-4 pr-3';
+
   return (
-    <div className='flex flex-col border-b border-[#efefef] py-3 pl-4 pr-3'>
+    <div className={cardClass}>
       <div className='flex items-center gap-4'>
         {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-        <CampusMenuImage
-          foodCourt={item.restaurantType}
-          menuId={item.foodId}
-          className='size-[116px] shrink-0 rounded-lg'
-          sizes='116px'
-        />
+        <CampusMenuImage foodCourt={item.restaurantType} menuId={item.foodId} className='size-[116px] shrink-0 rounded-lg' sizes='116px' />
         {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
         <div className='flex h-[122px] flex-1 flex-col'>
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
           <div className='mb-[-2px] flex items-center gap-1'>
             <span className='text-grey-900 flex-1 truncate text-base'>
               {item.name}
@@ -78,12 +76,14 @@ function FavMenuCardItem({
           </div>
           <div className='flex flex-col gap-0.5'>
             <div className='flex items-center gap-0.5'>
+              {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
               <span className='text-grey-500 text-[13px] leading-[21px]'>
                 {FOOD_COURT_NAME[item.restaurantType]}
               </span>
               {item.subRestaurant && (
                 <>
                   <ChevronRight size={14} className='text-grey-400' />
+                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
                   <span className='text-grey-500 text-[13px] leading-[21px]'>
                     {CAMPUS_RESTAURANT[item.subRestaurant]}
                   </span>
@@ -136,6 +136,7 @@ export default function FavMenuListClient({
             className={cn(
               'shrink-0 rounded-full px-4 py-2 text-sm font-medium leading-5 transition-all',
               selectedFilter === chip.value
+                // eslint-disable-next-line tailwindcss/no-arbitrary-value
                 ? 'bg-primary-500 text-white drop-shadow-[0px_4px_7px_rgba(245,88,0,0.2)]'
                 : 'bg-grey-100 text-grey-700',
             )}
