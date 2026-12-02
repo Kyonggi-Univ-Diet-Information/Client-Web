@@ -39,10 +39,6 @@ export default function DormMealCard({
   contents: DormMenu[];
   isToday: boolean;
 }) {
-  if (status !== 'OPEN') {
-    return <DormNoDataMessage status={status} />;
-  }
-
   return (
     <div className='w-full overflow-hidden rounded-2xl bg-white'>
       <div className='flex items-center justify-between px-5 pt-4 pb-3.5'>
@@ -51,29 +47,35 @@ export default function DormMealCard({
         </span>
         {isToday && <ServingStatusBadge status={getServingStatus(mealTime)} />}
       </div>
-      <div className='flex flex-col px-5 pb-2'>
-        {contents.map((menuItem, index) => (
-          <div
-            key={menuItem.id}
-            className={
-              index < contents.length - 1
-                ? 'flex items-center gap-3 border-b border-grey-50 py-2.5'
-                : 'flex items-center gap-3 py-2.5'
-            }
-          >
-            <span className='size-1.5 shrink-0 rounded-full bg-grey-200' />
-            <span className='text-sm font-medium text-grey-900'>
-              {menuItem.dietFoodDTO.name}
-            </span>
+      {status !== 'OPEN' ? (
+        <DormNoDataMessage status={status} />
+      ) : (
+        <>
+          <div className='flex flex-col px-5 pb-2'>
+            {contents.map((menuItem, index) => (
+              <div
+                key={menuItem.id}
+                className={
+                  index < contents.length - 1
+                    ? 'flex items-center gap-3 border-b border-grey-50 py-2.5'
+                    : 'flex items-center gap-3 py-2.5'
+                }
+              >
+                <span className='size-1.5 shrink-0 rounded-full bg-grey-200' />
+                <span className='text-sm font-medium text-grey-900'>
+                  {menuItem.dietFoodDTO.name}
+                </span>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-      <div className='px-4 pt-3 pb-4'>
-        <div className='flex items-center gap-2 rounded-2xl bg-grey-50 px-4 py-3'>
-          <Info size={14} className='shrink-0 text-grey-400' />
-          <span className='text-xs text-grey-400'>메뉴는 사정에 따라 변경될 수 있어요</span>
-        </div>
-      </div>
+          <div className='px-4 pt-3 pb-4'>
+            <div className='flex items-center gap-2 rounded-2xl bg-grey-50 px-4 py-3'>
+              <Info size={14} className='shrink-0 text-grey-400' />
+              <span className='text-xs text-grey-400'>메뉴는 사정에 따라 변경될 수 있어요</span>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

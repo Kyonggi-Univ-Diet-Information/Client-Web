@@ -3,7 +3,6 @@
 import { AnimatedCard, Section } from '@kiryong/design-system';
 
 import DormMealCard from '@/widgets/dorm/DormMealCard';
-import DormNoDataMessage from '@/widgets/dorm/DormNoDataMessage';
 
 import type { DormDayMenu, DormMenuStatus } from '@/entities/dorm/api/api.type';
 import type { DormTime } from '@/entities/dorm/model';
@@ -49,16 +48,12 @@ export default function DormMenuSection({
   return (
     <Section.Content className='mb-10 flex-1'>
       <AnimatedCard index={0} className='flex w-full'>
-        {timeMenu ? (
-          <DormMealCard
-            mealTime={mealTime}
-            status={status}
-            contents={timeMenu.contents}
-            isToday={isToday}
-          />
-        ) : (
-          <DormNoDataMessage status={status} />
-        )}
+        <DormMealCard
+          mealTime={mealTime}
+          status={status}
+          contents={timeMenu?.contents ?? []}
+          isToday={isToday}
+        />
       </AnimatedCard>
     </Section.Content>
   );
