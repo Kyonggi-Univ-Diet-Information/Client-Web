@@ -10,38 +10,37 @@ import { cn } from '@/shared/lib';
 import HeaderSearchOverlay from './HeaderSearchOverlay';
 import { isNavItemActive, NAV_ITEMS } from './navItems';
 
+function MobileHeader({
+  isDepth,
+  onBack,
+  onHome,
+}: {
+  isDepth: boolean;
+  onBack: () => void;
+  onHome: () => void;
+}) {
+  return (
+    <button
+      onClick={isDepth ? onBack : onHome}
+      className='flex cursor-pointer items-baseline gap-2 focus:outline-none lg:hidden'
+    >
+      {isDepth ? (
+        <ChevronLeftIcon />
+      ) : (
+        <span className='font-gyeonggiTitleBold text-xl font-bold'>기밥</span>
+      )}
+    </button>
+  );
+}
+
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-  const isDepthPage = () => {
-    if (pathname.startsWith('/search')) {
-      return true;
-    }
-    if (pathname.split('/').length > 2 && !pathname.startsWith('/campus')) {
-      return true;
-    }
-    return false;
-  };
-
-  const MobileHeader = () => {
-    return (
-      <button
-        onClick={() => {
-          if (isDepthPage()) router.back();
-          else router.push('/');
-        }}
-        className='flex cursor-pointer items-baseline gap-2 focus:outline-none lg:hidden'
-      >
-        {isDepthPage() ? (
-          <ChevronLeftIcon />
-        ) : (
-          <span className='font-gyeonggiTitleBold text-xl font-bold'>기밥</span>
-        )}
-      </button>
-    );
-  };
+  const isDepthPage =
+    pathname.startsWith('/search') ||
+    (pathname.split('/').length > 2 && !pathname.startsWith('/campus'));
 
   return (
     <header
@@ -52,10 +51,14 @@ export default function Header() {
     >
       {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='md:px-gutter flex h-16 w-full items-center justify-between px-4 lg:mx-auto lg:max-w-[1180px]'>
-        <MobileHeader />
+        <MobileHeader
+          isDepth={isDepthPage}
+          onBack={() => router.back()}
+          onHome={() => router.push('/')}
+        />
         <DesktopNav pathname={pathname} />
         <div className='flex items-center gap-4'>
-          {!isDepthPage() && (
+          {!isDepthPage && (
             <button
               type='button'
               onClick={() => setIsSearchOpen(true)}
