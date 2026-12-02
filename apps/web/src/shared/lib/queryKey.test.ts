@@ -60,7 +60,7 @@ describe('Query Key Factory', () => {
         FOOD_COURT.KYONGSUL,
         99,
       ]);
-      expect(reviewKeys.recent()).toEqual(['reviews', 'recent']);
+      expect(reviewKeys.recent(0)).toEqual(['reviews', 'recent', 0]);
     });
   });
 

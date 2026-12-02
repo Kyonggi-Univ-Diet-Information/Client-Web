@@ -3,8 +3,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import useSWRInfinite from 'swr/infinite';
 
-import { getRecentReviewsAction } from '@/features/review/api/getRecentReviewsAction';
-
 import type { RecentReviewPageResponse } from '@/entities/review/api/api.model';
 import type { RecentReview } from '@/entities/review/api/api.type';
 import type { ReviewKeywordLevel } from '@/entities/review/api/api.type';
@@ -12,6 +10,8 @@ import type { ReviewKeywordLevel } from '@/entities/review/api/api.type';
 import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 import { getRelativeDate, parseReviewDate } from '@/shared/lib/date';
 import { Loader } from '@/shared/ui';
+
+import { getRecentReviewsAction } from './getRecentReviewsAction';
 
 type ReviewWithMenuName = RecentReview & { menuName: string };
 

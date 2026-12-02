@@ -1,7 +1,6 @@
 import { Section } from '@kiryong/design-system';
 
-import { getRecentReviewsAction } from '@/features/review/api/getRecentReviewsAction';
-
+import { getRecentReviewsAction } from './getRecentReviewsAction';
 import RecentReviewFeed from './RecentReviewFeed';
 
 export default async function RecentReviewView() {
