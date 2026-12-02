@@ -11,3 +11,4 @@ export { default as CampusMenuPrice } from './CampusMenuPrice';
 export { default as CampusMenuSet } from './CampusMenuSet';
 export { default as CampusSortSheet } from './CampusSortSheet';
 export { default as CampusTopMenu } from './CampusTopMenu';
+export { default as CampusTopMenuTabs } from './CampusTopMenuTabs';
