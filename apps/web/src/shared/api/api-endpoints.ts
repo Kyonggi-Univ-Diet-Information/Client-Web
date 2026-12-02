@@ -135,6 +135,13 @@ export const ENDPOINT = {
     REPORT: (foodCourt: FoodCourt, reviewId: number, reasonType: string) =>
       `/review/${foodCourt}/report/${reviewId}/${reasonType}`,
   },
+  MENU_FAVORITE: {
+    TOGGLE: (restaurantType: FoodCourt, foodId: number) =>
+      `/my-page/favorite-foods/${restaurantType}/${foodId}`,
+    STATUS: (restaurantType: FoodCourt, foodId: number) =>
+      `/my-page/favorite-foods/${restaurantType}/${foodId}/status`,
+    LIST: '/my-page/favorite-foods',
+  },
   MEMBER: {
     MEMBER_INFO: '/my-page/info',
     MEMBER_PROVIDER: '/member/get-provider',

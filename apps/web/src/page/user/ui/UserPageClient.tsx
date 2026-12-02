@@ -29,12 +29,14 @@ interface UserPageClientProps {
   };
   likedReviewCount: number;
   writtenReviewCount: number;
+  favMenuCount: number;
 }
 
 export default function UserPageClient({
   userInfo,
   likedReviewCount,
   writtenReviewCount,
+  favMenuCount,
 }: UserPageClientProps) {
   const { refresh } = useAuth();
   const router = useRouter();
@@ -73,6 +75,7 @@ export default function UserPageClient({
   };
 
   const stats = [
+    { label: '찜한 메뉴', count: favMenuCount, href: '/user/fav-menu' },
     { label: '작성한 리뷰', count: writtenReviewCount, href: '/user/my' },
     { label: '공감한 리뷰', count: likedReviewCount, href: '/user/fav' },
   ];

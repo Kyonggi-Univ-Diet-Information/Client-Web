@@ -3,6 +3,7 @@ import { Suspense } from 'react';
 
 
 
+import { fetchUserFavMenu } from '@/features/user/api/fetchUserFavMenu';
 import { fetchUserFavReview } from '@/features/user/api/fetchUserFavReview';
 import { fetchUserInfo } from '@/features/user/api/fetchUserInfo';
 import { fetchUserReview } from '@/features/user/api/fetchUserReview';
@@ -13,10 +14,11 @@ import UserPageSkeleton from './UserPageSkeleton';
 
 
 export default async function UserPage() {
-  const [userInfo, userFavReview, userReview] = await Promise.all([
+  const [userInfo, userFavReview, userReview, userFavMenu] = await Promise.all([
     fetchUserInfo(),
     fetchUserFavReview(0),
     fetchUserReview(0),
+    fetchUserFavMenu(0),
   ]);
 
   return (
@@ -25,6 +27,7 @@ export default async function UserPage() {
         userInfo={userInfo}
         likedReviewCount={userFavReview.totalElements}
         writtenReviewCount={userReview.totalElements}
+        favMenuCount={userFavMenu.totalElements}
       />
     </Suspense>
   );

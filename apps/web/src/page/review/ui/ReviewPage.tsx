@@ -5,9 +5,11 @@ import { Suspense } from 'react';
 
 import CampusMenuImage from '@/widgets/campus/CampusMenuImage';
 import CampusMenuSet from '@/widgets/campus/CampusMenuSet';
+import MenuFavButton from '@/widgets/campus/MenuFavButton';
 import ReviewPreviewCarousel from '@/widgets/review/ReviewPreviewCarousel';
 
 import { fetchCampusMenuDetail } from '@/features/campus/api/fetchCampusMenuDetail';
+import { fetchMenuFavoriteStatus } from '@/features/campus/api/fetchMenuFavoriteStatus';
 import { fetchReviewCount } from '@/features/review/api/fetchReviewCount';
 import { getReviewsAction } from '@/features/review/api/getReviewsAction';
 import { parseReviewReferrer } from '@/features/review/model/reviewFunnel';
@@ -47,12 +49,23 @@ export default async function ReviewPage({
     notFound();
   }
 
-  const menuDetail = await fetchCampusMenuDetail(foodCourt, foodId);
+  const [menuDetail, isFaved] = await Promise.all([
+    fetchCampusMenuDetail(foodCourt, foodId),
+    isAuthenticated
+      ? fetchMenuFavoriteStatus(foodCourt, foodId)
+      : Promise.resolve(false),
+  ]);
 
   const reviewListHref = `/review/${foodCourtId}/${foodId}/detail`;
 
   return (
     <div className='flex flex-col pb-10'>
+      <MenuFavButton
+        type={foodCourt}
+        foodId={foodId}
+        initialIsFaved={isFaved}
+        isAuthenticated={isAuthenticated}
+      />
       <RecordRecentMenu
         foodCourt={foodCourt}
         foodId={foodId}
