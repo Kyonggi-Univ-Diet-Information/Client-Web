@@ -24,6 +24,8 @@ export const SAFE_AREA_SCRIPT = `(function () {
         (bridge && bridge.getAppVersion && bridge.getAppVersion());
       if (version && isAtLeast(version, MIN)) {
         delete root.dataset.nativeInset;
+        // 신버전 iOS 앱임을 표시해요 — BottomNavBar가 pb-6로 덮어씌울 수 있도록 해요
+        if (!/Android/i.test(ua)) root.dataset.nativeIos = '';
         return true;
       }
       root.dataset.nativeInset = /Android/i.test(ua) ? 'android' : 'ios';
