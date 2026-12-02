@@ -32,7 +32,7 @@ export type CampusSetMenu = CampusMenu & {
 
 export type CampusTopMenu = CampusMenu & {
   restaurantType: FoodCourt;
-  reviewCount: 3;
+  reviewCount: number;
   cuisine: 'KOREAN';
   foodType: 'RICE_BOWL';
   detailedMenu: 'RICE_BOWL';

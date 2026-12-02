@@ -2,8 +2,6 @@ import { ReviewHomePage } from '@/page/review';
 
 export const dynamic = 'force-dynamic';
 
-const Page = () => {
+export default function Page() {
   return <ReviewHomePage />;
-};
-
-export default Page;
+}

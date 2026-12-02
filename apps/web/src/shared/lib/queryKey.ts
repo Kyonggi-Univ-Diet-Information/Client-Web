@@ -92,7 +92,9 @@ export const reviewKeys = {
     (type: FoodCourt, reviewId: number) =>
       ['reviews', 'faved-count', type, reviewId] as const,
   ),
-  recent: createQueryKeyFactory(() => ['reviews', 'recent'] as const),
+  recent: createQueryKeyFactory(
+    (pageNo: number = 0) => ['reviews', 'recent', pageNo] as const,
+  ),
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -145,7 +147,10 @@ export const menuKeys = {
     (foodCourt: CampusFoodCourt, baseFoodId: number) =>
       ['menu', 'campus', foodCourt, 'set', baseFoodId] as const,
   ),
-  top: createQueryKeyFactory(() => ['menu', 'top'] as const),
+  top: createQueryKeyFactory(
+    (period?: string) =>
+      period ? (['menu', 'top', period] as const) : (['menu', 'top'] as const),
+  ),
 } as const;
 
 // ---------------------------------------------------------------------------

@@ -5,6 +5,12 @@ import type { Rating, RecentReview, ReportReason, Review } from './api.type';
 
 export type FetchRecentReviewResponse = RecentReview[];
 
+export type RecentReviewPageResponse = {
+  reviews: (RecentReview & { menuName: string })[];
+  last: boolean;
+  pageNo: number;
+};
+
 export interface FetchReviewRatingRequest {
   type: FoodCourt;
   foodId: number;

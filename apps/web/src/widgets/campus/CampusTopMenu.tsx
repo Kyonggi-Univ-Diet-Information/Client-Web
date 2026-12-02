@@ -5,69 +5,126 @@ import { fetchTopMenu } from '@/features/campus/api/fetchTopMenu';
 import type { CampusTopMenu } from '@/entities/campus/api/api.type';
 
 import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
-
-import CampusAnimatedCard from './CampusAnimatedCard';
+import { cn } from '@/shared/lib/string';
 
 export default async function CampusTopMenu() {
   const topMenus = await fetchTopMenu();
 
+  if (topMenus.length === 0) {
+    return (
+      <Section>
+        <div className='flex flex-col items-center gap-2 py-10 text-grey-400'>
+          <span className='font-tossFace text-3xl'>😶</span>
+          <p className='text-sm font-medium'>아직 리뷰가 없어요</p>
+        </div>
+      </Section>
+    );
+  }
+
+  const podium = topMenus.slice(0, 3);
+  const rest = topMenus.slice(3);
+
   return (
     <Section>
-      <Section.Header
-        title={
-          <h2 className='text-grey-900 text-lg leading-26 font-semibold tracking-tight-5'>
-            <span className='font-tossFace'>💬</span> 리뷰 많은 메뉴
-          </h2>
-        }
-        subtitle='실시간으로 가장 많은 리뷰를 받은 메뉴들이에요!'
-      />
-      <div className='w-full space-y-2'>
-        {topMenus.map((menu, index) => (
-          <MenuCard key={menu.id} menu={menu} index={index} />
-        ))}
+      {/* 포디엄: 2위-1위-3위 순서 */}
+      <div className='mb-1 flex items-end gap-2 pb-4'>
+        {([1, 0, 2] as const).map((menuIdx) => {
+          const menu = podium[menuIdx];
+          if (!menu) return null;
+          const rank = menuIdx + 1;
+          const isFirst = rank === 1;
+
+          return (
+            <PodiumCard
+              key={menu.id}
+              menu={menu}
+              rank={rank}
+              isFirst={isFirst}
+            />
+          );
+        })}
       </div>
+
+      {rest.length > 0 && (
+        <div className='w-full space-y-1.5'>
+          {rest.map((menu, i) => (
+            <RankListCard key={menu.id} menu={menu} rank={i + 4} />
+          ))}
+        </div>
+      )}
     </Section>
   );
 }
 
-function MenuCard({ menu, index }: { menu: CampusTopMenu; index: number }) {
+function PodiumCard({
+  menu,
+  rank,
+  isFirst,
+}: {
+  menu: CampusTopMenu;
+  rank: number;
+  isFirst: boolean;
+}) {
   const foodCourtName = FOOD_COURT_NAME[menu.restaurantType];
-  const getMedal = (index: number) => {
-    switch (index) {
-      case 1:
-        return <span className='font-tossFace text-center'>🥇</span>;
-      case 2:
-        return <span className='font-tossFace text-center'>🥈</span>;
-      case 3:
-        return <span className='font-tossFace text-center'>🥉</span>;
-      default:
-        return <span className='text-center text-sm font-medium text-grey-500'>
-            {index}
-          </span>;
-    }
-  };
+  const href = `/review/${FOOD_COURT_ID[menu.restaurantType]}/${menu.id}`;
 
   return (
-    <CampusAnimatedCard index={index}>
+    <div className='relative min-w-0 flex-1'>
       <Card
-        href={`/review/${FOOD_COURT_ID[menu.restaurantType]}/${menu.id}`}
-        className='rounded-lg border border-grey-100 bg-white px-5 py-4 hover:bg-grey-50 active:bg-grey-50'
+        href={href}
+        className={cn(
+          'min-w-0 rounded-xl px-3 pb-6',
+          isFirst ? 'border-primary-200 pt-6' : 'border-grey-100 pt-4',
+        )}
       >
-        {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-        <div className='grid grid-cols-[1.5rem_1fr_auto] items-center gap-2'>
-          {getMedal(index + 1)}
-          <div className='flex min-w-0 items-center gap-1.5 text-sm leading-19 font-semibold tracking-tight-2 text-grey-900'>
-            <span className='shrink-0 rounded-full bg-grey-50 px-2 py-0.5 text-xs font-medium text-grey-600'>
-              {foodCourtName}
-            </span>
-            <span className='truncate'>{menu.name}</span>
+        <div className='flex flex-col items-center gap-2'>
+          <div className='flex items-center gap-1'>
+            <span className='font-tossFace text-sm'>💬</span>
+            <span className='text-sm font-semibold'>{menu.reviewCount}개</span>
           </div>
-          <div className='flex items-center justify-end gap-1 text-grey-500'>
-            <span className='font-tossFace'>💬</span>
-            <span className='text-sm font-medium'>{menu.reviewCount}</span>
-          </div>
+          <span className='rounded-full bg-grey-100 px-2 py-0.5 text-xs font-medium text-grey-600'>
+            {foodCourtName}
+          </span>
+          <span className='text-center text-sm font-semibold leading-tight text-grey-900'>
+            {menu.name}
+          </span>
         </div>
       </Card>
-    </CampusAnimatedCard>
+      <span
+        className={cn(
+          'absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 rounded-full px-2 text-xs font-bold',
+          isFirst ? 'bg-primary-500 text-white' : 'bg-grey-200 text-grey-600',
+        )}
+      >
+        {rank}
+      </span>
+    </div>
+  );
+}
+
+function RankListCard({ menu, rank }: { menu: CampusTopMenu; rank: number }) {
+  const foodCourtName = FOOD_COURT_NAME[menu.restaurantType];
+  const href = `/review/${FOOD_COURT_ID[menu.restaurantType]}/${menu.id}`;
+
+  return (
+    <Card
+      href={href}
+      className='border-grey-100 bg-white py-2 hover:bg-grey-50 active:bg-grey-50'
+    >
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+      <div className='grid grid-cols-[1.25rem_1fr_auto] items-center gap-2'>
+        <span className='text-center text-sm font-bold text-grey-400'>{rank}</span>
+        <div className='flex min-w-0 items-center gap-1.5 text-base font-semibold text-grey-900'>
+          <span className='shrink-0 rounded-full bg-grey-100 px-2 py-0.5 text-xs font-medium text-grey-600'>
+            {foodCourtName}
+          </span>
+          <span className='truncate'>{menu.name}</span>
+        </div>
+        <div className='flex items-center gap-0.5 text-grey-500'>
+          <span className='font-tossFace text-sm'>💬</span>
+          <span className='text-sm font-medium'>{menu.reviewCount}</span>
+        </div>
+      </div>
+    </Card>
   );
 }
