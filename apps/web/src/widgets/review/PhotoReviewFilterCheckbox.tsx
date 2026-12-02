@@ -38,7 +38,8 @@ export default function PhotoReviewFilterCheckbox({
         checked={checked}
         onCheckedChange={handleChange}
         className={cn(
-          'flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded border',
+          // eslint-disable-next-line tailwindcss/no-arbitrary-value
+          'flex size-[18px] shrink-0 items-center justify-center rounded border',
           checked
             ? 'border-primary-500 bg-primary-500'
             : 'border-grey-400 bg-white',
@@ -49,7 +50,8 @@ export default function PhotoReviewFilterCheckbox({
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
 
-      <span className='text-[14px] font-medium text-[#555]'>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+      <span className='text-sm font-medium text-[#555]'>
         사진 리뷰만 보기{' '}
         {count === undefined ? (
           <Skeleton className='inline-block h-4 w-6 align-middle' />

@@ -28,6 +28,7 @@ export default function CampusMenuSkeleton({ count = 6 }: { count?: number }) {
 function CampusMenuCardSkeleton() {
   return (
     <div className='md:px-gutter flex animate-pulse gap-3 border-t border-grey-100 px-4 py-3.5'>
+      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='size-[116px] shrink-0 rounded-lg bg-grey-100' />
       <div className='flex flex-col gap-1.5 px-1'>
         <div className='flex flex-col gap-1'>

@@ -48,7 +48,7 @@ export function CampusMenuSetSkeleton() {
         {Array.from({ length: 2 }).map((_, i) => (
           <div
             key={i}
-            className='flex flex-col gap-1.5 rounded-[8px] border border-grey-100 p-4'
+            className='flex flex-col gap-1.5 rounded-lg border border-grey-100 p-4'
           >
             <div className='h-5 w-40 rounded-md bg-grey-100' />
             <div className='h-4 w-32 rounded-md bg-grey-100' />
