@@ -2,6 +2,7 @@
 
 import { snackbar } from '@kiryong/design-system';
 import { ChevronRight } from 'lucide-react';
+import Link from 'next/link';
 import { useState, useTransition } from 'react';
 
 import CampusMenuImage from '@/widgets/campus/CampusMenuImage';
@@ -11,6 +12,7 @@ import type { FavMenuFood } from '@/features/user/api/fetchUserFavMenu';
 
 import {
   FOOD_COURT,
+  FOOD_COURT_ID,
   FOOD_COURT_NAME,
   type CampusFoodCourt,
   type FoodCourt,
@@ -52,7 +54,7 @@ function FavMenuCardItem({
   const cardClass = 'flex flex-col border-b border-[#efefef] py-3 pl-4 pr-3';
 
   return (
-    <div className={cardClass}>
+    <Link href={`/review/${FOOD_COURT_ID[item.restaurantType]}/${item.foodId}`} className={cardClass}>
       <div className='flex items-center gap-4'>
         {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
         <CampusMenuImage foodCourt={item.restaurantType} menuId={item.foodId} className='size-[116px] shrink-0 rounded-lg' sizes='116px' />
@@ -65,7 +67,7 @@ function FavMenuCardItem({
             </span>
             <button
               type='button'
-              onClick={handleToggle}
+              onClick={e => { e.preventDefault(); handleToggle(); }}
               className='shrink-0 p-1 transition-transform active:scale-90'
               aria-label='찜 취소'
             >
@@ -96,7 +98,7 @@ function FavMenuCardItem({
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
