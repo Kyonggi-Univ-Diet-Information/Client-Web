@@ -10,7 +10,10 @@ export type ReviewKeywordKey =
 export type ReviewKeywordLevel = 'LOW' | 'MID' | 'HIGH';
 
 // 값이 없는 기존 리뷰는 null이에요
-export type ReviewKeywords = Record<ReviewKeywordKey, ReviewKeywordLevel | null>;
+export type ReviewKeywords = Record<
+  ReviewKeywordKey,
+  ReviewKeywordLevel | null
+>;
 
 export type Review = Partial<ReviewKeywords> & {
   id: number;
@@ -21,6 +24,7 @@ export type Review = Partial<ReviewKeywords> & {
   createdAt: string;
   updatedAt: string;
   myReview: boolean;
+  bestReview: boolean;
   images?: { id: number; url: string }[];
 };
 
@@ -29,10 +33,10 @@ export type RecentReview = Pick<
   'memberName' | 'rating' | 'title' | 'content' | 'createdAt' | 'myReview'
 > &
   Partial<ReviewKeywords> & {
-  foodId: number;
-  reviewId: number;
-  restaurantType: FoodCourt;
-};
+    foodId: number;
+    reviewId: number;
+    restaurantType: FoodCourt;
+  };
 
 export type ReviewPost = Pick<Review, 'rating' | 'title' | 'content'> &
   Partial<ReviewKeywords> & {

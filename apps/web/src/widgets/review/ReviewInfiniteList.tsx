@@ -3,8 +3,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import useSWRInfinite from 'swr/infinite';
 
-
-
 import {
   PagedReviewResponse,
   reviewsFetcher,
@@ -17,7 +15,6 @@ import { reviewKeys } from '@/shared/lib/queryKey';
 import { Loader } from '@/shared/ui';
 
 import ReviewItem from './ReviewItem';
-
 
 interface ReviewInfiniteListProps {
   type: FoodCourt;
@@ -100,6 +97,7 @@ export default function ReviewInfiniteList({
             type={type}
             foodId={foodId}
             {...review}
+            isBest={review.bestReview}
             isAuthenticated={data?.[0]?.isAuthenticated ?? false}
             location='review_list'
           />
