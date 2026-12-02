@@ -8,13 +8,16 @@ import { AuthService } from '@/shared/lib/auth';
 import { reviewKeys } from '@/shared/lib/queryKey';
 
 
-export const fetchRecentReview = async (): Promise<FetchRecentReviewResponse> => {
+export const fetchRecentReview = async (
+  pageNo: number = 0,
+): Promise<FetchRecentReviewResponse> => {
   const isAuthenticated = await AuthService.isAuthenticated();
-  const data = await Http.get<{ result: RecentReview[] }>({
-    request: ENDPOINT.REVIEW_R.RECENT_REVIEW,
+  const data = await Http.getDirect<{ result: RecentReview[] }>({
+    request: ENDPOINT.REVIEW_R.RECENT,
+    params: { pageNo },
     cache: 'force-cache',
     authorize: isAuthenticated,
-    next: { tags: [reviewKeys.recent.tag()], revalidate: 60 * 5 },
+    next: { tags: [reviewKeys.recent.tag()], revalidate: 60 },
   });
 
   return data.result;

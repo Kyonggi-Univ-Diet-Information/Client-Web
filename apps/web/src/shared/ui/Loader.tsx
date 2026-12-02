@@ -3,7 +3,7 @@
 import type { LottiePlayer } from 'lottie-web';
 import { useEffect, useRef, useState } from 'react';
 
-export default function Loader() {
+export default function Loader({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [lottie, setLottie] = useState<LottiePlayer | null>(null);
 
@@ -24,5 +24,5 @@ export default function Loader() {
     return () => animation.destroy();
   }, [lottie]);
 
-  return <div ref={ref} />;
+  return <div ref={ref} className={className} />;
 }
