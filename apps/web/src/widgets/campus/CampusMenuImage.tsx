@@ -14,30 +14,37 @@ interface CampusMenuImageProps {
   sizes?: string;
 }
 
+const IMAGE_KEY: Record<FoodCourt, string> = {
+  [FOOD_COURT.KYONGSUL]: '',
+  [FOOD_COURT.DORMITORY]: 'do_',
+  [FOOD_COURT.E_SQUARE]: 'es_',
+  [FOOD_COURT.SALLY_BOX]: 'sb_',
+};
+
+type ImageFormat = 'jpg' | 'png' | 'fallback';
+const resolvedFormatCache = new Map<string, ImageFormat>();
+
 export default function CampusMenuImage({
   foodCourt,
   menuId,
   className,
   sizes = '100px',
 }: CampusMenuImageProps) {
-  const imageKey: Record<FoodCourt, string> = {
-    [FOOD_COURT.KYONGSUL]: '',
-    [FOOD_COURT.DORMITORY]: 'do_',
-    [FOOD_COURT.E_SQUARE]: 'es_',
-    [FOOD_COURT.SALLY_BOX]: 'sb_',
-  };
+  const cacheKey = `${foodCourt}_${menuId}`;
+  const cachedFormat = resolvedFormatCache.get(cacheKey);
 
-  const [imageFormat, setImageFormat] = useState<'jpg' | 'png' | 'fallback'>(
-    'jpg',
+  const [imageFormat, setImageFormat] = useState<ImageFormat>(
+    cachedFormat ?? 'jpg',
   );
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(cachedFormat === undefined);
 
   const imageSrc =
     imageFormat === 'fallback'
       ? '/images/no-image.png'
-      : `https://res.cloudinary.com/dm77jlwuj/image/upload/v1761492742/${imageKey[foodCourt]}${menuId}.${imageFormat}`;
+      : `https://res.cloudinary.com/dm77jlwuj/image/upload/v1761492742/${IMAGE_KEY[foodCourt]}${menuId}.${imageFormat}`;
 
   const handleLoad = () => {
+    resolvedFormatCache.set(cacheKey, imageFormat);
     setIsLoading(false);
   };
 
@@ -49,6 +56,7 @@ export default function CampusMenuImage({
       setIsLoading(true);
       setImageFormat('fallback');
     } else {
+      resolvedFormatCache.set(cacheKey, 'fallback');
       setIsLoading(false);
     }
   };
