@@ -97,7 +97,7 @@ export default function ReviewInfiniteList({
             type={type}
             foodId={foodId}
             {...review}
-            isBest={review.bestReview}
+            isBest={review.bestReview ?? false}
             isAuthenticated={data?.[0]?.isAuthenticated ?? false}
             location='review_list'
           />

@@ -64,6 +64,7 @@ export default async function UserFavReviewPage() {
               isAuthenticated={isAuthenticated}
               isMyReview={review.myReview}
               isLiked={true}
+              isBest={false}
               likedCount={review.likedCount}
             />
           ))}

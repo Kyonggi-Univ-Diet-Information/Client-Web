@@ -24,7 +24,7 @@ export type Review = Partial<ReviewKeywords> & {
   createdAt: string;
   updatedAt: string;
   myReview: boolean;
-  bestReview: boolean;
+  bestReview?: boolean;
   images?: { id: number; url: string }[];
 };
 
