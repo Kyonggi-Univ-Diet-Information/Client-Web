@@ -58,10 +58,10 @@ export default function CampusMenuSortedList({
             onClick={saveScroll}
             className='md:px-gutter flex gap-3 border-t border-grey-100 px-4 py-3.5'
           >
-            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
             <CampusMenuImage
               foodCourt={foodCourt}
               menuId={menu.id}
+              // eslint-disable-next-line tailwindcss/no-arbitrary-value
               className='size-[116px] rounded-lg'
               sizes='116px'
             />

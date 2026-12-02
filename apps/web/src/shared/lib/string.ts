@@ -15,5 +15,6 @@ const twMerge = extendTailwindMerge({
 });
 
 export const cn = (...inputs: ClassValue[]) => {
+  // eslint-disable-next-line tailwindcss/no-custom-classname
   return twMerge(clsx(inputs));
 };
