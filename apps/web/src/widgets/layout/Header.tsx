@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 
 import { cn } from '@/shared/lib';
+import { useAppBarStore } from '@/shared/lib/appBarStore';
 
 import HeaderSearchOverlay from './HeaderSearchOverlay';
 import { isNavItemActive, NAV_ITEMS } from './navItems';
@@ -42,6 +43,8 @@ export default function Header() {
     pathname.startsWith('/search') ||
     (pathname.split('/').length > 2 && !pathname.startsWith('/campus'));
 
+  const appBarTitle = useAppBarStore(s => s.title);
+
   return (
     <header
       className={cn(
@@ -50,12 +53,17 @@ export default function Header() {
       )}
     >
       {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <div className='md:px-gutter flex h-16 w-full items-center justify-between px-4 lg:mx-auto lg:max-w-[1180px]'>
+      <div className='md:px-gutter relative flex h-16 w-full items-center justify-between px-4 lg:mx-auto lg:max-w-[1180px]'>
         <MobileHeader
           isDepth={isDepthPage}
           onBack={() => router.back()}
           onHome={() => router.push('/')}
         />
+        {isDepthPage && appBarTitle && (
+          <span className='text-grey-900 pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-lg font-semibold leading-[26px] tracking-[-0.36px] lg:hidden'>
+            {appBarTitle}
+          </span>
+        )}
         <DesktopNav pathname={pathname} />
         <div className='flex items-center gap-4'>
           {!isDepthPage && (
