@@ -36,7 +36,7 @@ export default function CampusMenuImage({
   const [imageFormat, setImageFormat] = useState<ImageFormat>(
     cachedFormat ?? 'jpg',
   );
-  const [isLoading, setIsLoading] = useState(cachedFormat === undefined);
+  const [isLoading, setIsLoading] = useState(true);
 
   const imageSrc =
     imageFormat === 'fallback'
