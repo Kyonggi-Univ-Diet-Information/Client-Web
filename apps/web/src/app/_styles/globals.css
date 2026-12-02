@@ -31,6 +31,11 @@ html {
   --safe-area-bottom: 0px;
 }
 
+/* 신버전 iOS 앱은 env(safe-area-inset-top)이 0을 반환해서 고정값으로 대응해요 */
+:root[data-native-ios] {
+  --safe-area-top: 44px;
+}
+
 /* iOS WebView에서 input/textarea 포커스 시 자동 줌인 방지 (font-size < 16px 트리거) */
 @supports (-webkit-touch-callout: none) {
   input,
