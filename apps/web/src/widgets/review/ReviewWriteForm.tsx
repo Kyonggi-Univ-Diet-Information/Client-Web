@@ -53,7 +53,7 @@ import MoodGoodIcon from '../../../public/icons/icon-mood-good.svg';
 import StarEmptyLgIcon from '../../../public/icons/icon-star-empty-lg.svg';
 import StarFilledLgIcon from '../../../public/icons/icon-star-filled-lg.svg';
 
-const MAX_CONTENT_LENGTH = 100;
+const MAX_CONTENT_LENGTH = 1000;
 const MAX_PHOTOS = 3;
 
 const readAsDataUrl = (file: File) =>
@@ -335,6 +335,10 @@ export default function ReviewWriteForm({
     <FormProvider {...form}>
       <form onSubmit={onSubmit} className='flex min-h-0 flex-1 flex-col'>
         <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+          <section className='border-b border-grey-100 bg-white px-5 py-[26px]'>
+            {menuSummary}
+          </section>
           <section className='flex flex-col gap-4 bg-white px-5 py-4'>
             <ContentField />
             <PhotoField />
@@ -443,6 +447,7 @@ function ContentField() {
         <h2 className='text-lg leading-6 font-semibold tracking-tight-4 text-grey-900'>
           더 남길 이야기가 있나요?
         </h2>
+        <span className='text-xs leading-18 text-grey-400'>선택</span>
       </div>
       {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
       <div className='relative h-[152px] rounded-lg border border-grey-200 bg-white'>
@@ -508,34 +513,6 @@ function PhotoField() {
 
   return (
     <>
-      {photos.length > 0 && (
-        <ul className='flex gap-2'>
-          {photos.map((src, i) => (
-            // eslint-disable-next-line tailwindcss/no-arbitrary-value
-            <li key={i} className='relative size-[72px]'>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={src}
-                alt={`첨부한 사진 ${i + 1}`}
-                className='size-full rounded-lg object-cover'
-              />
-              <button
-                type='button'
-                onClick={() =>
-                  setValue(
-                    'photos',
-                    getValues('photos').filter((_, j) => j !== i),
-                  )
-                }
-                className='absolute -top-1.5 -right-1.5 flex size-5 cursor-pointer items-center justify-center rounded-full bg-grey-900 text-white'
-                aria-label={`사진 ${i + 1} 삭제`}
-              >
-                <XIcon size={12} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
       <button
         type='button'
         onClick={handleAttachClick}
@@ -549,6 +526,35 @@ function PhotoField() {
           {photos.length}/{MAX_PHOTOS}
         </span>
       </button>
+      {photos.length > 0 && (
+        <ul className='flex gap-2'>
+          {photos.map((src, i) => (
+            // eslint-disable-next-line tailwindcss/no-arbitrary-value
+            <li key={i} className='relative size-[84px]'>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={src}
+                alt={`첨부한 사진 ${i + 1}`}
+                className='size-full rounded object-cover'
+              />
+              <button
+                type='button'
+                onClick={() =>
+                  setValue(
+                    'photos',
+                    getValues('photos').filter((_, j) => j !== i),
+                  )
+                }
+                // eslint-disable-next-line tailwindcss/no-arbitrary-value
+                className='absolute top-1 right-1 flex size-[22px] cursor-pointer items-center justify-center rounded-full bg-grey-900 text-white'
+                aria-label={`사진 ${i + 1} 삭제`}
+              >
+                <XIcon size={12} />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <input
         ref={fileInputRef}
         type='file'
