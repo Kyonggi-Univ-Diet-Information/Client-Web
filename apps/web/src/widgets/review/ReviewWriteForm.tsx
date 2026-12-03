@@ -335,6 +335,7 @@ export default function ReviewWriteForm({
     <FormProvider {...form}>
       <form onSubmit={onSubmit} className='flex min-h-0 flex-1 flex-col'>
         <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
+          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
           <section className='border-b border-grey-100 bg-white px-5 py-[26px]'>
             {menuSummary}
           </section>
@@ -544,6 +545,7 @@ function PhotoField() {
                     getValues('photos').filter((_, j) => j !== i),
                   )
                 }
+                // eslint-disable-next-line tailwindcss/no-arbitrary-value
                 className='absolute top-1 right-1 flex size-[22px] cursor-pointer items-center justify-center rounded-full bg-grey-900 text-white'
                 aria-label={`사진 ${i + 1} 삭제`}
               >
