@@ -3,7 +3,7 @@
 import { motion, type PanInfo } from 'motion/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { type MouseEvent as ReactMouseEvent, type ReactNode, useEffect } from 'react';
+import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 
 export default function BottomSheet({
   children,
@@ -17,16 +17,6 @@ export default function BottomSheet({
   const router = useRouter();
 
   const close = onClose ?? (() => router.back());
-
-  useEffect(() => {
-    const container = document.getElementById('page-container');
-    if (container) {
-      container.style.overflow = 'hidden';
-      return () => {
-        container.style.overflow = '';
-      };
-    }
-  }, []);
 
   const handleOverlayClick = (e: ReactMouseEvent<HTMLAnchorElement>) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
