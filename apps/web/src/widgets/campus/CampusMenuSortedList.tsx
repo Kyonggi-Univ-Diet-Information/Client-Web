@@ -3,6 +3,7 @@
 import { ChevronDown, Star } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useRef } from 'react';
 
 import type {
   CampusMenuSort,
@@ -26,7 +27,10 @@ export default function CampusMenuSortedList({
   menus,
   foodCourt,
 }: CampusMenuSortedListProps) {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  // sort 시트가 열리면 URL이 /campus/sort로 바뀌어 pathname이 변경된다.
+  // 마운트 시점의 pathname을 고정해 scroll key가 흔들리지 않도록 한다.
+  const pathname = useRef(rawPathname).current;
   const searchParams = useSearchParams();
   const sort = searchParams.get('sort') as CampusMenuSort | null;
 
