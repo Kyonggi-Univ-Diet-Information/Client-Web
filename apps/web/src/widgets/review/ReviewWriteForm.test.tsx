@@ -133,14 +133,14 @@ describe('ReviewWriteForm', () => {
     await waitFor(() => expect(submitButton).toBeEnabled());
     expect(
       screen.getByText(
-        (_, el) => el?.tagName === 'P' && el.textContent === '0 / 100',
+        (_, el) => el?.tagName === 'P' && el.textContent === '0 / 1,000',
       ),
     ).toBeInTheDocument();
 
     await user.type(screen.getByRole('textbox'), '맛있어요');
     expect(
       screen.getByText(
-        (_, el) => el?.tagName === 'P' && el.textContent === '4 / 100',
+        (_, el) => el?.tagName === 'P' && el.textContent === '4 / 1,000',
       ),
     ).toBeInTheDocument();
   });
