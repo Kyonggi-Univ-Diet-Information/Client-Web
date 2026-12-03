@@ -33,7 +33,7 @@ export default function CampusMenuSortedList({
   const sorted = sort ? sortCampusMenus(menus, sort) : menus;
   const foodCourtId = FOOD_COURT_ID[foodCourt];
   const sortHref = `/campus/sort?from=${encodeURIComponent(pathname)}${sort ? `&sort=${sort}` : ''}`;
-  const saveScroll = useScrollRestoration(pathname);
+  const { saveScroll, clearScroll } = useScrollRestoration(pathname);
 
   return (
     <>
@@ -43,6 +43,7 @@ export default function CampusMenuSortedList({
         </p>
         <Link
           href={sortHref}
+          onClick={clearScroll}
           className='flex items-center gap-1 py-1 text-body-sm font-medium text-grey-700'
         >
           {sort ? CAMPUS_SORT_LABEL[sort] : '정렬'}
