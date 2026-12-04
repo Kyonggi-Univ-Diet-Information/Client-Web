@@ -18,10 +18,16 @@ export function useScrollRestoration(key: string) {
     }
   }, [storageKey]);
 
-  return useCallback(() => {
+  const saveScroll = useCallback(() => {
     const container = document.getElementById(SCROLL_CONTAINER_ID);
     if (container) {
       sessionStorage.setItem(storageKey, String(container.scrollTop));
     }
   }, [storageKey]);
+
+  const clearScroll = useCallback(() => {
+    sessionStorage.removeItem(storageKey);
+  }, [storageKey]);
+
+  return { saveScroll, clearScroll };
 }

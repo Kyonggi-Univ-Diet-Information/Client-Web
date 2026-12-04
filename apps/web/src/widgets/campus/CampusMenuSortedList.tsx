@@ -3,6 +3,7 @@
 import { ChevronDown, Star } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useRef } from 'react';
 
 import type {
   CampusMenuSort,
@@ -26,14 +27,15 @@ export default function CampusMenuSortedList({
   menus,
   foodCourt,
 }: CampusMenuSortedListProps) {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname = useRef(rawPathname).current;
   const searchParams = useSearchParams();
   const sort = searchParams.get('sort') as CampusMenuSort | null;
 
   const sorted = sort ? sortCampusMenus(menus, sort) : menus;
   const foodCourtId = FOOD_COURT_ID[foodCourt];
   const sortHref = `/campus/sort?from=${encodeURIComponent(pathname)}${sort ? `&sort=${sort}` : ''}`;
-  const saveScroll = useScrollRestoration(pathname);
+  const { saveScroll, clearScroll } = useScrollRestoration(pathname);
 
   return (
     <>
@@ -43,6 +45,7 @@ export default function CampusMenuSortedList({
         </p>
         <Link
           href={sortHref}
+          onClick={clearScroll}
           className='flex items-center gap-1 py-1 text-body-sm font-medium text-grey-700'
         >
           {sort ? CAMPUS_SORT_LABEL[sort] : '정렬'}
