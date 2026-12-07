@@ -50,7 +50,7 @@ function LoginContent() {
         </div>
 
         <div className='flex flex-col items-center gap-6'>
-          <LoginSection variant='login' />
+          <LoginSection />
 
           <p className='w-full text-center text-body-sm leading-8 font-medium tracking-tight-5 whitespace-pre-wrap text-grey-500'>
             {'로그인 시  '}

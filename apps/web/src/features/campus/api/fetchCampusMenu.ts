@@ -13,7 +13,7 @@ export const fetchCampusMenu = cache(
   async (): Promise<Record<SubRestaurant, CampusMenu[]>> => {
     const response = await Http.get<CampusMenu[]>({
       request: ENDPOINT.MENU.MENU_ALL(FOOD_COURT.KYONGSUL),
-      next: { tags: [menuKeys.campus.tag(FOOD_COURT.KYONGSUL)], revalidate: 60 * 60 },
+      next: { tags: [menuKeys.campus.tag(FOOD_COURT.KYONGSUL)], revalidate: 60 * 60 * 24 * 7 },
     });
 
     const grouped = response.reduce(

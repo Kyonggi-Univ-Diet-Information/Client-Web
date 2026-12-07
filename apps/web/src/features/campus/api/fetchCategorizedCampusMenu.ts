@@ -19,7 +19,7 @@ export const fetchCategorizedCampusMenu = cache(
         FOOD_COURT.KYONGSUL,
         restaurantId,
       ),
-      next: { tags: [menuKeys.campus.tag(FOOD_COURT.KYONGSUL)], revalidate: 60 * 60 },
+      next: { tags: [menuKeys.campus.tag(FOOD_COURT.KYONGSUL)], revalidate: 60 * 60 * 24 * 7 },
     });
     const filtered = data
       .filter(menu => menu.name.includes(menuKey))
