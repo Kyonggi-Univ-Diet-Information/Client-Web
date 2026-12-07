@@ -1,9 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { submitRefresh } from '@/features/auth/api/submitRefresh';
-
 import { COOKIE_KEYS } from '@/shared/api';
-import { isAppWebView, getCookieOptions } from '@/shared/lib/cookie';
 
 
 function isAuthenticated(request: NextRequest): boolean {
@@ -14,58 +11,10 @@ function isAuthenticated(request: NextRequest): boolean {
 export default async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 앱 출시로 웹 브라우저 접속 차단 및 랜딩 페이지로 리다이렉트
-  // if (!isAppWebView(request) && !pathname.includes('/auth')) {
-  //   return NextResponse.redirect('https://www.kiryong.kr/');
-  // }
-
   if (pathname.includes('/user')) {
     if (!isAuthenticated(request)) {
       return NextResponse.redirect(new URL('/auth/login', request.url));
     }
-  }
-
-  if (isAppWebView(request)) {
-    // 엔트리 페이지 아닌 경우 패스
-    if (pathname !== '/entry') {
-      return NextResponse.next();
-    }
-
-    // 엔트리 페이지일 경우 + 기존에 둘러보기를 선택한 사용자의 경우
-    if (request.cookies.get(COOKIE_KEYS.ENTRY_VISITED)?.value === 'true') {
-      return NextResponse.redirect(new URL('/', request.url));
-    }
-
-    // 엔트리 페이지일 경우 + 기존 로그인 이력이 있는 사용자의 경우
-    if (request.cookies.get(COOKIE_KEYS.REFRESH_TOKEN)) {
-      const refreshToken = request.cookies.get(
-        COOKIE_KEYS.REFRESH_TOKEN,
-      )?.value;
-      if (refreshToken) {
-        const response = await submitRefresh(refreshToken);
-        if (response.success && response.accessToken) {
-          const redirectResponse = NextResponse.redirect(
-            new URL('/', request.url),
-          );
-          redirectResponse.cookies.set(
-            COOKIE_KEYS.ACCESS_TOKEN,
-            response.accessToken,
-            {
-              ...getCookieOptions(request),
-              maxAge: 15 * 60,
-            },
-          );
-          return redirectResponse;
-        }
-      }
-      // 리프레시 토큰 재검증 실패 시 리프레시 토큰 삭제 후 홈으로 리다이렉트
-      const failedResponse = NextResponse.redirect(new URL('/', request.url));
-      failedResponse.cookies.delete(COOKIE_KEYS.REFRESH_TOKEN);
-      return failedResponse;
-    }
-
-    // 엔트리 페이지일 경우 + 둘러보기 x + 로그인 이력 없는 사용자
-    return NextResponse.next();
   }
 
   // 유지보수 모드 활성화 시 유지보수 페이지로 리다이렉트
