@@ -14,7 +14,7 @@ export const fetchCampusMenuHasSet = async (
 ): Promise<FetchCampusMenuHasSetResponse> => {
   const response = await Http.get<BaseResponse<CampusSetMenu[]>>({
     request: ENDPOINT.MENU.HAS_SET(type, baseFoodId),
-    next: { tags: [menuKeys.campus.tag(type)], revalidate: 60 * 60 },
+    next: { tags: [menuKeys.campus.tag(type)], revalidate: 60 * 60 * 24 * 7 },
   });
 
   return response.result;

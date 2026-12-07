@@ -13,7 +13,7 @@ export const fetchCampusMenuDetail = async (
 ): Promise<FetchCampusMenuDetailResponse> => {
   const response = await Http.get<CampusTopMenu>({
     request: ENDPOINT.MENU.MENU_DETAIL(type, menuId),
-    next: { tags: [menuKeys.campus.tag(type)], revalidate: 60 * 60 },
+    next: { tags: [menuKeys.campus.tag(type)], revalidate: 60 * 60 * 24 * 7 },
   });
 
   return response;

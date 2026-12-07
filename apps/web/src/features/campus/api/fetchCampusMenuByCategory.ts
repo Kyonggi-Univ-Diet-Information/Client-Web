@@ -30,7 +30,7 @@ export const fetchCampusMenuByCategory = cache(
     const response = await Http.getDirect<BaseResponse<CategoryMenuResponse>>({
       request: ENDPOINT.MENU.MENU_BY_CATEGORY(foodCourt),
       params: sort ? { sort } : undefined,
-      next: { tags: [menuKeys.campus.tag(foodCourt)], revalidate: 60 * 60 },
+      next: { tags: [menuKeys.campus.tag(foodCourt)], revalidate: 60 * 60 * 24 * 7 },
     });
 
     const data = response.result;
