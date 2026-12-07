@@ -1,12 +1,3 @@
-/**
- * Query Key Factory for SWR and Next.js
- *
- * - SWR: 배열 키 사용 (useSWR(key), mutate(matcher))
- * - Next.js fetch: next.tags에는 .tag(...) 문자열 사용 (revalidateTag와 동일)
- *
- * 하나의 팩토리에서 키를 관리하며, 두 캐시 계층 모두에 대응합니다.
- */
-
 import type { CampusFoodCourt, FoodCourt } from '@/shared/api';
 
 export type QueryKey = readonly unknown[];
@@ -16,17 +7,10 @@ function startsWith(key: unknown[], prefix: readonly unknown[]): boolean {
   return prefix.every((p, i) => key[i] === p);
 }
 
-/**
- * 배열 키 → Next.js tag 문자열 (revalidateTag, next.tags)
- * 값에 ':' 가 포함되지 않도록 join하여 사용합니다.
- */
 export function toTag(key: QueryKey): string {
   return key.map(String).join(':');
 }
 
-/**
- * Query Key Factory: 키 생성 + .tag(...) 지원
- */
 function createQueryKeyFactory<T extends QueryKey, A extends unknown[]>(
   keyBuilder: (...args: A) => T,
 ) {
@@ -37,17 +21,9 @@ function createQueryKeyFactory<T extends QueryKey, A extends unknown[]>(
   return fn;
 }
 
-// ---------------------------------------------------------------------------
-// Auth
-// ---------------------------------------------------------------------------
-
 export const authKeys = {
   status: createQueryKeyFactory(() => ['auth-status'] as const),
 } as const;
-
-// ---------------------------------------------------------------------------
-// Review
-// ---------------------------------------------------------------------------
 
 export const reviewKeys = {
   all: createQueryKeyFactory(() => ['reviews'] as const),
@@ -97,10 +73,6 @@ export const reviewKeys = {
   ),
 } as const;
 
-// ---------------------------------------------------------------------------
-// Member
-// ---------------------------------------------------------------------------
-
 export const memberKeys = {
   info: createQueryKeyFactory(() => ['member', 'info'] as const),
   reviews: createQueryKeyFactory(
@@ -110,10 +82,6 @@ export const memberKeys = {
     (page: number = 0) => ['member', 'fav-reviews', page] as const,
   ),
 } as const;
-
-// ---------------------------------------------------------------------------
-// Menu Favorite
-// ---------------------------------------------------------------------------
 
 export const menuFavoriteKeys = {
   all: createQueryKeyFactory(() => ['menu-favorites'] as const),
@@ -126,12 +94,7 @@ export const menuFavoriteKeys = {
   ),
 } as const;
 
-// ---------------------------------------------------------------------------
-// Menu
-// ---------------------------------------------------------------------------
-
 export const menuKeys = {
-  /** 기숙사 메뉴 전체 (fetchDormMenu) */
   dorm: createQueryKeyFactory(() => ['menu', 'dorm'] as const),
   dormByDay: createQueryKeyFactory(
     (day: string) => ['menu', 'dorm', day] as const,
@@ -153,14 +116,6 @@ export const menuKeys = {
   ),
 } as const;
 
-// ---------------------------------------------------------------------------
-// Matcher (SWR mutate)
-// ---------------------------------------------------------------------------
-
-/**
- * 주어진 키들에 대해 "key가 prefix로 시작하는지"로 매칭하는 함수 생성.
- * mutate(matcher)로 해당 prefix 하위의 모든 SWR 캐시 무효화 시 사용.
- */
 export function createMutateMatcher(
   ...keys: (readonly unknown[])[]
 ): (key: unknown) => boolean {
@@ -170,9 +125,6 @@ export function createMutateMatcher(
   };
 }
 
-/**
- * 도메인 prefix 매칭 (예: 'reviews' → 모든 리뷰 관련 키)
- */
 export function matchDomain(key: unknown, domain: string): boolean {
   return Array.isArray(key) && key.length > 0 && key[0] === domain;
 }
