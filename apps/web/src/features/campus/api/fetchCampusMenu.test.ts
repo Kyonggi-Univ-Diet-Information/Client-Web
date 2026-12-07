@@ -52,7 +52,7 @@ describe('fetchCampusMenu', () => {
 
     expect(Http.get).toHaveBeenCalledWith({
       request: ENDPOINT.MENU.MENU_ALL(FOOD_COURT.KYONGSUL),
-      next: { tags: [menuKeys.campus.tag(FOOD_COURT.KYONGSUL)], revalidate: 3600 },
+      next: { tags: [menuKeys.campus.tag(FOOD_COURT.KYONGSUL)], revalidate: 60 * 60 * 24 * 7 },
     });
 
     expect(result).toEqual({
