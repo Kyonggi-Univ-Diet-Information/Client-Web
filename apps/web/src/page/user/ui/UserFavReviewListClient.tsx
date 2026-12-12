@@ -53,7 +53,7 @@ export default function UserFavReviewListClient() {
             likedCount={likedCount}
           />
         </div>
-        <div className='absolute right-0 bottom-0 left-0 z-[0] h-0.5 w-[100vw] bg-gray-200' />
+        <div className='absolute right-0 bottom-0 left-0 z-0 h-0.5 w-screen bg-gray-200' />
       </div>
 
       {isLoading ? (

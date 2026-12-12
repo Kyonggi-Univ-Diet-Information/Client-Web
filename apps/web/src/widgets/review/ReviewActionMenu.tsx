@@ -76,6 +76,7 @@ export default function ReviewActionMenu({
                 className='flex items-center gap-2.5 rounded-2xl bg-grey-100 px-5 py-4'
               >
                 <Trash2Icon className='size-5 text-danger' />
+                {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
                 <span className='text-lg leading-7 tracking-[-0.48px] text-danger'>
                   삭제하기
                 </span>
@@ -88,6 +89,7 @@ export default function ReviewActionMenu({
                   className='flex items-center gap-2.5 rounded-tl-2xl rounded-tr-2xl bg-grey-100 px-5 py-4'
                 >
                   <Ban className='size-5 text-grey-900' />
+                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
                   <span className='text-lg leading-7 tracking-[-0.48px] text-grey-900'>
                     사용자 차단하기
                   </span>
@@ -98,6 +100,7 @@ export default function ReviewActionMenu({
                   className='flex items-center gap-2.5 rounded-bl-2xl rounded-br-2xl bg-grey-100 px-5 py-4'
                 >
                   <AlertCircle className='size-5.5 text-danger' />
+                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
                   <span className='text-lg leading-7 tracking-[-0.48px] text-danger'>
                     신고하기
                   </span>
