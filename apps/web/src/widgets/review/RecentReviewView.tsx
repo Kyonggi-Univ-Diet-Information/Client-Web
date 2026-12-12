@@ -8,6 +8,7 @@ export default async function RecentReviewView() {
 
   return (
     <Section className='min-w-0'>
+      <Section.Header title='전체 리뷰' />
       <RecentReviewFeed initialData={initialData} />
     </Section>
   );
