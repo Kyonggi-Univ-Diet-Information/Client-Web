@@ -90,43 +90,43 @@ export default function ReviewLikeButton({
 
   return (
     <>
-    <Button
-      variant='ghost'
-      size='sm'
-      onClick={handleLikeToggle}
-      className='gap-1.5 rounded-md border border-grey-200 bg-white px-2.5 transition-all hover:bg-grey-50 active:scale-95'
-    >
-      <motion.div
-        animate={
-          optimisticState.isLiked ? { scale: [1, 1.4, 1] } : { scale: 1 }
-        }
-        transition={{ duration: 0.4, ease: [0.175, 0.885, 0.32, 1.275] }}
+      <Button
+        variant='ghost'
+        size='sm'
+        onClick={handleLikeToggle}
+        className='border-grey-200 hover:bg-grey-50 gap-0.75 rounded-md border bg-white px-2.5 transition-all active:scale-95'
       >
-        {optimisticState.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
-      </motion.div>
-      <span
-        className={cn(
-          'text-body-sm font-medium',
-          optimisticState.isLiked ? 'text-grey-900' : 'text-grey-500',
-        )}
-      >
-        도움돼요
-      </span>
-      <span className='text-body-sm font-medium tabular-nums text-grey-900'>
-        {optimisticState.likedCount}
-      </span>
-    </Button>
+        <motion.div
+          animate={
+            optimisticState.isLiked ? { scale: [1, 1.4, 1] } : { scale: 1 }
+          }
+          transition={{ duration: 0.4, ease: [0.175, 0.885, 0.32, 1.275] }}
+        >
+          {optimisticState.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
+        </motion.div>
+        <span
+          className={cn(
+            'text-body-sm font-medium',
+            optimisticState.isLiked ? 'text-grey-900' : 'text-grey-500',
+          )}
+        >
+          도움돼요
+        </span>
+        <span className='text-body-sm text-grey-900 font-medium tabular-nums'>
+          {optimisticState.likedCount}
+        </span>
+      </Button>
 
-    <Dialog
-      open={showLoginDialog}
-      title='로그인이 필요해요'
-      description='로그인 후 도움 여부를 표시할 수 있어요!'
-      confirmText='로그인하기'
-      onClose={() => setShowLoginDialog(false)}
-      onConfirm={() => {
-        window.location.href = `/auth/login?returnUrl=${encodeURIComponent(window.location.href)}`;
-      }}
-    />
+      <Dialog
+        open={showLoginDialog}
+        title='로그인이 필요해요'
+        description='로그인 후 도움 여부를 표시할 수 있어요!'
+        confirmText='로그인하기'
+        onClose={() => setShowLoginDialog(false)}
+        onConfirm={() => {
+          window.location.href = `/auth/login?returnUrl=${encodeURIComponent(window.location.href)}`;
+        }}
+      />
     </>
   );
 }

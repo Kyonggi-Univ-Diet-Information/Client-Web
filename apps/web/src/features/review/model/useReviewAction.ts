@@ -36,7 +36,6 @@ export function useReviewAction({
   const [showReportDialog, setShowReportDialog] = useState(false);
   const [reportReasons, setReportReasons] = useState<ReportReason[]>([]);
   const [selectedReason, setSelectedReason] = useState<string>('');
-  const [selectValue, setSelectValue] = useState<string>('');
   const [confirmAction, setConfirmAction] = useState<ConfirmAction | null>(
     null,
   );
@@ -156,13 +155,11 @@ export function useReviewAction({
   };
 
   const handleAction = (value: string) => {
-    setSelectValue(value);
     if (value === 'delete' || value === 'block') {
       setConfirmAction(value);
     } else if (value === 'report') {
       handleShowReportDialog();
     }
-    setSelectValue('');
   };
 
   return {
@@ -171,7 +168,6 @@ export function useReviewAction({
     showReportDialog,
     reportReasons,
     selectedReason,
-    selectValue,
     setSelectedReason,
     handleAction,
     handleConfirm,

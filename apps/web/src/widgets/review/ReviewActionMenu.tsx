@@ -1,14 +1,8 @@
 'use client';
 
-import {
-  Dialog,
-  Modal,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-} from '@kiryong/design-system';
+import { BottomSheet, Dialog, Modal } from '@kiryong/design-system';
 import { AlertCircle, Ban, MoreVertical, Trash2Icon } from 'lucide-react';
+import { useState } from 'react';
 
 import { useReviewAction } from '@/features/review/model/useReviewAction';
 
@@ -22,13 +16,6 @@ interface ReviewActionMenuProps {
   foodId: number;
   reviewId: number;
   isMyReview: boolean;
-}
-
-interface ReviewActionSelectProps {
-  isMyReview: boolean;
-  pending: boolean;
-  value: string;
-  onActionChange: (value: string) => void;
 }
 
 interface ReviewReportDialogProps {
@@ -46,13 +33,14 @@ export default function ReviewActionMenu({
   reviewId,
   isMyReview,
 }: ReviewActionMenuProps) {
+  const [showBottomSheet, setShowBottomSheet] = useState(false);
+
   const {
     pending,
     confirmAction,
     showReportDialog,
     reportReasons,
     selectedReason,
-    selectValue,
     setSelectedReason,
     handleAction,
     handleConfirm,
@@ -61,14 +49,67 @@ export default function ReviewActionMenu({
     handleCloseReportDialog,
   } = useReviewAction({ type, foodId, reviewId, isMyReview });
 
+  const handleItemClick = (value: string) => {
+    setShowBottomSheet(false);
+    handleAction(value);
+  };
+
   return (
     <>
-      <ReviewActionSelect
-        isMyReview={isMyReview}
-        pending={pending}
-        value={selectValue}
-        onActionChange={handleAction}
-      />
+      <button
+        type='button'
+        onClick={() => setShowBottomSheet(true)}
+        disabled={pending}
+        className='flex items-center justify-center p-0.5 active:scale-95'
+        aria-label='더보기'
+      >
+        <MoreVertical className='size-5 text-grey-400' />
+      </button>
+
+      {showBottomSheet && (
+        <BottomSheet onClose={() => setShowBottomSheet(false)}>
+          <div className='flex flex-col px-5 py-4'>
+            {isMyReview ? (
+              <button
+                type='button'
+                onClick={() => handleItemClick('delete')}
+                className='flex items-center gap-2.5 rounded-2xl bg-grey-100 px-5 py-4'
+              >
+                <Trash2Icon className='size-5 text-danger' />
+                {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+                <span className='text-lg leading-7 tracking-[-0.48px] text-danger'>
+                  삭제하기
+                </span>
+              </button>
+            ) : (
+              <>
+                <button
+                  type='button'
+                  onClick={() => handleItemClick('block')}
+                  className='flex items-center gap-2.5 rounded-tl-2xl rounded-tr-2xl bg-grey-100 px-5 py-4'
+                >
+                  <Ban className='size-5 text-grey-900' />
+                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+                  <span className='text-lg leading-7 tracking-[-0.48px] text-grey-900'>
+                    사용자 차단하기
+                  </span>
+                </button>
+                <button
+                  type='button'
+                  onClick={() => handleItemClick('report')}
+                  className='flex items-center gap-2.5 rounded-bl-2xl rounded-br-2xl bg-grey-100 px-5 py-4'
+                >
+                  <AlertCircle className='size-5.5 text-danger' />
+                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
+                  <span className='text-lg leading-7 tracking-[-0.48px] text-danger'>
+                    신고하기
+                  </span>
+                </button>
+              </>
+            )}
+          </div>
+        </BottomSheet>
+      )}
 
       <Dialog
         open={confirmAction === 'delete'}
@@ -101,56 +142,6 @@ export default function ReviewActionMenu({
         />
       )}
     </>
-  );
-}
-
-function ReviewActionSelect({
-  isMyReview,
-  pending,
-  value,
-  onActionChange,
-}: ReviewActionSelectProps) {
-  return (
-    <Select value={value} onValueChange={onActionChange} disabled={pending}>
-      <SelectTrigger
-        icon={false}
-        className='size flex items-center justify-center border-none bg-transparent p-0 hover:bg-grey-100 focus:ring-0 focus:ring-offset-0 active:scale-95'
-      >
-        <MoreVertical className='size-5 text-grey-400' />
-      </SelectTrigger>
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <SelectContent align='end' className='min-w-[120px]'>
-        {isMyReview ? (
-          <SelectItem
-            value='delete'
-            className='text-danger focus:text-danger'
-          >
-            <div className='flex items-center gap-2'>
-              <Trash2Icon className='size-4' />
-              <span>삭제하기</span>
-            </div>
-          </SelectItem>
-        ) : (
-          <>
-            <SelectItem value='block'>
-              <div className='flex items-center gap-2'>
-                <Ban className='size-4' />
-                <span>사용자 차단</span>
-              </div>
-            </SelectItem>
-            <SelectItem
-              value='report'
-              className='text-danger focus:text-danger'
-            >
-              <div className='flex items-center gap-2'>
-                <AlertCircle className='size-4' />
-                <span>신고하기</span>
-              </div>
-            </SelectItem>
-          </>
-        )}
-      </SelectContent>
-    </Select>
   );
 }
 

@@ -29,7 +29,7 @@ function SectionHeader({
     <header className={cn('flex flex-col', className)}>
       <div className='flex items-center justify-between'>
         <div className='flex flex-col gap-1'>
-          {title && <div className='text-xl font-bold'>{title}</div>}
+          {title && <div className='text-xl font-semibold leading-7 tracking-[-0.48px]'>{title}</div>}
           {subtitle && <div className='text-grey-600 text-sm'>{subtitle}</div>}
         </div>
         {action}

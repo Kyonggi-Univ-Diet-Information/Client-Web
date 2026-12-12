@@ -1,18 +1,16 @@
-import { UserFavReviewPage, UserPageErrorFallback } from '@/page/user';
+import { UserFavReviewPage, UserFavReviewPageSkeleton, UserPageErrorFallback } from '@/page/user';
 
 import { PageContainer } from '@/widgets/layout';
 
-import { AsyncBoundary, Loader } from '@/shared/ui';
-
-export const dynamic = 'force-dynamic';
+import { AsyncBoundary } from '@/shared/ui';
 
 const Page = () => {
   return (
     <AsyncBoundary
-      pendingFallback={<Loader />}
+      pendingFallback={<UserFavReviewPageSkeleton />}
       rejectedFallback={UserPageErrorFallback}
     >
-      <PageContainer>
+      <PageContainer className='bg-grey-75'>
         <UserFavReviewPage />
       </PageContainer>
     </AsyncBoundary>
