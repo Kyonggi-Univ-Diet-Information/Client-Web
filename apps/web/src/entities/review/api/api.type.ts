@@ -34,8 +34,10 @@ export type RecentReview = Pick<
 > &
   Partial<ReviewKeywords> & {
     foodId: number;
+    foodName: string;
     reviewId: number;
     restaurantType: FoodCourt;
+    likedCount: number;
   };
 
 export type ReviewPost = Pick<Review, 'rating' | 'title' | 'content'> &

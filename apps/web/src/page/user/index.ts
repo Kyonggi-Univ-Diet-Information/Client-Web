@@ -5,6 +5,6 @@ export { default as UserReviewPage } from './ui/UserReviewPage';
 export { default as UserPageErrorFallback } from './ui/UserPageErrorFallback';
 export {
   default as UserPageSkeleton,
-  UserReviewPageSkeleton,
   UserFavReviewPageSkeleton,
+  UserReviewPageSkeleton,
 } from './ui/UserPageSkeleton';
