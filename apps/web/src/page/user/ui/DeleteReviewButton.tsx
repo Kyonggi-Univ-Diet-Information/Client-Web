@@ -1,9 +1,9 @@
 'use client';
 
+import { Dialog } from '@kiryong/design-system';
 import { useState, useTransition } from 'react';
 import { useSWRConfig } from 'swr';
 
-import { Dialog } from '@kiryong/design-system';
 
 import { removeReview } from '@/features/review/api/removeReview';
 
