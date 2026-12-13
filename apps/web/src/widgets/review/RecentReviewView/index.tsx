@@ -1,6 +1,6 @@
 import { Section } from '@kiryong/design-system';
 
-import { getRecentReviewsAction } from '../getRecentReviewsAction';
+import { getRecentReviewsAction } from '../api/getRecentReviewsAction';
 import RecentReviewFeed from '../RecentReviewFeed';
 import * as styles from './index.css';
 

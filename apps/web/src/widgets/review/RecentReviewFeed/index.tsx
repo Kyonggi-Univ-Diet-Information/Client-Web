@@ -15,8 +15,8 @@ import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 import { getRelativeDate, parseReviewDate } from '@/shared/lib';
 import { Loader } from '@/shared/ui';
 
-import { getRecentReviewsAction } from '../getRecentReviewsAction';
 import * as styles from './index.css';
+import { getRecentReviewsAction } from '../api/getRecentReviewsAction';
 import ReviewActionMenu from '../ReviewActionMenu';
 
 type ReviewWithMenuName = RecentReview & { menuName: string };
