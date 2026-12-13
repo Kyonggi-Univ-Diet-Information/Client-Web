@@ -1,11 +1,11 @@
 'use server';
 
-import { revalidateMenuFavoriteCache } from '@/features/campus/model/revalidateMenuFavoriteCache';
+import { revalidateMenuFavCache } from '@/features/campus/model/revalidateMenuFavCache';
 
 import { ENDPOINT, type FoodCourt, Http } from '@/shared/api';
 import { runServerAction, type ServerActionResult } from '@/shared/lib';
 
-export const toggleMenuFavorite = async (
+export const toggleMenuFav = async (
   type: FoodCourt,
   foodId: number,
 ): Promise<ServerActionResult> =>
@@ -14,5 +14,5 @@ export const toggleMenuFavorite = async (
       request: ENDPOINT.MENU_FAVORITE.TOGGLE(type, foodId),
       authorize: true,
     });
-    revalidateMenuFavoriteCache(type, foodId);
+    revalidateMenuFavCache(type, foodId);
   }, '찜 처리에 실패했습니다');

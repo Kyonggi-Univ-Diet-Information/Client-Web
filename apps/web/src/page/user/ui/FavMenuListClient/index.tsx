@@ -7,7 +7,7 @@ import { useState, useTransition } from 'react';
 
 import CampusMenuImage from '@/widgets/campus/CampusMenuImage';
 
-import { toggleMenuFavorite } from '@/features/campus/api/toggleMenuFavorite';
+import { toggleMenuFav } from '@/features/campus/api/toggleMenuFav';
 
 import type { FavMenuFood } from '@/entities/user/api/fetchUserFavMenu';
 
@@ -43,7 +43,7 @@ function FavMenuCardItem({
     if (isPending) return;
     startTransition(async () => {
       onUnfav(item.restaurantType, item.foodId);
-      const result = await toggleMenuFavorite(item.restaurantType, item.foodId);
+      const result = await toggleMenuFav(item.restaurantType, item.foodId);
       if (!result.success) {
         snackbar.error(
           '찜 취소에 실패했어요! 계속 문제가 발생할 경우 관리자에게 문의해 주세요!',

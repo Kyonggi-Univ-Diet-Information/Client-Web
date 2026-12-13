@@ -11,7 +11,7 @@ import ReviewPreviewCarousel from '@/widgets/review/ReviewPreviewCarousel';
 import { parseReviewReferrer } from '@/features/review/model/reviewFunnel';
 
 import { fetchCampusMenuDetail } from '@/entities/campus/api/fetchCampusMenuDetail';
-import { fetchMenuFavoriteStatus } from '@/entities/campus/api/fetchMenuFavoriteStatus';
+import { fetchMenuFavStatus } from '@/entities/campus/api/fetchMenuFavStatus';
 import { fetchReviewCount } from '@/entities/review/api/fetchReviewCount';
 import { getReviewsAction } from '@/entities/review/api/getReviewsAction';
 
@@ -54,7 +54,7 @@ export default async function ReviewPage({
   const [menuDetail, isFaved] = await Promise.all([
     fetchCampusMenuDetail(foodCourt, foodId),
     isAuthenticated
-      ? fetchMenuFavoriteStatus(foodCourt, foodId)
+      ? fetchMenuFavStatus(foodCourt, foodId)
       : Promise.resolve(false),
   ]);
 

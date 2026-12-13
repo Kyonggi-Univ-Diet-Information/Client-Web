@@ -9,8 +9,8 @@ import type {
   SallyBoxFoodReviewRes,
 } from '@/entities/review/api/api.type';
 import { fetchReviewFavCount } from '@/entities/review/api/fetchReviewFavCount';
-import { fetchReviewFaved } from '@/entities/review/api/fetchReviewFaved';
 import { fetchReviewPaged } from '@/entities/review/api/fetchReviewPaged';
+import { fetchUserFavReviewByFoodCourt } from '@/entities/review/api/fetchUserFavReviewByFoodCourt';
 
 import { type FoodCourt } from '@/shared/api';
 import { AuthService } from '@/shared/lib';
@@ -56,7 +56,7 @@ export async function getReviewsAction(
     fetchReviewPaged(type, foodId, pageNo, sort, hasImage),
   ]);
 
-  const likedReviewItems = isAuthenticated ? await fetchReviewFaved(type) : [];
+  const likedReviewItems = isAuthenticated ? await fetchUserFavReviewByFoodCourt(type) : [];
   const likedReviewIds = getReviewIdsFromFaved(likedReviewItems);
 
   const reviewsWithMetadata = await Promise.all(

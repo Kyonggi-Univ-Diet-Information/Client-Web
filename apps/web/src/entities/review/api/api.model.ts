@@ -38,7 +38,7 @@ export interface RemoveReviewFavResponse {
   error?: string;
 }
 
-export interface FetchReviewFavedRequest {
+export interface FetchUserFavReviewByFoodCourtRequest {
   type: FoodCourt;
 }
 

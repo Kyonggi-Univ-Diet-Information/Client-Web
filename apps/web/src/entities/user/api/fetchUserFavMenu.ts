@@ -1,7 +1,7 @@
 import { ENDPOINT, type FoodCourt, Http } from '@/shared/api';
 import type { BasePagedResponse } from '@/shared/api';
 import type { SubRestaurant } from '@/shared/constants';
-import { menuFavoriteKeys } from '@/shared/lib';
+import { menuFavKeys } from '@/shared/lib';
 
 export type FavMenuFood = {
   foodId: number;
@@ -20,7 +20,7 @@ export const fetchUserFavMenu = async (
     authorize: true,
     cache: 'force-cache',
     next: {
-      tags: [menuFavoriteKeys.list.tag(page)],
+      tags: [menuFavKeys.list.tag(page)],
       revalidate: 60 * 5,
     },
   });

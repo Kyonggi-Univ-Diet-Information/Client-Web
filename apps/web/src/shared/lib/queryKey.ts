@@ -83,7 +83,7 @@ export const memberKeys = {
   ),
 } as const;
 
-export const menuFavoriteKeys = {
+export const menuFavKeys = {
   all: createQueryKeyFactory(() => ['menu-favorites'] as const),
   status: createQueryKeyFactory(
     (type: FoodCourt, foodId: number) =>

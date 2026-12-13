@@ -5,7 +5,7 @@ import type { FetchReviewLikedRes } from '@/entities/review/api/api.type';
 import { ENDPOINT, type FoodCourt, Http } from '@/shared/api';
 import { reviewKeys } from '@/shared/lib';
 
-export const fetchReviewFaved = async (
+export const fetchUserFavReviewByFoodCourt = async (
   type: FoodCourt,
 ): Promise<FetchReviewLikedRes[]> => {
   const data = await Http.get<FetchReviewLikedRes[]>({

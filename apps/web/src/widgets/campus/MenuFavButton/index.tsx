@@ -5,7 +5,7 @@ import { Heart } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState, useTransition } from 'react';
 
-import { toggleMenuFavorite } from '@/features/campus/api/toggleMenuFavorite';
+import { toggleMenuFav } from '@/features/campus/api/toggleMenuFav';
 
 import { type FoodCourt } from '@/shared/api';
 
@@ -40,7 +40,7 @@ export default function MenuFavButton({
     setIsFaved(nextFaved);
 
     startTransition(async () => {
-      const result = await toggleMenuFavorite(type, foodId);
+      const result = await toggleMenuFav(type, foodId);
       if (!result.success) {
         setIsFaved(!nextFaved);
         snackbar.error(
