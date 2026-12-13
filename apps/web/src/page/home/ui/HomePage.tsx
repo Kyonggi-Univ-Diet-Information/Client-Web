@@ -19,7 +19,7 @@ export default async function HomePage() {
     {
       href: `/campus/${FOOD_COURT_ID.KYONGSUL}/${RESTAURANT_ID_BY_NAME.MANKWON}`,
       title: '경슐랭',
-      location: '제 1복지관 지하 1층',
+      location: '제1복지관 지하 1층',
       operatingHours: '10:30-19:00',
       orderDeadline: '18:30',
     },
@@ -40,34 +40,33 @@ export default async function HomePage() {
   ];
 
   return (
-    <PageContainer className='gap-0 bg-grey-100 p-0 lg:px-0'>
+    <PageContainer className='bg-grey-100 gap-0 p-0 lg:px-0'>
       {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <div className='lg:px-gutter flex flex-1 flex-col lg:mx-auto lg:grid lg:w-full lg:max-w-[1180px] lg:grid-cols-3 lg:content-start lg:gap-x-4 lg:gap-y-6 lg:pt-safe-6rem lg:pb-16'>
-        <Section className='md:px-gutter px-4 pt-safe-5rem lg:col-span-3 lg:p-0'>
+      <div className='lg:px-gutter lg:pt-safe-6rem flex flex-1 flex-col lg:mx-auto lg:grid lg:w-full lg:max-w-[1180px] lg:grid-cols-3 lg:content-start lg:gap-x-4 lg:gap-y-6 lg:pb-16'>
+        <Section className='md:px-gutter pt-safe-5rem px-4 lg:col-span-3 lg:p-0'>
           <div className='lg:hidden'>
             <CampusFoodCourtSwitcher campusFoodCourts={CampusFoodCourts} />
           </div>
           <div className='hidden lg:flex lg:flex-col lg:gap-3'>
-            <h2 className='px-1 text-lg leading-26 font-semibold tracking-tight-5 text-grey-900'>
+            <h2 className='tracking-tight-5 text-grey-900 px-1 text-lg leading-26 font-semibold'>
               교내 식당
             </h2>
             <CampusFoodCourtGrid campusFoodCourts={CampusFoodCourts} />
           </div>
         </Section>
-        <Section className='md:px-gutter p-4 lg:sticky lg:top-safe-5rem lg:col-start-3 lg:row-start-2 lg:p-0'>
+        <Section className='md:px-gutter lg:top-safe-5rem px-4 py-2 lg:sticky lg:col-start-3 lg:row-start-2 lg:p-0'>
           <ReviewLinkButton />
-          <GoogleAdSlot
-            slotId={process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT_ID}
-          />
+          <GoogleAdSlot slotId={process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT_ID} />
         </Section>
-        <div className='flex flex-1 flex-col bg-white pb-safe-5rem lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:overflow-hidden lg:rounded-2xl lg:pb-6'>
-          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-          <header className='md:px-gutter pt-[18px] pr-5 pb-3.5 pl-6 lg:px-6'>
-            <h2 className='text-lg leading-26 font-semibold tracking-tight-5 text-grey-900'>
-              이번주 기숙사 메뉴
-            </h2>
-          </header>
-          <DormSection dormMenu={dormMenu} className='lg:px-6' />
+        <div className='pb-safe-5rem bg-grey-100 flex flex-1 flex-col px-4 lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:overflow-hidden lg:rounded-2xl lg:bg-white lg:p-0 lg:pb-6'>
+          <div className='overflow-hidden rounded-2xl bg-white lg:rounded-none'>
+            <header className='px-5 pt-[18px] pb-3.5'>
+              <h2 className='tracking-tight-5 text-grey-900 text-lg leading-26 font-semibold'>
+                이번주 기숙사 메뉴
+              </h2>
+            </header>
+            <DormSection dormMenu={dormMenu} className='lg:px-6' />
+          </div>
         </div>
       </div>
     </PageContainer>
@@ -81,12 +80,12 @@ function ReviewLinkButton() {
     <ReviewCallout campusHref={campusHref}>
       <AnimatedCard index={0} animationType='spring'>
         <div className='flex items-center gap-3'>
-          <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-grey-50'>
+          <div className='bg-grey-50 flex size-10 shrink-0 items-center justify-center rounded-lg'>
             {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-          <ChatIcon className='text-primary-500 size-[26px] opacity-80' />
+            <ChatIcon className='text-primary-500 size-[26px]' />
           </div>
           <div className='flex flex-col'>
-            <span className='text-base font-semibold text-grey-900'>
+            <span className='text-grey-900 text-base font-semibold'>
               식사 후기 남기기
             </span>
             <span className='text-body-sm text-grey-600'>
