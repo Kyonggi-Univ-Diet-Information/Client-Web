@@ -34,6 +34,7 @@
   --radius-2xl: calc(0.625rem + 8px);
   --font-gyeonggiTitleBold: 'gyeonggiTitleBold', sans-serif;
   --font-pretendard: 'Pretendard', sans-serif;
+  --font-gothic-condensed: 'Special Gothic Condensed One', sans-serif;
 }
 
 @layer base {
