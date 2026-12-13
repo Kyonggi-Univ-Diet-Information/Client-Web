@@ -24,8 +24,9 @@
     "@radix-ui/react-checkbox": "^1.4.1",
     "@radix-ui/react-select": "^2.2.6",
     "@radix-ui/react-slot": "^1.2.3",
+    "@vanilla-extract/css": "^1.21.3",
+    "@vanilla-extract/recipes": "^0.5.7",
     "@vercel/analytics": "^1.5.0",
-    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "dayjs-ext": "2.1.1",
@@ -40,7 +41,6 @@
     "react-hook-form": "^7.65.0",
     "sonner": "^2.0.7",
     "swr": "^2.3.6",
-    "tailwind-merge": "^3.3.1",
     "zustand": "^5.0.3"
   },
   "devDependencies": {
@@ -59,6 +59,8 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vanilla-extract/jest-transform": "^1.1.22",
+    "@vanilla-extract/next-plugin": "^2.5.2",
     "baseline-browser-mapping": "^2.9.19",
     "critters": "^0.0.24",
     "cssnano": "^7.0.7",
