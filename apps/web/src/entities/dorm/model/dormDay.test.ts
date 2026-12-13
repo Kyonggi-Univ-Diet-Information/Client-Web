@@ -1,4 +1,4 @@
-import { isWeekend } from './date';
+import { isWeekend } from './dormDay';
 
 describe('isWeekend', () => {
   it('토요일과 일요일은 주말이다', () => {

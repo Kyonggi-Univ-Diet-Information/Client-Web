@@ -1,10 +1,10 @@
 'use client';
 
-import { isWeekend } from '@/entities/dorm/model/date';
 import {
   DORM_DAY_NAME,
   DORM_DAY_SHORT,
   type DormDay,
+  isWeekend,
 } from '@/entities/dorm/model/dormDay';
 
 import * as styles from './index.css';
