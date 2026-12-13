@@ -2,7 +2,7 @@
 
 import { AuthService } from '@/shared/lib';
 
-export async function fetchIsAuthenticated() {
+export async function getIsAuthenticatedAction() {
   try {
     const isAuthenticated = await AuthService.isAuthenticated();
 

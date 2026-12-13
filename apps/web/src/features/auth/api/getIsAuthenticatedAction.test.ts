@@ -1,12 +1,12 @@
 import { AuthService } from '@/shared/lib';
 
-import { fetchIsAuthenticated } from './fetchIsAuthenticated';
+import { getIsAuthenticatedAction } from './getIsAuthenticatedAction';
 
 jest.mock('@/shared/lib/auth', () => ({
   AuthService: { isAuthenticated: jest.fn() },
 }));
 
-describe('fetchIsAuthenticated', () => {
+describe('getIsAuthenticatedAction', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     jest.spyOn(console, 'error').mockImplementation(() => {});
@@ -19,7 +19,7 @@ describe('fetchIsAuthenticated', () => {
   it('로그인 상태를 그대로 반환한다', async () => {
     (AuthService.isAuthenticated as jest.Mock).mockResolvedValue(true);
 
-    await expect(fetchIsAuthenticated()).resolves.toEqual({
+    await expect(getIsAuthenticatedAction()).resolves.toEqual({
       isAuthenticated: true,
     });
   });
@@ -29,7 +29,7 @@ describe('fetchIsAuthenticated', () => {
       new Error('cookie error'),
     );
 
-    await expect(fetchIsAuthenticated()).resolves.toEqual({
+    await expect(getIsAuthenticatedAction()).resolves.toEqual({
       isAuthenticated: false,
     });
   });
