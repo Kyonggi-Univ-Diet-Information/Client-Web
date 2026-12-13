@@ -60,6 +60,7 @@ export default async function HomePage() {
         </Section>
         <div className='pb-safe-5rem bg-grey-100 flex flex-1 flex-col px-4 lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:overflow-hidden lg:rounded-2xl lg:bg-white lg:p-0 lg:pb-6'>
           <div className='overflow-hidden rounded-2xl bg-white lg:rounded-none'>
+            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
             <header className='px-5 pt-[18px] pb-3.5'>
               <h2 className='tracking-tight-5 text-grey-900 text-lg leading-26 font-semibold'>
                 이번주 기숙사 메뉴
