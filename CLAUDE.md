@@ -139,7 +139,7 @@ src/
   - `Http.get/post/del` — goes through BFF route (`/api/bff/*`)
   - `Http.getDirect/postDirect` — calls external API directly (build-time / auth only)
   - 401 responses trigger auto-redirect to login
-- **Query keys**: factory in `src/shared/api/apiKeys.ts` — shared between SWR and Next.js cache tags
+- **Query keys**: factory in `src/shared/lib/queryKey.ts` — shared between SWR and Next.js cache tags (`src/shared/api/apiKeys.ts`는 쿠키 키)
 - **Server actions**: mutation은 `features/{slice}/api/`, 조회용 서버 액션(`getReviewsAction` 등)은 `entities/{slice}/api/` — mutation은 `runServerAction()` from `src/shared` 사용
 
 ### State Management
