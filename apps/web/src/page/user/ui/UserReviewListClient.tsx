@@ -1,7 +1,8 @@
 'use client';
 
 import { ChevronRight } from 'lucide-react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import useSWR from 'swr';
 
 import {
@@ -9,13 +10,23 @@ import {
   userReviewsFetcher,
 } from '@/features/user/api/userSWR';
 
+import { getRecentMenus, type RecentMenu } from '@/entities/campus/model/recentMenus';
+
+import { FOOD_COURT_ID } from '@/shared/api';
+import { RESTAURANT_ID_BY_NAME } from '@/shared/constants/campus/restaurant';
 import { memberKeys } from '@/shared/lib/queryKey';
 
+import RecentMenuSheet from './RecentMenuSheet';
 import { UserReviewPageSkeleton } from './UserPageSkeleton';
 import UserReviewCard from './UserReviewCard';
 import UserReviewTabs from './UserReviewTabs';
 
+const CAMPUS_HREF = `/campus/${FOOD_COURT_ID.KYONGSUL}/${RESTAURANT_ID_BY_NAME.MANKWON}`;
+
 export default function UserReviewListClient() {
+  const router = useRouter();
+  const [recentMenus, setRecentMenus] = useState<RecentMenu[] | null>(null);
+
   const { data: reviewsData, isLoading: reviewsLoading } = useSWR(
     memberKeys.reviews(0),
     userReviewsFetcher,
@@ -29,6 +40,15 @@ export default function UserReviewListClient() {
 
   const myCount = reviewsData?.totalElements ?? 0;
   const likedCount = favData?.totalElements ?? 0;
+
+  const handleWriteReview = () => {
+    const menus = getRecentMenus();
+    if (menus.length === 0) {
+      router.push(CAMPUS_HREF);
+      return;
+    }
+    setRecentMenus(menus);
+  };
 
   return (
     <div className='flex flex-1 flex-col gap-4'>
@@ -50,13 +70,14 @@ export default function UserReviewListClient() {
           <p className='text-grey-900 text-sm font-semibold'>
             내가 쓴 리뷰가 없어요.
           </p>
-          <Link
-            href='/review'
+          <button
+            type='button'
+            onClick={handleWriteReview}
             className='bg-kakao-label flex items-center gap-1 rounded-full py-3 pr-2 pl-3 text-sm font-semibold text-white shadow-md'
           >
             리뷰 작성하기
             <ChevronRight size={14} />
-          </Link>
+          </button>
         </div>
       ) : (
         <div className='md:px-gutter flex flex-col gap-2 px-4'>
@@ -67,6 +88,14 @@ export default function UserReviewListClient() {
             />
           ))}
         </div>
+      )}
+
+      {recentMenus && (
+        <RecentMenuSheet
+          menus={recentMenus}
+          campusHref={CAMPUS_HREF}
+          onClose={() => setRecentMenus(null)}
+        />
       )}
     </div>
   );
