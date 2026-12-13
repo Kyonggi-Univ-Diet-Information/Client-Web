@@ -38,6 +38,16 @@ export default createHandler(() => (
             name='description'
             content='오늘의 학식, 더 이상 고민 말고 기밥하세요!'
           />
+          <link rel='preconnect' href='https://fonts.googleapis.com' />
+          <link
+            rel='preconnect'
+            href='https://fonts.gstatic.com'
+            crossorigin=''
+          />
+          <link
+            rel='stylesheet'
+            href='https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap'
+          />
           <link rel='icon' href='/favicon/favicon.png' type='image/png' />
           <link rel='manifest' href='/config/manifest.json' />
           <meta property='og:title' content='기룡아 밥먹자!' />

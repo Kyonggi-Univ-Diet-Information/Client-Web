@@ -49,6 +49,10 @@
 
   --color-danger: #ef4444;
 
+  --color-ink: #222222;
+  --color-ink-sub: #444444;
+  --color-device: #1a0a05;
+
   --breakpoint-*: initial;
   --breakpoint-sm: 480px;
   --breakpoint-md: 768px;
