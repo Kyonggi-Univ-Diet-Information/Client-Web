@@ -2,10 +2,11 @@ import { Suspense } from 'react';
 
 import { SearchInput } from '@/page/search';
 
+import { inputFallback } from './page.css';
+
 export default function SearchPage() {
   return (
-    // eslint-disable-next-line tailwindcss/no-arbitrary-value
-    <Suspense fallback={<div className='h-[68px]' />}>
+    <Suspense fallback={<div className={inputFallback} />}>
       <SearchInput />
     </Suspense>
   );

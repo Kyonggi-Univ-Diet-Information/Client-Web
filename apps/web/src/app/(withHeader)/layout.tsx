@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 
 import { BottomNavBar, Header } from '@/widgets/layout';
 
+import { main } from './layout.css';
+
 export const metadata: Metadata = {
   title: '기룡아 밥먹자',
   description: '경기대학교 내부 식당 정보를 쉽게 찾아봐요!',
@@ -17,7 +19,7 @@ export default function HeaderLayout({ children, modal }: Props) {
   return (
     <>
       <Header />
-      <main className='relative flex min-h-dvh'>{children}</main>
+      <main className={main}>{children}</main>
       <BottomNavBar />
       {modal}
     </>

@@ -4,6 +4,8 @@ import { PageContainer } from '@/widgets/layout';
 
 import { AsyncBoundary, Loader } from '@/shared/ui';
 
+import { userContainer } from './page.css';
+
 export const dynamic = 'force-dynamic';
 
 export default async function Page() {
@@ -12,7 +14,7 @@ export default async function Page() {
       pendingFallback={<Loader />}
       rejectedFallback={UserPageErrorFallback}
     >
-      <PageContainer className='gap-0 bg-grey-100'>
+      <PageContainer className={userContainer}>
         <UserPage />
       </PageContainer>
     </AsyncBoundary>

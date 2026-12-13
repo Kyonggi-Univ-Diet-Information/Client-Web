@@ -7,6 +7,8 @@ import { SORTING_TYPE, type SortingType } from '@/entities/search/model/search';
 
 import { FOOD_COURT, FOOD_COURT_NAME, type FoodCourt } from '@/shared/api';
 
+import * as styles from './page.css';
+
 export default async function SearchPage({
   searchParams,
 }: {
@@ -40,15 +42,14 @@ export default async function SearchPage({
       <ChipNavigation
         tabs={restaurantTabs}
         currentTabKey={restaurantType}
-        className='pt-3'
+        className={styles.chipNavigation}
       />
-      <div className='h-2.5 shrink-0 bg-grey-100' />
+      <div className={styles.divider} />
       <Suspense
         key={`${q}-${restaurantType}-${sort}`}
         fallback={
           <>
-            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-          <div className='h-[46px]' />
+            <div className={styles.sortFallback} />
             <SearchSkeleton />
             <SearchSkeleton />
             <SearchSkeleton />
