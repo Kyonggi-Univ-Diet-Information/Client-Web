@@ -14,7 +14,6 @@ export const chipRow = style([
     display: 'flex',
     gap: '0.5rem',
     overflowX: 'hidden',
-    borderBottom: `1px solid ${vars.color.grey100}`,
     paddingInline: '1rem',
     paddingBlock: '0.5rem',
   },
