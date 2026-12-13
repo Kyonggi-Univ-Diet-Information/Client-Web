@@ -10,7 +10,7 @@ interface TabOption {
 const TAB_SIZE_STYLES = {
   sm: {
     button: 'h-10 py-2.5 text-base',
-    track: 'h-1',
+    track: 'h-0.5',
   },
   md: {
     button: 'h-12 py-3 text-lg',
