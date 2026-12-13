@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { cn } from '../lib/cn';
+import { cardContent, cardDiv, cardHeader, cardLink } from './Card.css';
 
 export default function Card({
   href,
@@ -14,37 +15,25 @@ export default function Card({
 }) {
   if (href) {
     return (
-      <Link
-        href={href}
-        prefetch
-        className={cn(
-          'bg-grey-100/50 hover:bg-grey-100 active:bg-grey-100 flex min-w-60 flex-shrink-0 flex-col gap-2 overflow-hidden rounded-2xl p-4 transition-all duration-300',
-          className,
-        )}
-      >
+      <Link href={href} prefetch className={cn(cardLink, className)}>
         {children}
       </Link>
     );
   }
 
   return (
-    <div
-      className={cn(
-        'bg-grey-100/50 flex min-w-60 flex-shrink-0 flex-col gap-2 overflow-hidden rounded-2xl p-4',
-        className,
-      )}
-    >
+    <div className={cn(cardDiv, className)}>
       {children}
     </div>
   );
 }
 
 function CardHeader({ children }: { children: ReactNode }) {
-  return <p className='font-semibold'>{children}</p>;
+  return <p className={cardHeader}>{children}</p>;
 }
 
 function CardContent({ children }: { children: ReactNode }) {
-  return <div className='flex flex-col gap-1'>{children}</div>;
+  return <div className={cardContent}>{children}</div>;
 }
 
 Card.Header = CardHeader;

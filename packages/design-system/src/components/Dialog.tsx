@@ -2,6 +2,18 @@
 
 import { useEffect } from 'react';
 
+import {
+  dialogActions,
+  dialogCancelButton,
+  dialogConfirmButton,
+  dialogContainer,
+  dialogDescription,
+  dialogOverlay,
+  dialogPanel,
+  dialogTextGroup,
+  dialogTitle,
+} from './Dialog.css';
+
 interface DialogProps {
   open: boolean;
   title: string;
@@ -35,43 +47,37 @@ export default function Dialog({
   if (!open) return null;
 
   return (
-    <div className='fixed inset-0 z-60 flex items-center justify-center'>
+    <div className={dialogContainer}>
       <button
         type='button'
         aria-label='닫기'
         onClick={onClose}
         disabled={pending}
-        className='absolute inset-0 bg-black/30'
+        className={dialogOverlay}
       />
       <div
         role='alertdialog'
         aria-modal='true'
         aria-labelledby='dialog-title'
         aria-describedby={description ? 'dialog-description' : undefined}
-        className='relative z-10 flex w-[264px] flex-col gap-[15px] rounded-2xl bg-white px-[18px] py-5'
+        className={dialogPanel}
       >
-        <div className='text-grey-900 flex flex-col gap-[3px]'>
-          <h2
-            id='dialog-title'
-            className='text-xl leading-7 font-semibold tracking-[-0.48px]'
-          >
+        <div className={dialogTextGroup}>
+          <h2 id='dialog-title' className={dialogTitle}>
             {title}
           </h2>
           {description && (
-            <p
-              id='dialog-description'
-              className='text-base leading-6 tracking-[-0.32px]'
-            >
+            <p id='dialog-description' className={dialogDescription}>
               {description}
             </p>
           )}
         </div>
-        <div className='flex gap-2'>
+        <div className={dialogActions}>
           <button
             type='button'
             onClick={onClose}
             disabled={pending}
-            className='bg-grey-100 text-grey-700 flex-1 rounded-lg py-[9px] text-sm leading-5 font-medium disabled:opacity-50'
+            className={dialogCancelButton}
           >
             {cancelText}
           </button>
@@ -79,7 +85,7 @@ export default function Dialog({
             type='button'
             onClick={onConfirm}
             disabled={pending}
-            className='bg-grey-900 flex-1 rounded-lg py-[9px] text-sm leading-5 font-medium text-white disabled:opacity-50'
+            className={dialogConfirmButton}
           >
             {confirmText}
           </button>

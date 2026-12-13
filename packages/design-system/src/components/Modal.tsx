@@ -1,6 +1,20 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+import {
+  modalCloseButton,
+  modalCloseLink,
+  modalContainer,
+  modalFooterEl,
+  modalHeaderEl,
+  modalHeaderSubtitle,
+  modalHeaderTitle,
+  modalOverlay,
+  modalOverlayLink,
+  modalPanel,
+  modalPanelContent,
+} from './Modal.css';
+
 export default function Modal({
   children,
   href,
@@ -15,30 +29,30 @@ export default function Modal({
   const useCallbackClose = typeof onClose === 'function';
 
   return (
-    <div className='fixed inset-0 z-60 flex items-center justify-center'>
+    <div className={modalContainer}>
       {useCallbackClose ? (
         <button
           type='button'
           onClick={onClose}
           disabled={closeDisabled}
-          className='absolute inset-0 bg-black/30 backdrop-blur-xs disabled:pointer-events-none disabled:opacity-50'
+          className={modalOverlay}
           aria-label='닫기'
         />
       ) : (
         <Link
-          className='absolute inset-0 bg-black/30 backdrop-blur-xs'
+          className={modalOverlayLink}
           href={href ?? '/'}
           replace
         />
       )}
 
-      <div className='relative z-10 mx-4 w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl'>
+      <div className={modalPanel}>
         {useCallbackClose ? (
           <button
             type='button'
             onClick={onClose}
             disabled={closeDisabled}
-            className='bg-grey-100 text-grey-500 hover:bg-grey-200 absolute top-4 right-4 flex size-8 items-center justify-center rounded-full disabled:opacity-50'
+            className={modalCloseButton}
             aria-label='닫기'
           >
             ✕
@@ -47,13 +61,13 @@ export default function Modal({
           <Link
             href={href ?? '/'}
             replace
-            className='bg-grey-100 text-grey-500 hover:bg-grey-200 absolute top-4 right-4 flex size-8 items-center justify-center rounded-full'
+            className={modalCloseLink}
           >
             ✕
           </Link>
         )}
 
-        <div className='flex flex-col gap-4'>{children}</div>
+        <div className={modalPanelContent}>{children}</div>
       </div>
     </div>
   );
@@ -67,15 +81,15 @@ function ModalHeader({
   subtitle?: string;
 }) {
   return (
-    <p className='flex flex-col'>
-      <span className='font-semibold'>{title}</span>
-      {subtitle && <span className='text-grey-600 text-sm'>{subtitle}</span>}
+    <p className={modalHeaderEl}>
+      <span className={modalHeaderTitle}>{title}</span>
+      {subtitle && <span className={modalHeaderSubtitle}>{subtitle}</span>}
     </p>
   );
 }
 
 function ModalFooter({ children }: { children: ReactNode }) {
-  return <div className='flex justify-end'>{children}</div>;
+  return <div className={modalFooterEl}>{children}</div>;
 }
 
 Modal.Header = ModalHeader;
