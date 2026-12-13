@@ -1,4 +1,4 @@
-import type { DormDay } from '@/shared/types/dorm';
+import type { DormDay } from '@/shared/types';
 
 export type { DormDay };
 

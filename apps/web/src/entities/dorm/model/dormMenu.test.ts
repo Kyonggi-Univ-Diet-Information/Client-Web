@@ -1,4 +1,4 @@
-import { getDisplayStatus } from './DormMenuAll';
+import { getDisplayStatus } from './dormMenu';
 
 describe('getDisplayStatus', () => {
   it('주말에 메뉴가 없으면 미운영으로 본다', () => {

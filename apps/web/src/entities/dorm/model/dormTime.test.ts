@@ -1,4 +1,4 @@
-import { getServingStatus } from './DormMealCard';
+import { getServingStatus } from './dormTime';
 
 describe('getServingStatus', () => {
   afterEach(() => {
