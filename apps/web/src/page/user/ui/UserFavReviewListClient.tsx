@@ -44,7 +44,7 @@ export default function UserFavReviewListClient() {
   const likedCount = data?.totalElements ?? 0;
 
   return (
-    <div className='flex flex-col gap-4'>
+    <div className='flex flex-1 flex-col gap-4'>
       <div className='md:px-gutter relative bg-white px-4'>
         <div className='relative z-1'>
           <UserReviewTabs
@@ -59,7 +59,7 @@ export default function UserFavReviewListClient() {
       {isLoading ? (
         <UserFavReviewPageSkeleton />
       ) : data?.content.length === 0 ? (
-        <div className='flex flex-col items-center gap-3'>
+        <div className='flex flex-1 flex-col items-center justify-center gap-3'>
           <p className='text-grey-900 text-sm font-semibold'>
             공감한 리뷰가 없어요.
           </p>

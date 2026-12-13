@@ -1,6 +1,7 @@
 'use client';
 
 import { Star } from 'lucide-react';
+import Link from 'next/link';
 import { useCallback, useEffect, useRef } from 'react';
 import useSWRInfinite from 'swr/infinite';
 
@@ -97,7 +98,7 @@ function RecentReviewCard({ review }: { review: ReviewWithMenuName }) {
   });
 
   return (
-    <a
+    <Link
       href={href}
       className='flex flex-col gap-3 rounded-2xl border border-grey-100 bg-white px-2.5 py-3.5 transition-colors hover:bg-grey-50 active:bg-grey-50'
     >
@@ -150,7 +151,7 @@ function RecentReviewCard({ review }: { review: ReviewWithMenuName }) {
           </p>
         </>
       )}
-    </a>
+    </Link>
   );
 }
 

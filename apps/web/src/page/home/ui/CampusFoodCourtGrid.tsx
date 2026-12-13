@@ -15,10 +15,15 @@ export default function CampusFoodCourtGrid({
           // eslint-disable-next-line tailwindcss/no-arbitrary-value
           className='flex flex-col gap-3 rounded-[16px] bg-white p-4'
         >
-          <span className='px-1 text-base font-semibold text-grey-900'>
+          <span className='text-grey-900 px-1 text-base font-semibold'>
             {campusFoodCourt.title}
           </span>
-          <CampusFoodCourtCard {...campusFoodCourt} viewMenuText='메뉴보기' />
+
+          <CampusFoodCourtCard
+            {...campusFoodCourt}
+            viewMenuText='메뉴보기'
+            className='rounded-none bg-transparent p-0'
+          />
         </div>
       ))}
     </div>

@@ -78,7 +78,8 @@ export interface GA4ReviewActionParams extends GA4BaseParams {
 export type GA4ReviewReferrer =
   | 'menu_detail'
   | 'menu_detail_review_list'
-  | 'home_recent';
+  | 'home_recent'
+  | 'user_recent';
 
 export type GA4ReviewFlowVersion = 'legacy' | 'revamp_v1';
 
