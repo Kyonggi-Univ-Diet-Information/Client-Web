@@ -4,11 +4,12 @@ import { Dialog } from '@kiryong/design-system';
 import { useState, useTransition } from 'react';
 import { useSWRConfig } from 'swr';
 
-
 import { removeReview } from '@/features/review/api/removeReview';
 
 import type { FoodCourt } from '@/shared/api';
 import { memberKeys } from '@/shared/lib/queryKey';
+
+import * as styles from './DeleteReviewButton.css';
 
 interface DeleteReviewButtonProps {
   reviewId: number;
@@ -40,7 +41,7 @@ export default function DeleteReviewButton({
       <button
         type='button'
         onClick={() => setOpen(true)}
-        className='rounded-full bg-grey-100 px-2.5 py-1 text-body-sm leading-18 text-grey-500'
+        className={styles.button}
       >
         삭제
       </button>

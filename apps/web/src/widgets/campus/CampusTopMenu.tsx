@@ -9,6 +9,7 @@ import type { CampusTopMenu } from '@/entities/campus/api/api.type';
 import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 
 import CampusMenuImage from './CampusMenuImage';
+import * as styles from './CampusTopMenu.css';
 
 export default async function CampusTopMenu() {
   const topMenus = await fetchTopMenu();
@@ -17,9 +18,9 @@ export default async function CampusTopMenu() {
     return (
       <Section>
         <Section.Header title='리뷰 가장 많은 메뉴' />
-        <div className='flex flex-col items-center gap-2 py-10 text-grey-400'>
-          <span className='font-tossFace text-3xl'>😶</span>
-          <p className='text-sm font-medium'>아직 리뷰가 없어요</p>
+        <div className={styles.empty}>
+          <span className={styles.emptyEmoji}>😶</span>
+          <p className={styles.emptyText}>아직 리뷰가 없어요</p>
         </div>
       </Section>
     );
@@ -30,7 +31,7 @@ export default async function CampusTopMenu() {
   return (
     <Section>
       <Section.Header title='리뷰 가장 많은 메뉴' />
-      <div className='flex flex-col'>
+      <div className={styles.list}>
         {top3.map((menu, i) => (
           <RankListCard key={menu.id} menu={menu} rank={i + 1} />
         ))}
@@ -44,32 +45,24 @@ function RankListCard({ menu, rank }: { menu: CampusTopMenu; rank: number }) {
   const href = `/review/${FOOD_COURT_ID[menu.restaurantType]}/${menu.id}`;
 
   return (
-    <Link
-      href={href}
-      prefetch
-      className='flex items-center gap-2 transition-colors hover:bg-grey-50 active:bg-grey-50'
-    >
+    <Link href={href} prefetch className={styles.card}>
       <CampusMenuImage
         menuId={menu.id}
         foodCourt={menu.restaurantType}
-        className='size-12 shrink-0 rounded'
+        className={styles.image}
         sizes='48px'
       />
-      <div className='flex flex-1 items-center justify-between overflow-hidden border-b border-grey-100 py-2.5'>
-        <div className='flex min-w-0 flex-1 items-center gap-2.5'>
-          <span className='w-4 shrink-0 text-center text-base font-bold text-grey-900'>
-            {rank}
-          </span>
-          <div className='flex min-w-0 flex-1 flex-col gap-px'>
-            <span className='truncate text-base font-medium text-grey-900'>
-              {menu.name}
-            </span>
-            <span className='text-xs text-grey-400'>
+      <div className={styles.body}>
+        <div className={styles.main}>
+          <span className={styles.rank}>{rank}</span>
+          <div className={styles.text}>
+            <span className={styles.name}>{menu.name}</span>
+            <span className={styles.meta}>
               {foodCourtName} · {menu.reviewCount}개 리뷰
             </span>
           </div>
         </div>
-        <ChevronRight className='size-6 shrink-0 text-grey-400' />
+        <ChevronRight className={styles.chevron} />
       </div>
     </Link>
   );

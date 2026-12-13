@@ -6,7 +6,10 @@ import { useRef, useState, type ReactNode } from 'react';
 
 import { REVIEW_FLOW_VERSION } from '@/features/review/model/reviewFunnel';
 
-import { getRecentMenus, type RecentMenu } from '@/entities/campus/model/recentMenus';
+import {
+  getRecentMenus,
+  type RecentMenu,
+} from '@/entities/campus/model/recentMenus';
 
 import { trackEvent } from '@/shared/lib/ga4';
 import { useImpression } from '@/shared/lib/useImpression';
@@ -17,6 +20,7 @@ const CTA_PARAMS = {
 } as const;
 
 import RecentMenuSheet from './RecentMenuSheet';
+import * as styles from './ReviewCallout.css';
 
 export default function ReviewCallout({
   campusHref,
@@ -47,10 +51,10 @@ export default function ReviewCallout({
         ref={ctaRef}
         type='button'
         onClick={handleClick}
-        className='flex w-full items-center justify-between rounded-2xl border border-grey-100 bg-white px-4 py-4 text-left transition-colors active:bg-grey-50'
+        className={styles.button}
       >
         {children}
-        <ChevronRight size={18} className='shrink-0 text-grey-400' />
+        <ChevronRight size={18} className={styles.chevron} />
       </button>
       {menus && (
         <RecentMenuSheet

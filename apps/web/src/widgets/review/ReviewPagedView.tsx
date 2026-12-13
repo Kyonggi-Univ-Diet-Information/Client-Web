@@ -2,10 +2,10 @@ import type { PagedReviewResponse } from '@/features/review/api/reviewSWR';
 
 import type { ReviewSort } from '@/entities/review/api/api.type';
 
-
 import { type FoodCourt } from '@/shared/api';
 
 import ReviewInfiniteList from './ReviewInfiniteList';
+import * as styles from './ReviewPagedView.css';
 
 interface ReviewPagedViewProps {
   type: FoodCourt;
@@ -27,11 +27,7 @@ export default function ReviewPagedView({
       ? '사진이 첨부된 리뷰가 없어요.'
       : '아직 작성된 리뷰가 없어요.';
 
-    return (
-      <div className='mt-10 text-center font-medium text-grey-500'>
-        {emptyMessage}
-      </div>
-    );
+    return <div className={styles.empty}>{emptyMessage}</div>;
   }
 
   return (

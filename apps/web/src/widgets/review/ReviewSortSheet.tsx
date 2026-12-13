@@ -4,7 +4,12 @@ import Link from 'next/link';
 
 import type { ReviewSort } from '@/entities/review/api/api.type';
 
-import { cn } from '@/shared/lib';
+import {
+  sortSheetCheck,
+  sortSheetList,
+  sortSheetOption,
+  sortSheetTitle,
+} from '@/shared/styles';
 
 const SORT_OPTIONS: { value: ReviewSort; label: string }[] = [
   { value: 'recent', label: '최신순' },
@@ -21,8 +26,8 @@ export default function ReviewSortSheet({
 }) {
   return (
     <BottomSheet href={from}>
-      <p className='px-5 py-4 text-xl font-semibold text-grey-900'>정렬</p>
-      <div className='flex flex-col'>
+      <p className={sortSheetTitle}>정렬</p>
+      <div className={sortSheetList}>
         {SORT_OPTIONS.map(option => {
           const isSelected =
             option.value === sort || (!sort && option.value === 'recent');
@@ -33,13 +38,10 @@ export default function ReviewSortSheet({
               key={option.value}
               href={optionHref}
               replace
-              className={cn(
-                'flex items-center justify-between px-5 py-4 text-lg',
-                isSelected ? 'text-primary-500 font-medium' : 'text-grey-900',
-              )}
+              className={sortSheetOption[isSelected ? 'selected' : 'default']}
             >
               {option.label}
-              {isSelected && <Check size={22} className='text-primary-500' />}
+              {isSelected && <Check size={22} className={sortSheetCheck} />}
             </Link>
           );
         })}

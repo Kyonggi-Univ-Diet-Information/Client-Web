@@ -5,6 +5,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type MouseEvent as ReactMouseEvent, type ReactNode, useEffect } from 'react';
 
+import {
+  bottomSheetContainer,
+  bottomSheetHandle,
+  bottomSheetHandleBar,
+  bottomSheetOverlay,
+  bottomSheetPanel,
+} from './BottomSheet.css';
+
 export default function BottomSheet({
   children,
   href,
@@ -43,19 +51,19 @@ export default function BottomSheet({
   };
 
   return (
-    <div className='fixed inset-0 z-60 flex items-end justify-center'>
+    <div className={bottomSheetContainer}>
       {href ? (
         <Link
           href={href}
           onClick={handleOverlayClick}
-          className='absolute inset-0 bg-black/30 backdrop-blur-xs'
+          className={bottomSheetOverlay}
           aria-label='닫기'
         />
       ) : (
         <button
           type='button'
           onClick={close}
-          className='absolute inset-0 bg-black/30 backdrop-blur-xs'
+          className={bottomSheetOverlay}
           aria-label='닫기'
         />
       )}
@@ -67,10 +75,10 @@ export default function BottomSheet({
         initial={{ y: '100%' }}
         animate={{ y: 0 }}
         transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-        className='relative z-10 flex w-full flex-col rounded-t-2xl bg-white pb-[calc(1.5rem+var(--safe-area-bottom,0px))] shadow-2xl after:absolute after:inset-x-0 after:top-full after:h-20 after:bg-white'
+        className={bottomSheetPanel}
       >
-        <div className='flex items-start justify-center pt-3 pb-1'>
-          <span className='bg-grey-200 h-1 w-9 rounded-full' />
+        <div className={bottomSheetHandle}>
+          <span className={bottomSheetHandleBar} />
         </div>
         {children}
       </motion.div>

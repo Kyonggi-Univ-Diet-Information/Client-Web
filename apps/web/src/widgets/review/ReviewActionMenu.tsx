@@ -10,6 +10,9 @@ import type { ReportReason } from '@/entities/review/api/api.type';
 
 import { type FoodCourt } from '@/shared/api';
 import { cn } from '@/shared/lib';
+import { choiceLoading, choiceOption, choiceSpinner } from '@/shared/styles';
+
+import * as styles from './ReviewActionMenu.css';
 
 interface ReviewActionMenuProps {
   type: FoodCourt;
@@ -60,50 +63,41 @@ export default function ReviewActionMenu({
         type='button'
         onClick={() => setShowBottomSheet(true)}
         disabled={pending}
-        className='flex items-center justify-center p-0.5 active:scale-95'
+        className={styles.trigger}
         aria-label='더보기'
       >
-        <MoreVertical className='size-5 text-grey-400' />
+        <MoreVertical className={styles.triggerIcon} />
       </button>
 
       {showBottomSheet && (
         <BottomSheet onClose={() => setShowBottomSheet(false)}>
-          <div className='flex flex-col px-5 py-4'>
+          <div className={styles.sheet}>
             {isMyReview ? (
               <button
                 type='button'
                 onClick={() => handleItemClick('delete')}
-                className='flex items-center gap-2.5 rounded-2xl bg-grey-100 px-5 py-4'
+                className={styles.actionSingle}
               >
-                <Trash2Icon className='size-5 text-danger' />
-                {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-                <span className='text-lg leading-7 tracking-[-0.48px] text-danger'>
-                  삭제하기
-                </span>
+                <Trash2Icon className={styles.dangerIcon} />
+                <span className={styles.dangerLabel}>삭제하기</span>
               </button>
             ) : (
               <>
                 <button
                   type='button'
                   onClick={() => handleItemClick('block')}
-                  className='flex items-center gap-2.5 rounded-tl-2xl rounded-tr-2xl bg-grey-100 px-5 py-4'
+                  className={styles.actionTop}
                 >
-                  <Ban className='size-5 text-grey-900' />
-                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-                  <span className='text-lg leading-7 tracking-[-0.48px] text-grey-900'>
-                    사용자 차단하기
-                  </span>
+                  <Ban className={styles.defaultIcon} />
+                  <span className={styles.defaultLabel}>사용자 차단하기</span>
                 </button>
                 <button
                   type='button'
                   onClick={() => handleItemClick('report')}
-                  className='flex items-center gap-2.5 rounded-bl-2xl rounded-br-2xl bg-grey-100 px-5 py-4'
+                  className={styles.actionBottom}
                 >
-                  <AlertCircle className='size-5.5 text-danger' />
-                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-                  <span className='text-lg leading-7 tracking-[-0.48px] text-danger'>
-                    신고하기
-                  </span>
+                  <AlertCircle className={styles.reportIcon} />
+                  <span className={styles.dangerLabel}>신고하기</span>
                 </button>
               </>
             )}
@@ -189,15 +183,14 @@ function ReviewReportReasonList({
 }: ReviewReportReasonListProps) {
   if (reasons.length === 0) {
     return (
-      <div className='flex h-40 items-center justify-center'>
-        <div className='border-t-primary-500 size-6 animate-spin rounded-full border-2 border-grey-200' />
+      <div className={choiceLoading}>
+        <div className={choiceSpinner} />
       </div>
     );
   }
 
   return (
-    // eslint-disable-next-line tailwindcss/no-arbitrary-value
-    <div className='flex max-h-[300px] flex-col gap-2 overflow-y-auto'>
+    <div className={styles.reasons}>
       {reasons
         .filter(reason => reason.type !== 'ETC')
         .map(reason => (
@@ -206,12 +199,10 @@ function ReviewReportReasonList({
             onClick={() => onSelectReason(reason.type)}
             disabled={pending}
             className={cn(
-      // eslint-disable-next-line tailwindcss/no-arbitrary-value
-      'w-full rounded-xl border p-4 text-left text-sm transition-all active:scale-[0.98]',
-              selectedReason === reason.type
-                ? 'border-primary-500 bg-primary-500/5 text-primary-500 font-semibold'
-                : 'border-grey-100 bg-grey-50 text-grey-600 hover:bg-grey-100',
-              pending && 'opacity-50',
+              choiceOption[
+                selectedReason === reason.type ? 'selected' : 'default'
+              ],
+              pending && styles.reasonPending,
             )}
           >
             {reason.description}
@@ -235,17 +226,17 @@ function ReviewReportDialogFooter({
   onConfirm,
 }: ReviewReportDialogFooterProps) {
   return (
-    <div className='flex justify-end gap-2'>
+    <div className={styles.footer}>
       <button
         onClick={onClose}
-        className='rounded-xl px-4 py-2 text-sm font-medium text-grey-700 hover:bg-grey-100 disabled:opacity-50'
+        className={styles.cancelButton}
         disabled={pending}
       >
         취소
       </button>
       <button
         onClick={onConfirm}
-        className='rounded-xl bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 disabled:opacity-50'
+        className={styles.reportButton}
         disabled={pending || disabled}
       >
         {pending ? '처리 중...' : '신고하기'}

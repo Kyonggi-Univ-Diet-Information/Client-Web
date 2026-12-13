@@ -16,6 +16,7 @@ import { getRelativeDate, parseReviewDate } from '@/shared/lib/date';
 import { Loader } from '@/shared/ui';
 
 import { getRecentReviewsAction } from './getRecentReviewsAction';
+import * as styles from './RecentReviewFeed.css';
 import ReviewActionMenu from './ReviewActionMenu';
 
 type ReviewWithMenuName = RecentReview & { menuName: string };
@@ -24,10 +25,7 @@ interface RecentReviewFeedProps {
   initialData: RecentReviewPageResponse;
 }
 
-const getKey = (
-  pageIndex: number,
-  prev: RecentReviewPageResponse | null,
-) => {
+const getKey = (pageIndex: number, prev: RecentReviewPageResponse | null) => {
   if (prev && prev.last) return null;
   return ['recent-reviews', pageIndex] as const;
 };
@@ -36,7 +34,9 @@ const fetcher = async ([, pageNo]: readonly ['recent-reviews', number]) => {
   return getRecentReviewsAction(pageNo);
 };
 
-export default function RecentReviewFeed({ initialData }: RecentReviewFeedProps) {
+export default function RecentReviewFeed({
+  initialData,
+}: RecentReviewFeedProps) {
   const { data, size, setSize, isValidating } =
     useSWRInfinite<RecentReviewPageResponse>(getKey, fetcher, {
       fallbackData: [initialData],
@@ -71,14 +71,14 @@ export default function RecentReviewFeed({ initialData }: RecentReviewFeedProps)
   }, [isLast, isValidating, fetchMore]);
 
   return (
-    <div className='flex flex-col gap-2.5'>
+    <div className={styles.feed}>
       {reviews.map(review => (
         <RecentReviewCard key={review.reviewId} review={review} />
       ))}
 
       {!isLast && (
-        <div ref={observerRef} className='flex h-20 items-center justify-center'>
-          {isLoadingMore && <Loader className='size-10' />}
+        <div ref={observerRef} className={styles.observer}>
+          {isLoadingMore && <Loader className={styles.loader} />}
         </div>
       )}
     </div>
@@ -98,12 +98,9 @@ function RecentReviewCard({ review }: { review: ReviewWithMenuName }) {
   });
 
   return (
-    <Link
-      href={href}
-      className='flex flex-col gap-3 rounded-2xl border border-grey-100 bg-white px-2.5 py-3.5 transition-colors hover:bg-grey-50 active:bg-grey-50'
-    >
-      <div className='flex items-center justify-between px-0.5'>
-        <p className='text-base font-semibold text-grey-900'>{review.menuName}</p>
+    <Link href={href} className={styles.card}>
+      <div className={styles.header}>
+        <p className={styles.menuName}>{review.menuName}</p>
         {isAuthenticated && (
           <span
             onClick={e => {
@@ -120,24 +117,20 @@ function RecentReviewCard({ review }: { review: ReviewWithMenuName }) {
           </span>
         )}
       </div>
-      <div className='flex items-center gap-1.5 px-0.5'>
-        <div className='flex items-center gap-0.5'>
-          <Star size={16} className='fill-primary-500 text-primary-500' />
-          <span className='text-sm font-bold text-grey-900'>
-            {review.rating.toFixed(1)}
-          </span>
+      <div className={styles.metaRow}>
+        <div className={styles.rating}>
+          <Star size={16} className={styles.star} />
+          <span className={styles.ratingText}>{review.rating.toFixed(1)}</span>
         </div>
-        <span className='text-xs text-grey-500'>
-          {FOOD_COURT_NAME[foodCourt]} · {maskName(review.memberName)} · {dateLabel}
+        <span className={styles.meta}>
+          {FOOD_COURT_NAME[foodCourt]} · {maskName(review.memberName)} ·{' '}
+          {dateLabel}
         </span>
       </div>
       {keywords.length > 0 && (
-        <ul className='flex flex-wrap gap-1.5 px-0.5'>
+        <ul className={styles.keywords}>
           {keywords.map(kw => (
-            <li
-              key={kw}
-              className='rounded-full border border-grey-300 px-2.5 py-1 text-xs text-grey-900'
-            >
+            <li key={kw} className={styles.keyword}>
               {kw}
             </li>
           ))}
@@ -145,10 +138,8 @@ function RecentReviewCard({ review }: { review: ReviewWithMenuName }) {
       )}
       {review.content && (
         <>
-          <hr className='border-grey-100' />
-          <p className='whitespace-pre-wrap break-words text-sm leading-21 text-grey-900'>
-            {review.content}
-          </p>
+          <hr className={styles.divider} />
+          <p className={styles.content}>{review.content}</p>
         </>
       )}
     </Link>

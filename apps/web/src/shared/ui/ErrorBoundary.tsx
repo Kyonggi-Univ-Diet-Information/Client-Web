@@ -2,6 +2,8 @@
 
 import React from 'react';
 
+import * as styles from './ErrorBoundary.css';
+
 interface ErrorBoundaryState {
   hasError: boolean;
   error?: Error;
@@ -42,19 +44,15 @@ export default class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className='flex flex-col items-center justify-center p-8'>
-          <h2 className='mb-4 text-xl font-bold text-red-600'>
-            오류가 발생했습니다
-          </h2>
-          <details className='text-sm text-grey-600'>
-            <summary className='cursor-pointer'>에러 세부사항 보기</summary>
-            <pre className='mt-2 overflow-auto rounded bg-grey-100 p-4 text-xs'>
-              {this.state.error?.stack}
-            </pre>
+        <div className={styles.container}>
+          <h2 className={styles.title}>오류가 발생했습니다</h2>
+          <details className={styles.details}>
+            <summary className={styles.summary}>에러 세부사항 보기</summary>
+            <pre className={styles.stack}>{this.state.error?.stack}</pre>
           </details>
           <button
             onClick={() => this.setState({ hasError: false, error: undefined })}
-            className='mt-4 rounded bg-blue-500 px-4 py-2 text-white hover:bg-blue-600'
+            className={styles.retryButton}
           >
             다시 시도
           </button>

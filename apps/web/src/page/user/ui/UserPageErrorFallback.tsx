@@ -3,6 +3,12 @@
 import { Button, Title } from '@kiryong/design-system';
 import Link from 'next/link';
 
+import {
+  fallbackActions,
+  fallbackContainer,
+  fallbackDescription,
+} from '@/shared/styles';
+
 function getErrorMessage(error: Error): string {
   const msg = error.message ?? '';
   if (msg.includes('status: 401') || msg.includes('status: 403')) {
@@ -30,11 +36,10 @@ export default function UserPageErrorFallback({
   reset: () => void;
 }) {
   return (
-    // eslint-disable-next-line tailwindcss/no-arbitrary-value
-    <div className='flex min-h-[60vh] w-full flex-col items-center justify-center gap-4'>
+    <div className={fallbackContainer}>
       <Title>{getErrorMessage(error)}</Title>
-      <p className='text-grey-600'>{getErrorDescription(error)}</p>
-      <div className='flex gap-2'>
+      <p className={fallbackDescription}>{getErrorDescription(error)}</p>
+      <div className={fallbackActions}>
         <Button variant='outline' size='lg' asChild>
           <Link href='/'>홈으로</Link>
         </Button>

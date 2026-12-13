@@ -16,8 +16,7 @@ const meta = {
   parameters: { layout: 'padded' },
   decorators: [
     Story => (
-      // eslint-disable-next-line tailwindcss/no-arbitrary-value
-      <div className='w-[390px] bg-white'>
+      <div style={{ width: 390, backgroundColor: '#fff' }}>
         <Story />
       </div>
     ),

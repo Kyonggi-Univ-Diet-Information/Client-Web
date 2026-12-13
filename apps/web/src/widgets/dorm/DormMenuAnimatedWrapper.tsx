@@ -3,6 +3,8 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { type ReactNode } from 'react';
 
+import { animatedWrapper } from './DormSection.css';
+
 interface DormMenuAnimatedWrapperProps {
   children: ReactNode;
   currentDay: string;
@@ -20,7 +22,7 @@ export default function DormMenuAnimatedWrapper({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
-        className='flex w-full flex-col overflow-hidden'
+        className={animatedWrapper}
         style={{ willChange: 'opacity' }}
       >
         {children}

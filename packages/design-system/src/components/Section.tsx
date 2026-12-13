@@ -1,6 +1,15 @@
 import React, { ReactNode } from 'react';
 
 import { cn } from '../lib/cn';
+import {
+  sectionContainer,
+  sectionContent,
+  sectionHeaderEl,
+  sectionHeaderInner,
+  sectionHeaderSubtitle,
+  sectionHeaderTitle,
+  sectionHeaderTitleGroup,
+} from './Section.css';
 
 export default function Section({
   children,
@@ -9,7 +18,7 @@ export default function Section({
   children: ReactNode;
   className?: string;
 }) {
-  return <div className={cn('flex flex-col gap-4', className)}>{children}</div>;
+  return <div className={cn(sectionContainer, className)}>{children}</div>;
 }
 
 function SectionHeader({
@@ -26,11 +35,11 @@ function SectionHeader({
   action?: ReactNode;
 }) {
   return (
-    <header className={cn('flex flex-col', className)}>
-      <div className='flex items-center justify-between'>
-        <div className='flex flex-col gap-1'>
-          {title && <div className='text-xl font-semibold leading-7 tracking-[-0.48px]'>{title}</div>}
-          {subtitle && <div className='text-grey-600 text-sm'>{subtitle}</div>}
+    <header className={cn(sectionHeaderEl, className)}>
+      <div className={sectionHeaderInner}>
+        <div className={sectionHeaderTitleGroup}>
+          {title && <div className={sectionHeaderTitle}>{title}</div>}
+          {subtitle && <div className={sectionHeaderSubtitle}>{subtitle}</div>}
         </div>
         {action}
       </div>
@@ -47,12 +56,7 @@ function SectionContent({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        'scrollbar-hide flex max-w-full gap-4 overflow-x-scroll',
-        className,
-      )}
-    >
+    <div className={cn(sectionContent, className)}>
       {children}
     </div>
   );

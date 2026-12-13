@@ -5,8 +5,7 @@ import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
 import { Check } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-import { cn } from '@/shared/lib';
-
+import * as styles from './PhotoReviewFilterCheckbox.css';
 
 interface PhotoReviewFilterCheckboxProps {
   checked: boolean;
@@ -33,28 +32,21 @@ export default function PhotoReviewFilterCheckbox({
   };
 
   return (
-    <label className='flex cursor-pointer items-center gap-1.5'>
+    <label className={styles.label}>
       <CheckboxPrimitive.Root
         checked={checked}
         onCheckedChange={handleChange}
-        className={cn(
-          // eslint-disable-next-line tailwindcss/no-arbitrary-value
-          'flex size-[18px] shrink-0 items-center justify-center rounded border',
-          checked
-            ? 'border-primary-500 bg-primary-500'
-            : 'border-grey-400 bg-white',
-        )}
+        className={styles.checkbox[checked ? 'checked' : 'unchecked']}
       >
         <CheckboxPrimitive.Indicator>
-          <Check size={12} strokeWidth={3} className='text-white' />
+          <Check size={12} strokeWidth={3} className={styles.checkIcon} />
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
 
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <span className='text-sm font-medium text-[#555]'>
+      <span className={styles.text}>
         사진 리뷰만 보기{' '}
         {count === undefined ? (
-          <Skeleton className='inline-block h-4 w-6 align-middle' />
+          <Skeleton className={styles.countSkeleton} />
         ) : (
           count
         )}

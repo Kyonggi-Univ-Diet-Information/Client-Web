@@ -4,7 +4,12 @@ import Link from 'next/link';
 
 import type { CampusMenuSort } from '@/entities/campus/api/api.type';
 
-import { cn } from '@/shared/lib';
+import {
+  sortSheetCheck,
+  sortSheetList,
+  sortSheetOption,
+  sortSheetTitle,
+} from '@/shared/styles';
 
 export const CAMPUS_SORT_LABEL: Record<CampusMenuSort, string> = {
   review_count: '리뷰 많은순',
@@ -21,8 +26,8 @@ export default function CampusSortSheet({
 }) {
   return (
     <BottomSheet href={from}>
-      <p className='px-5 py-4 text-xl font-semibold text-grey-900'>정렬</p>
-      <div className='flex flex-col'>
+      <p className={sortSheetTitle}>정렬</p>
+      <div className={sortSheetList}>
         {(Object.keys(CAMPUS_SORT_LABEL) as CampusMenuSort[]).map(option => {
           const isSelected = option === sort;
           const optionHref = `${from}${from.includes('?') ? '&' : '?'}sort=${option}`;
@@ -32,13 +37,10 @@ export default function CampusSortSheet({
               key={option}
               href={optionHref}
               replace
-              className={cn(
-                'flex items-center justify-between px-5 py-4 text-lg',
-                isSelected ? 'text-primary-500 font-medium' : 'text-grey-900',
-              )}
+              className={sortSheetOption[isSelected ? 'selected' : 'default']}
             >
               {CAMPUS_SORT_LABEL[option]}
-              {isSelected && <Check size={22} className='text-primary-500' />}
+              {isSelected && <Check size={22} className={sortSheetCheck} />}
             </Link>
           );
         })}

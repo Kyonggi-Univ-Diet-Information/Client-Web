@@ -1,4 +1,5 @@
 import { cn } from '../lib/cn';
+import { skeletonStyle } from './Skeleton.css';
 
 export default function Skeleton({
   className,
@@ -7,7 +8,7 @@ export default function Skeleton({
   return (
     <div
       data-slot='skeleton'
-      className={cn('bg-accent animate-pulse rounded-md', className)}
+      className={cn(skeletonStyle, className)}
       {...props}
     />
   );

@@ -2,6 +2,8 @@
 
 import { toast, Toaster } from 'sonner';
 
+import '../snackbar.css.ts';
+
 const DURATION = 3000;
 
 export function Snackbar() {

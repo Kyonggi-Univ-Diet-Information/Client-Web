@@ -14,8 +14,11 @@ import { sortCampusMenus } from '@/entities/campus/model/campus';
 import type { FoodCourt } from '@/shared/api';
 import { FOOD_COURT_ID } from '@/shared/api';
 import { useScrollRestoration } from '@/shared/lib';
+import { menuGrid } from '@/shared/styles';
 
+import * as cardStyles from './CampusMenuCard.css';
 import CampusMenuImage from './CampusMenuImage';
+import * as headerStyles from './CampusMenuListHeader.css';
 import { CAMPUS_SORT_LABEL } from './CampusSortSheet';
 
 interface CampusMenuSortedListProps {
@@ -39,63 +42,57 @@ export default function CampusMenuSortedList({
 
   return (
     <>
-      <div className='md:px-gutter flex items-center justify-between px-4'>
-        <p className='text-body-sm text-grey-500'>
-          총 <span className='font-semibold text-grey-900'>{menus.length}개</span>
+      <div className={headerStyles.header}>
+        <p className={headerStyles.total}>
+          총 <span className={headerStyles.totalCount}>{menus.length}개</span>
         </p>
         <Link
           href={sortHref}
           onClick={clearScroll}
-          className='flex items-center gap-1 py-1 text-body-sm font-medium text-grey-700'
+          className={headerStyles.sortLink}
         >
           {sort ? CAMPUS_SORT_LABEL[sort] : '정렬'}
-          <ChevronDown size={14} className='text-grey-500' />
+          <ChevronDown size={14} className={headerStyles.sortIcon} />
         </Link>
       </div>
 
-      <div className='flex flex-col md:grid md:grid-cols-2 md:gap-4'>
+      <div className={menuGrid}>
         {sorted.map(menu => (
           <Link
             key={menu.id}
             href={`/review/${foodCourtId}/${menu.id}`}
             onClick={saveScroll}
-            className='md:px-gutter flex gap-3 border-t border-grey-100 px-4 py-3.5'
+            className={cardStyles.card}
           >
             <CampusMenuImage
               foodCourt={foodCourt}
               menuId={menu.id}
-              // eslint-disable-next-line tailwindcss/no-arbitrary-value
-              className='size-[116px] rounded-lg'
+              className={cardStyles.image}
               sizes='116px'
             />
-            <div className='flex flex-col gap-1.5 px-1'>
-              <div className='flex flex-col gap-1'>
-                <span className='text-base font-medium text-grey-900'>
-                  {menu.name}
-                </span>
-                <span className='text-lg font-semibold text-grey-900'>
+            <div className={cardStyles.info}>
+              <div className={cardStyles.titleGroup}>
+                <span className={cardStyles.name}>{menu.name}</span>
+                <span className={cardStyles.price}>
                   {menu.price.toLocaleString()}원
                 </span>
               </div>
-              <div className='flex items-center gap-2.5'>
+              <div className={cardStyles.meta}>
                 {menu.averageRating != null && (
-                  <div className='flex items-center gap-0.5'>
-                    <Star
-                      size={20}
-                      className='fill-primary-500 text-primary-500'
-                    />
-                    <span className='text-sm font-semibold text-grey-600'>
+                  <div className={cardStyles.rating}>
+                    <Star size={20} className={cardStyles.star} />
+                    <span className={cardStyles.ratingText}>
                       {menu.averageRating.toFixed(1)}
                     </span>
                   </div>
                 )}
                 {(menu.reviewCount ?? 0) > 0 ? (
-                  <span className='text-sm text-grey-600'>
+                  <span className={cardStyles.reviewText}>
                     후기{' '}
-                    <b className='font-semibold'>{menu.reviewCount}</b>
+                    <b className={cardStyles.reviewCount}>{menu.reviewCount}</b>
                   </span>
                 ) : (
-                  <span className='text-sm text-grey-600'>
+                  <span className={cardStyles.reviewText}>
                     아직 후기가 없어요
                   </span>
                 )}

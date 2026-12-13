@@ -8,6 +8,7 @@ import { FOOD_COURT_ID } from '@/shared/api';
 import CampusFoodCourtCard, {
   type CampusFoodCourt,
 } from './CampusFoodCourtCard';
+import * as styles from './CampusFoodCourtSwitcher.css';
 import OrderOnlyBadge from './OrderOnlyBadge';
 
 function isESquareOnlyOrderTime(): boolean {
@@ -42,11 +43,11 @@ export default function CampusFoodCourtSwitcher({
     ((eSquareIndex + 0.5) / campusFoodCourts.length) * 100;
 
   return (
-    <div className='flex flex-col gap-2.5'>
-      <div className='relative'>
+    <div className={styles.container}>
+      <div className={styles.controlWrapper}>
         {showBadge && (
           <div
-            className='absolute bottom-full z-10 -mb-4 -translate-x-1/2'
+            className={styles.badge}
             style={{ left: `${badgeLeftPercent}%` }}
           >
             <OrderOnlyBadge />

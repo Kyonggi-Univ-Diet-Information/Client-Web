@@ -5,13 +5,12 @@ import { fetchCampusMenuHasSet } from '@/features/campus/api/fetchCampusMenuHasS
 import { FOOD_COURT } from '@/shared/api';
 
 import CampusMenuSet from './CampusMenuSet';
+import * as styles from './CampusMenuSet.css';
 
 jest.mock('@/features/campus/api/fetchCampusMenuHasSet');
 
 const renderMenuSet = async () =>
-  render(
-    await CampusMenuSet({ type: FOOD_COURT.KYONGSUL, baseFoodId: 1 }),
-  );
+  render(await CampusMenuSet({ type: FOOD_COURT.KYONGSUL, baseFoodId: 1 }));
 
 describe('CampusMenuSet', () => {
   it('세트 메뉴가 없으면 구분선을 포함해 아무것도 그리지 않는다', async () => {
@@ -38,6 +37,6 @@ describe('CampusMenuSet', () => {
     const { container } = await renderMenuSet();
 
     expect(screen.getByText('돈까스 세트')).toBeInTheDocument();
-    expect(container.firstChild).toHaveClass('border-t-6');
+    expect(container.firstChild).toHaveClass(styles.container);
   });
 });

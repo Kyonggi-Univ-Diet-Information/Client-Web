@@ -3,6 +3,8 @@ import Image from 'next/image';
 
 import { cn } from '@/shared/lib';
 
+import { loginButtonStyle } from './LoginButton.css';
+
 interface LoginButtonProps {
   iconSrc: string;
   iconAlt: string;
@@ -23,11 +25,7 @@ export default function LoginButton({
   onClick,
 }: LoginButtonProps) {
   return (
-    <Button
-      // eslint-disable-next-line tailwindcss/no-arbitrary-value -- active:scale-[0.98]
-      className={cn('h-14 w-full rounded-2xl border-none text-base font-semibold transition-all active:scale-[0.98]', className)}
-      onClick={onClick}
-    >
+    <Button className={cn(loginButtonStyle, className)} onClick={onClick}>
       <Image
         src={iconSrc}
         alt={iconAlt}

@@ -8,6 +8,7 @@ import React, { useState } from 'react';
 import { cn } from '@/shared/lib';
 import { useAppBarStore } from '@/shared/lib/appBarStore';
 
+import * as styles from './Header.css';
 import HeaderSearchOverlay from './HeaderSearchOverlay';
 import { isNavItemActive, NAV_ITEMS } from './navItems';
 
@@ -21,14 +22,11 @@ function MobileHeader({
   onHome: () => void;
 }) {
   return (
-    <button
-      onClick={isDepth ? onBack : onHome}
-      className='flex cursor-pointer items-baseline gap-2 focus:outline-none lg:hidden'
-    >
+    <button onClick={isDepth ? onBack : onHome} className={styles.mobileHeader}>
       {isDepth ? (
         <ChevronLeftIcon />
       ) : (
-        <span className='font-gyeonggiTitleBold text-xl font-bold'>기밥</span>
+        <span className={styles.logo}>기밥</span>
       )}
     </button>
   );
@@ -47,43 +45,36 @@ export default function Header() {
 
   return (
     <header
-      className={cn(
-        'fixed top-0 z-50 w-full bg-white pt-(--safe-area-top)',
-        pathname === '/' && 'bg-grey-100/70 backdrop-blur-md',
-      )}
+      className={cn(styles.header, pathname === '/' && styles.headerHome)}
     >
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <div className='md:px-gutter relative flex h-16 w-full items-center justify-between px-4 lg:mx-auto lg:max-w-[1180px]'>
+      <div className={styles.inner}>
         <MobileHeader
           isDepth={isDepthPage}
           onBack={() => router.back()}
           onHome={() => router.push('/')}
         />
         {isDepthPage && appBarTitle && (
-          // eslint-disable-next-line tailwindcss/no-arbitrary-value
-          <span className='text-grey-900 pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-lg font-semibold leading-[26px] tracking-[-0.36px] lg:hidden'>
-            {appBarTitle}
-          </span>
+          <span className={styles.appBarTitle}>{appBarTitle}</span>
         )}
         <DesktopNav pathname={pathname} />
-        <div className='flex items-center gap-4'>
+        <div className={styles.actions}>
           {!isDepthPage && (
             <button
               type='button'
               onClick={() => setIsSearchOpen(true)}
-              className='cursor-pointer transition-transform hover:scale-110'
+              className={styles.searchButton}
             >
-              <Search size={20} className='text-grey-700' />
+              <Search size={20} className={styles.searchIcon} />
             </button>
           )}
 
           {/* <ExternalLink
             href={INQUIRY_URL}
-            className='cursor-pointer transition-transform hover:scale-110'
+            className={styles.searchButton}
           >
             <MessageSquareWarning
               size={20}
-              className='text-grey-700'
+              className={styles.searchIcon}
             />
           </ExternalLink>
           <AuthButton /> */}
@@ -98,22 +89,21 @@ export default function Header() {
 
 function DesktopNav({ pathname }: { pathname: string }) {
   return (
-    <div className='hidden items-center gap-10 lg:flex'>
-      <Link href='/' className='font-gyeonggiTitleBold text-xl font-bold'>
+    <div className={styles.desktopNav}>
+      <Link href='/' className={styles.logo}>
         기밥
       </Link>
-      <nav className='flex items-center gap-6'>
+      <nav className={styles.navList}>
         {NAV_ITEMS.map(item => (
           <Link
             key={item.href}
             href={item.href}
             prefetch
-            className={cn(
-              'text-body font-semibold transition-colors hover:text-grey-900',
-              isNavItemActive(pathname, item.href)
-                ? 'text-grey-900'
-                : 'text-grey-400',
-            )}
+            className={
+              styles.navLink[
+                isNavItemActive(pathname, item.href) ? 'active' : 'inactive'
+              ]
+            }
           >
             {item.label}
           </Link>

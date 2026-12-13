@@ -1,6 +1,15 @@
 'use client';
 
+import { motion } from 'motion/react';
+import { useId } from 'react';
+
 import { cn } from '../lib/cn';
+import {
+  segmentedControlButton,
+  segmentedControlContainer,
+  segmentedControlIndicator,
+  segmentedControlLabel,
+} from './SegmentedControl.css';
 
 interface SegmentedControlOption {
   value: string;
@@ -18,28 +27,32 @@ export default function SegmentedControl({
   onChange: (value: string) => void;
   className?: string;
 }) {
+  const layoutId = `segmented-control-indicator-${useId()}`;
+
   return (
-    <div
-      className={cn(
-        'flex items-center gap-0.5 rounded-full bg-white p-1.5',
-        className,
-      )}
-    >
-      {options.map(option => (
-        <button
-          key={option.value}
-          type='button'
-          onClick={() => onChange(option.value)}
-          className={cn(
-            'flex-1 whitespace-nowrap px-4 text-base transition-colors',
-            value === option.value
-              ? 'rounded-full bg-[#25251f] py-3 font-semibold text-white shadow-[0px_2px_2px_rgba(0,0,0,0.1)]'
-              : 'rounded-lg py-2.5 font-medium text-[#999]',
-          )}
-        >
-          {option.label}
-        </button>
-      ))}
+    <div className={cn(segmentedControlContainer, className)}>
+      {options.map(option => {
+        const selected = value === option.value;
+        return (
+          <button
+            key={option.value}
+            type='button'
+            onClick={() => onChange(option.value)}
+            className={segmentedControlButton({ selected })}
+          >
+            {selected && (
+              <motion.span
+                layoutId={layoutId}
+                className={segmentedControlIndicator}
+                // borderRadius를 style로 넘겨야 layout 애니메이션 중 scale 왜곡을 motion이 보정해 원형이 유지돼요
+                style={{ borderRadius: 9999 }}
+                transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+              />
+            )}
+            <span className={segmentedControlLabel}>{option.label}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

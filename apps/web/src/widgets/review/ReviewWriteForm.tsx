@@ -40,13 +40,13 @@ import {
 } from '@/entities/review/model/reviewKeywords';
 
 import { type FoodCourt, FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
-import { cn } from '@/shared/lib';
 import { trackEvent } from '@/shared/lib/ga4';
 import { isNativeApp, pickNativePhoto } from '@/shared/lib/nativeBridge';
 import { createMutateMatcher, reviewKeys } from '@/shared/lib/queryKey';
 import type { ServerActionResult } from '@/shared/lib/serverAction';
 import { isPhotoReviewEnabled } from '@/shared/utils/version';
 
+import * as styles from './ReviewWriteForm.css';
 import CameraIcon from '../../../public/icons/icon-camera.svg';
 import CheckIcon from '../../../public/icons/icon-check.svg';
 import MoodGoodIcon from '../../../public/icons/icon-mood-good.svg';
@@ -170,10 +170,12 @@ export default function ReviewWriteForm({
       if (draft.rating !== null) form.setValue('rating', draft.rating);
       if (draft.content) form.setValue('content', draft.content);
       if (draft.keywords)
-        form.setValue('keywords', { ...EMPTY_REVIEW_KEYWORDS, ...draft.keywords });
+        form.setValue('keywords', {
+          ...EMPTY_REVIEW_KEYWORDS,
+          ...draft.keywords,
+        });
       sessionStorage.removeItem(draftKey);
-    } catch {
-    }
+    } catch {}
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -241,8 +243,7 @@ export default function ReviewWriteForm({
           keywords: values.keywords,
         };
         sessionStorage.setItem(draftKey, JSON.stringify(draft));
-      } catch {
-      }
+      } catch {}
       setShowLoginDialog(true);
       return;
     }
@@ -257,18 +258,15 @@ export default function ReviewWriteForm({
     searchParams.get('step') === 'detail' && canProceed ? 'detail' : 'keyword';
 
   const menuSummary = (
-    <div className='flex gap-2.5'>
+    <div className={styles.menuSummary}>
       {menuImage}
-      <div className='flex flex-col gap-3'>
-        <div className='flex flex-col gap-1 px-1'>
-          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-          <div className='flex items-center gap-[9px] text-sm leading-21 tracking-tight-3 text-grey-800'>
+      <div className={styles.menuInfo}>
+        <div className={styles.menuText}>
+          <div className={styles.menuMeta}>
             <span>{FOOD_COURT_NAME[foodCourt]}</span>
             <span>{price.toLocaleString()}원</span>
           </div>
-          <p className='text-base leading-6 font-semibold tracking-tight-4 text-grey-900'>
-            {menuName}
-          </p>
+          <p className={styles.menuName}>{menuName}</p>
         </div>
         <RatingField />
       </div>
@@ -278,30 +276,26 @@ export default function ReviewWriteForm({
   if (step === 'keyword') {
     return (
       <FormProvider {...form}>
-        <div className='flex min-h-0 flex-1 flex-col'>
-          <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
-            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-            <section className='flex flex-col gap-[38px] bg-white px-5 pt-[30px] pb-8'>
-              <h2 className='flex gap-0.5 text-title-lg leading-8 font-semibold tracking-tight-6 text-grey-800'>
+        <div className={styles.step}>
+          <div className={styles.scrollArea}>
+            <section className={styles.intro}>
+              <h2 className={styles.introTitle}>
                 <span>
                   식사는
                   <br />
                   어떠셨나요?
                 </span>
-                <span className='text-2xl leading-normal font-bold text-primary-500'>
-                  *
-                </span>
+                <span className={styles.requiredMark}>*</span>
               </h2>
               {menuSummary}
             </section>
 
-            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-            <section className='border-t-2 border-grey-100 bg-white px-5 pt-[46px] pb-40'>
+            <section className={styles.keywordSection}>
               <KeywordField />
             </section>
           </div>
 
-          <div className='shrink-0 border-t border-grey-100 bg-white px-5 pt-3 pb-safe-24'>
+          <div className={styles.bottomBar}>
             <button
               type='button'
               disabled={!canProceed}
@@ -315,8 +309,7 @@ export default function ReviewWriteForm({
                 nextParams.set('step', 'detail');
                 router.push(`${pathname}?${nextParams.toString()}`);
               }}
-              // eslint-disable-next-line tailwindcss/no-arbitrary-value
-              className='flex h-[46px] w-full cursor-pointer items-center justify-center rounded-lg bg-kakao-label text-base leading-6 font-semibold text-white disabled:cursor-default disabled:opacity-40'
+              className={styles.primaryButton}
             >
               다음
             </button>
@@ -333,19 +326,16 @@ export default function ReviewWriteForm({
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={onSubmit} className='flex min-h-0 flex-1 flex-col'>
-        <div className='min-h-0 flex-1 overflow-y-auto overscroll-contain'>
-          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-          <section className='border-b border-grey-100 bg-white px-5 py-[26px]'>
-            {menuSummary}
-          </section>
-          <section className='flex flex-col gap-4 bg-white px-5 py-4'>
+      <form onSubmit={onSubmit} className={styles.step}>
+        <div className={styles.scrollArea}>
+          <section className={styles.summarySection}>{menuSummary}</section>
+          <section className={styles.detailSection}>
             <ContentField />
             <PhotoField />
           </section>
         </div>
 
-        <div className='shrink-0 border-t border-grey-100 bg-white px-5 pt-3 pb-safe-24'>
+        <div className={styles.bottomBar}>
           <SubmitButton isPending={isPending} />
         </div>
       </form>
@@ -371,7 +361,7 @@ function RatingField() {
   });
 
   return (
-    <div className='flex items-center' role='radiogroup' aria-label='별점'>
+    <div className={styles.ratingGroup} role='radiogroup' aria-label='별점'>
       {Array.from({ length: 5 }).map((_, i) => (
         <button
           key={i}
@@ -380,7 +370,7 @@ function RatingField() {
           aria-checked={field.value === i + 1}
           aria-label={`${i + 1}점`}
           onClick={() => field.onChange(i + 1)}
-          className='-mr-0.5 cursor-pointer last:mr-0'
+          className={styles.ratingButton}
         >
           {i < (field.value ?? 0) ? <StarFilledLgIcon /> : <StarEmptyLgIcon />}
         </button>
@@ -396,14 +386,15 @@ function KeywordField() {
   });
 
   return (
-    <div className='flex flex-col gap-11'>
+    <div className={styles.keywordGroups}>
       {REVIEW_KEYWORD_GROUPS.map(({ key, question, options }) => (
-        <div key={key} className='flex flex-col gap-4'>
-          <h2 className='pl-1 text-xl leading-7 font-semibold tracking-tight-6 text-grey-800'>
-            {question}
-          </h2>
-          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-          <div className='flex gap-[7px]' role='group' aria-label={question}>
+        <div key={key} className={styles.keywordGroup}>
+          <h2 className={styles.keywordQuestion}>{question}</h2>
+          <div
+            className={styles.keywordOptions}
+            role='group'
+            aria-label={question}
+          >
             {options.map(({ level, label }) => {
               const selected = field.value[key] === level;
               return (
@@ -417,13 +408,9 @@ function KeywordField() {
                       [key]: selected ? null : level,
                     })
                   }
-                  className={cn(
-                    // eslint-disable-next-line tailwindcss/no-arbitrary-value
-                    'flex flex-1 cursor-pointer items-center justify-center gap-2 border-[1.8px] py-2 text-base leading-5 font-medium',
-                    selected
-                      ? 'border-primary-500 text-primary-500'
-                      : 'border-grey-100 text-grey-400',
-                  )}
+                  className={
+                    styles.keywordOption[selected ? 'selected' : 'default']
+                  }
                 >
                   {label}
                   {selected && <CheckIcon aria-hidden />}
@@ -442,26 +429,23 @@ function ContentField() {
   const content = useWatch({ control, name: 'content' });
 
   return (
-    <div className='flex flex-col gap-4'>
-      <div className='flex items-center gap-1.5'>
-        <h2 className='text-lg leading-6 font-semibold tracking-tight-4 text-grey-900'>
-          더 남길 이야기가 있나요?
-        </h2>
-        <span className='text-xs leading-18 text-grey-400'>선택</span>
+    <div className={styles.contentField}>
+      <div className={styles.contentHeader}>
+        <h2 className={styles.contentTitle}>더 남길 이야기가 있나요?</h2>
+        <span className={styles.optionalLabel}>선택</span>
       </div>
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <div className='relative h-[152px] rounded-lg border border-grey-200 bg-white'>
+      <div className={styles.textareaBox}>
         <textarea
           {...register('content')}
           maxLength={MAX_CONTENT_LENGTH}
           placeholder='식감, 재료 등 음식에 대한 리뷰를 자유롭게 적어주세요'
-          className='size-full resize-none rounded-lg px-3.5 pt-3 pb-10 text-sm leading-6 tracking-tight-3 text-grey-900 outline-none placeholder:text-grey-400'
+          className={styles.textarea}
         />
-        <p className='absolute right-3 bottom-3 text-xs leading-18'>
-          <span className='text-grey-500'>
+        <p className={styles.counter}>
+          <span className={styles.counterCurrent}>
             {content.length.toLocaleString()}{' '}
           </span>
-          <span className='text-grey-300'>
+          <span className={styles.counterMax}>
             / {MAX_CONTENT_LENGTH.toLocaleString()}
           </span>
         </p>
@@ -517,25 +501,23 @@ function PhotoField() {
         type='button'
         onClick={handleAttachClick}
         disabled={photos.length >= MAX_PHOTOS || isPicking}
-        // eslint-disable-next-line tailwindcss/no-arbitrary-value
-        className='flex h-[46px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-grey-500 bg-white text-sm leading-21 font-medium text-grey-900 disabled:cursor-default disabled:opacity-50'
+        className={styles.attachButton}
       >
         <CameraIcon />
         <span>사진 첨부하기</span>
-        <span className='tracking-tight-3'>
+        <span className={styles.attachCount}>
           {photos.length}/{MAX_PHOTOS}
         </span>
       </button>
       {photos.length > 0 && (
-        <ul className='flex gap-2'>
+        <ul className={styles.photos}>
           {photos.map((src, i) => (
-            // eslint-disable-next-line tailwindcss/no-arbitrary-value
-            <li key={i} className='relative size-[84px]'>
+            <li key={i} className={styles.photo}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={src}
                 alt={`첨부한 사진 ${i + 1}`}
-                className='size-full rounded object-cover'
+                className={styles.photoImage}
               />
               <button
                 type='button'
@@ -545,8 +527,7 @@ function PhotoField() {
                     getValues('photos').filter((_, j) => j !== i),
                   )
                 }
-                // eslint-disable-next-line tailwindcss/no-arbitrary-value
-                className='absolute top-1 right-1 flex size-[22px] cursor-pointer items-center justify-center rounded-full bg-grey-900 text-white'
+                className={styles.removePhoto}
                 aria-label={`사진 ${i + 1} 삭제`}
               >
                 <XIcon size={12} />
@@ -563,7 +544,7 @@ function PhotoField() {
         hidden
         onChange={handleFileChange}
       />
-      <p className='flex items-center gap-2 rounded-lg bg-grey-50 p-3 text-body-sm leading-19 tracking-tight-2 text-grey-500'>
+      <p className={styles.photoTip}>
         <MoodGoodIcon />
         직접 찍은 음식 사진은 메뉴 선택에 도움이 돼요!
       </p>
@@ -579,18 +560,9 @@ function SubmitButton({ isPending }: { isPending: boolean }) {
     <button
       type='submit'
       disabled={!isValid || isPending}
-      className={cn(
-        // eslint-disable-next-line tailwindcss/no-arbitrary-value
-        'flex h-[46px] w-full cursor-pointer items-center justify-center rounded-lg bg-kakao-label text-base leading-6 font-semibold text-white',
-        'disabled:cursor-default disabled:opacity-40',
-      )}
+      className={styles.primaryButton}
     >
-      {isPending ? (
-        <span className='size-4 animate-spin rounded-full border-2 border-white/30 border-t-white' />
-      ) : (
-        '리뷰 등록하기'
-      )}
+      {isPending ? <span className={styles.submitSpinner} /> : '리뷰 등록하기'}
     </button>
   );
 }
-

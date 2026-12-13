@@ -1,8 +1,14 @@
-import { UserPageErrorFallback, UserReviewPage, UserReviewPageSkeleton } from '@/page/user';
+import {
+  UserPageErrorFallback,
+  UserReviewPage,
+  UserReviewPageSkeleton,
+} from '@/page/user';
 
 import { PageContainer } from '@/widgets/layout';
 
 import { AsyncBoundary } from '@/shared/ui';
+
+import { subPageContainer } from '../page.css';
 
 const Page = () => {
   return (
@@ -10,7 +16,7 @@ const Page = () => {
       pendingFallback={<UserReviewPageSkeleton />}
       rejectedFallback={UserPageErrorFallback}
     >
-      <PageContainer className='bg-grey-75'>
+      <PageContainer className={subPageContainer}>
         <UserReviewPage />
       </PageContainer>
     </AsyncBoundary>

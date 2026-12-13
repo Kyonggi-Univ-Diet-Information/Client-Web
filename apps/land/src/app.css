@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@kiryong/design-system/tokens.css';
+@import './tokens.css';
 
 @font-face {
   font-family: 'Pretendard';

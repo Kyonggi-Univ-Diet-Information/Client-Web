@@ -14,6 +14,7 @@ import { submitUserRevoke } from '@/features/user/api/submitUserRevoke';
 import { PATCHNOTE_URL, INQUIRY_URL } from '@/shared/api';
 import { ExternalLink } from '@/shared/ui';
 
+import * as styles from './UserPageClient.css';
 import UserRevokeModal from './UserRevokeModal';
 import AlertHexagon from '../../../../public/icons/icon-alert-hexagon.svg';
 import ArrowRight from '../../../../public/icons/icon-arrow-right.svg';
@@ -80,64 +81,47 @@ export default function UserPageClient({
     { label: '공감한 리뷰', count: likedReviewCount, href: '/user/fav' },
   ];
 
-  const rowClassName =
-    'flex w-full items-center justify-between px-3.5 py-2.5 text-start';
   const rowContent = (icon: ReactNode, label: string) => (
     <>
-      <span className='text-grey-900 flex items-center gap-2.5 text-base'>
+      <span className={styles.rowLabel}>
         {icon}
         {label}
       </span>
-      <ArrowRight className='size-5' />
+      <ArrowRight className={styles.rowArrow} />
     </>
   );
 
   return (
-    <div className='flex flex-col pt-2.5'>
-      <div className='md:pr-gutter flex flex-col items-end gap-3 bg-white pt-2.5 pr-5 pb-5'>
-        <p className='text-grey-900 text-xl font-semibold'>{userInfo.name}님</p>
-        <p className='text-grey-500 text-base font-semibold'>
-          {userInfo.email}
-        </p>
+    <div className={styles.container}>
+      <div className={styles.profile}>
+        <p className={styles.name}>{userInfo.name}님</p>
+        <p className={styles.email}>{userInfo.email}</p>
       </div>
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <div className='md:px-gutter border-grey-200 flex gap-2.5 border-t bg-white px-5 pt-[18px] pb-6'>
+      <div className={styles.stats}>
         {stats.map(stat => (
-          <Link
-            key={stat.href}
-            href={stat.href}
-            // eslint-disable-next-line tailwindcss/no-arbitrary-value
-            className='flex flex-1 flex-col gap-0.5 lg:w-[110px] lg:flex-none'
-          >
-            <span className='text-grey-900 text-sm font-semibold'>
-              {stat.label}
-            </span>
-            <span className='text-grey-900 px-0.5 text-5xl leading-normal'>
-              {stat.count}
-            </span>
+          <Link key={stat.href} href={stat.href} className={styles.stat}>
+            <span className={styles.statLabel}>{stat.label}</span>
+            <span className={styles.statCount}>{stat.count}</span>
           </Link>
         ))}
       </div>
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <div className='md:mx-gutter mx-4 mt-3.5 flex flex-col rounded-[14px] bg-white py-2'>
-        <p className='text-grey-900 px-3.5 py-1.5 text-sm font-semibold'>
-          고객지원
-        </p>
-        <ExternalLink href={PATCHNOTE_URL} className={rowClassName}>
+      <div className={styles.menu}>
+        <p className={styles.menuTitle}>고객지원</p>
+        <ExternalLink href={PATCHNOTE_URL} className={styles.row}>
           {rowContent(<AlertHexagon />, '패치노트')}
         </ExternalLink>
-        <ExternalLink href={INQUIRY_URL} className={rowClassName}>
+        <ExternalLink href={INQUIRY_URL} className={styles.row}>
           {rowContent(<Mail />, '의견 남기기')}
         </ExternalLink>
         <button
           onClick={() => setIsLogoutDialogOpen(true)}
-          className={rowClassName}
+          className={styles.row}
         >
           {rowContent(<LogOut />, '로그아웃')}
         </button>
         <button
           onClick={() => setIsRevokeDialogOpen(true)}
-          className={rowClassName}
+          className={styles.row}
         >
           {rowContent(<UserDelete />, '탈퇴하기')}
         </button>

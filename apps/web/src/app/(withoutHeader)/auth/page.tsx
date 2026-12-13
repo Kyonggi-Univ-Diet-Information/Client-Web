@@ -8,13 +8,16 @@ import { Suspense } from 'react';
 
 import { useSocialCode } from '@/features/auth/model/useSocialCode';
 
+import { cn } from '@/shared/lib';
 import { AuthCard, AuthPageWrapper, Loader } from '@/shared/ui';
+
+import * as styles from './page.css';
 
 export default function AuthPage() {
   return (
     <Suspense
       fallback={
-        <main className='relative inset-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-grey-50'>
+        <main className={styles.fallbackMain}>
           <Loader />
         </main>
       }
@@ -32,7 +35,7 @@ function AuthContent() {
   return (
     <AuthPageWrapper showTopGradient={false}>
       <AuthCard>
-        <div className='flex flex-col items-center text-center'>
+        <div className={styles.content}>
           <Logo />
           {!hasCode ? (
             <InvalidAccessView />
@@ -49,23 +52,17 @@ function AuthContent() {
 
 function InvalidAccessView() {
   return (
-    <div className='flex flex-col items-center gap-y-6'>
+    <div className={styles.messageView}>
       <div>
-        <h1 className='mb-2 text-2xl font-bold tracking-tight text-grey-900'>
-          잘못된 접근
-        </h1>
-        <p className='text-sm leading-relaxed text-balance text-grey-500'>
+        <h1 className={styles.heading}>잘못된 접근</h1>
+        <p className={styles.message}>
           요청하신 페이지를 찾을 수 없거나
           <br />
           잘못된 접근입니다.
         </p>
       </div>
-      <Link href='/' className='w-full'>
-        <Button
-          variant='outline'
-          size='lg'
-          className='w-full rounded-2xl py-6 font-semibold'
-        >
+      <Link href='/' className={styles.fullWidth}>
+        <Button variant='outline' size='lg' className={styles.homeButton}>
           홈으로 돌아가기
         </Button>
       </Link>
@@ -75,22 +72,20 @@ function InvalidAccessView() {
 
 function LoginErrorView() {
   return (
-    <div className='flex flex-col items-center gap-y-6'>
+    <div className={styles.messageView}>
       <div>
-        <h1 className='mb-2 text-2xl font-bold tracking-tight text-grey-900'>
-          로그인 실패
-        </h1>
-        <p className='text-sm leading-relaxed text-balance text-grey-500'>
+        <h1 className={styles.heading}>로그인 실패</h1>
+        <p className={styles.message}>
           로그인 처리 중 문제가 발생했습니다.
           <br />
           잠시 후 다시 시도해 주세요.
         </p>
       </div>
-      <Link href='/' className='w-full'>
+      <Link href='/' className={styles.fullWidth}>
         <Button
           variant='primary'
           size='lg'
-          className='w-full rounded-2xl py-6 font-semibold shadow-lg shadow-orange-100'
+          className={cn(styles.homeButton, styles.homeButtonShadow)}
         >
           홈으로 돌아가기
         </Button>
@@ -101,9 +96,9 @@ function LoginErrorView() {
 
 function LoadingView() {
   return (
-    <div className='flex flex-col items-center gap-y-4 py-8'>
+    <div className={styles.loadingView}>
       <Loader />
-      <p className='font-medium text-grey-500'>로그인 처리 중입니다...</p>
+      <p className={styles.loadingText}>로그인 처리 중입니다...</p>
     </div>
   );
 }
@@ -113,9 +108,9 @@ function Logo() {
     <motion.div
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      className='bg-primary-500 mb-6 flex size-16 items-center justify-center rounded-2xl shadow-lg shadow-orange-200'
+      className={styles.logo}
     >
-      <span className='font-gyeonggiTitleBold text-xl text-white'>기밥</span>
+      <span className={styles.logoText}>기밥</span>
     </motion.div>
   );
 }

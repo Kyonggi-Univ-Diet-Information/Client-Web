@@ -1,4 +1,4 @@
-import { Button } from '@kiryong/design-system';
+import { Button, buttonVariants } from '@kiryong/design-system';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
@@ -24,7 +24,7 @@ describe('Button Component', () => {
 
   it('disabled 상태일 때 클릭이 동작하지 않는다', async () => {
     const handleClick = jest.fn();
-    const user = userEvent.setup();
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
 
     render(
       <Button onClick={handleClick} disabled>
@@ -43,31 +43,31 @@ describe('Button Component', () => {
     it('default variant를 적용한다', () => {
       render(<Button variant='default'>기본</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('bg-primary-500');
+      expectRecipeClasses(button, { variant: 'default' });
     });
 
     it('destructive variant를 적용한다', () => {
       render(<Button variant='destructive'>삭제</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('bg-danger');
+      expectRecipeClasses(button, { variant: 'destructive' });
     });
 
     it('outline variant를 적용한다', () => {
       render(<Button variant='outline'>외곽선</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('border');
+      expectRecipeClasses(button, { variant: 'outline' });
     });
 
     it('ghost variant를 적용한다', () => {
       render(<Button variant='ghost'>고스트</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('hover:bg-grey-100');
+      expectRecipeClasses(button, { variant: 'ghost' });
     });
 
     it('kakao variant를 적용한다', () => {
       render(<Button variant='kakao'>카카오</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('bg-kakao');
+      expectRecipeClasses(button, { variant: 'kakao' });
     });
   });
 
@@ -75,25 +75,25 @@ describe('Button Component', () => {
     it('default size를 적용한다', () => {
       render(<Button size='default'>기본 크기</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('h-9');
+      expectRecipeClasses(button, { size: 'default' });
     });
 
     it('sm size를 적용한다', () => {
       render(<Button size='sm'>작은 크기</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('h-8');
+      expectRecipeClasses(button, { size: 'sm' });
     });
 
     it('lg size를 적용한다', () => {
       render(<Button size='lg'>큰 크기</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('h-10');
+      expectRecipeClasses(button, { size: 'lg' });
     });
 
     it('icon size를 적용한다', () => {
       render(<Button size='icon'>아이콘</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('size-9');
+      expectRecipeClasses(button, { size: 'icon' });
     });
   });
 
@@ -129,6 +129,16 @@ describe('Button Component', () => {
     );
 
     const button = screen.getByRole('button');
-    expect(button).toHaveClass('bg-danger', 'h-10', 'mt-4');
+    expectRecipeClasses(button, { variant: 'destructive', size: 'lg' });
+    expect(button).toHaveClass('mt-4');
   });
 });
+
+function expectRecipeClasses(
+  element: HTMLElement,
+  variants: Parameters<typeof buttonVariants>[0],
+) {
+  const classNames = buttonVariants(variants).split(' ').filter(Boolean);
+  expect(classNames.length).toBeGreaterThan(0);
+  expect(element).toHaveClass(...classNames);
+}

@@ -1,21 +1,43 @@
 'use client';
 
 import { cn } from '../lib/cn';
+import {
+  tabButtonBase,
+  tabButtonMd,
+  tabButtonSelectedText,
+  tabButtonSelectedUnderline,
+  tabButtonSm,
+  tabButtonTextVariant,
+  tabButtonUnselectedText,
+  tabButtonUnselectedUnderline,
+  tabContainer,
+  tabIndicatorBase,
+  tabIndicatorMd,
+  tabIndicatorSm,
+  tabListText,
+  tabListUnderline,
+  tabTrackMd,
+  tabTrackSm,
+} from './Tab.css';
 
 interface TabOption {
   value: string;
   label: string;
 }
 
-const TAB_SIZE_STYLES = {
-  sm: {
-    button: 'h-10 py-2.5 text-base',
-    track: 'h-0.5',
-  },
-  md: {
-    button: 'h-12 py-3 text-lg',
-    track: 'h-1',
-  },
+const SIZE_BUTTON_STYLE = {
+  sm: tabButtonSm,
+  md: tabButtonMd,
+} as const;
+
+const SIZE_TRACK_STYLE = {
+  sm: tabTrackSm,
+  md: tabTrackMd,
+} as const;
+
+const SIZE_INDICATOR_STYLE = {
+  sm: tabIndicatorSm,
+  md: tabIndicatorMd,
 } as const;
 
 export default function Tab({
@@ -29,7 +51,7 @@ export default function Tab({
   options: TabOption[];
   value: string;
   onChange: (value: string) => void;
-  size?: keyof typeof TAB_SIZE_STYLES;
+  size?: 'sm' | 'md';
   variant?: 'underline' | 'text';
   className?: string;
 }) {
@@ -37,52 +59,46 @@ export default function Tab({
     options.findIndex(option => option.value === value),
     0,
   );
-  const styles = TAB_SIZE_STYLES[size];
   const gapPx = 4;
 
   return (
-    <div className={cn('flex flex-col', className)}>
-      <div
-        className={cn(
-          'flex items-start gap-1',
-          variant === 'text' ? 'border-grey-200 border-b pt-1' : 'p-1',
-        )}
-      >
-        {options.map(option => (
-          <button
-            key={option.value}
-            type='button'
-            onClick={() => onChange(option.value)}
-            className={cn(
-              'flex-1 text-center transition-colors',
-              styles.button,
-              variant === 'text' && '-mb-px border-b-2 py-1',
-              option.value === value
-                ? cn(
-                    'text-grey-900 font-semibold',
-                    variant === 'text' && 'border-grey-900',
-                  )
-                : variant === 'text'
-                  ? 'text-grey-400 border-transparent font-normal'
-                  : 'text-grey-400 font-semibold',
-            )}
-          >
-            {option.label}
-          </button>
-        ))}
+    <div className={cn(tabContainer, className)}>
+      <div className={variant === 'text' ? tabListText : tabListUnderline}>
+        {options.map(option => {
+          const isSelected = option.value === value;
+
+          let buttonSelectedStyle: string;
+          let buttonUnselectedStyle: string;
+
+          if (variant === 'text') {
+            buttonSelectedStyle = tabButtonSelectedText;
+            buttonUnselectedStyle = tabButtonUnselectedText;
+          } else {
+            buttonSelectedStyle = tabButtonSelectedUnderline;
+            buttonUnselectedStyle = tabButtonUnselectedUnderline;
+          }
+
+          return (
+            <button
+              key={option.value}
+              type='button'
+              onClick={() => onChange(option.value)}
+              className={cn(
+                tabButtonBase,
+                SIZE_BUTTON_STYLE[size],
+                variant === 'text' && tabButtonTextVariant,
+                isSelected ? buttonSelectedStyle : buttonUnselectedStyle,
+              )}
+            >
+              {option.label}
+            </button>
+          );
+        })}
       </div>
       {variant === 'underline' && (
-        <div
-          className={cn(
-            'bg-grey-100 relative w-full rounded-full',
-            styles.track,
-          )}
-        >
+        <div className={SIZE_TRACK_STYLE[size]}>
           <div
-            className={cn(
-              'bg-grey-900 absolute inset-y-0 rounded-full transition-all duration-200',
-              styles.track,
-            )}
+            className={cn(tabIndicatorBase, SIZE_INDICATOR_STYLE[size])}
             style={{
               width: `calc((100% - ${(options.length - 1) * gapPx}px) / ${options.length})`,
               left: `calc(${selectedIndex} * ((100% - ${(options.length - 1) * gapPx}px) / ${options.length} + ${gapPx}px))`,

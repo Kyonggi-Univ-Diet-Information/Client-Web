@@ -16,6 +16,8 @@ import { isNativeApp } from '@/shared/lib/nativeBridge';
 import { useImpression } from '@/shared/lib/useImpression';
 import type { GA4ReviewReferrer } from '@/shared/types/ga4';
 
+import * as styles from './ReviewWriteButton.css';
+
 interface ReviewWriteButtonProps {
   foodCourtId: string;
   foodId: number;
@@ -45,13 +47,13 @@ export default function ReviewWriteButton({
   });
 
   return (
-    <div className='pointer-events-none fixed bottom-safe-3rem left-1/2 z-40 flex w-full max-w-md -translate-x-1/2 justify-center px-6'>
+    <div className={styles.wrapper}>
       <Link
         href={withReviewReferrer(
           `/review/${foodCourtId}/${foodId}/write`,
           referrer,
         )}
-        className='pointer-events-auto'
+        className={styles.link}
         onClick={e => {
           if (isOwnCta) trackEvent('review_cta_click', ctaParams);
           // 앱은 /auth/login 이동을 가로채 네이티브 로그인을 띄우고, 취소 시 history.back()으로 복귀해요
@@ -62,9 +64,9 @@ export default function ReviewWriteButton({
         }}
       >
         <div ref={ctaRef}>
-          <Button className='bg-grey-900 hover:bg-grey-900 flex h-11 items-center gap-2 rounded-full px-4! text-white shadow-lg transition-all active:scale-95'>
+          <Button className={styles.button}>
             <PencilIcon size={16} />
-            <span className='text-body-sm font-semibold'>리뷰 작성</span>
+            <span className={styles.label}>리뷰 작성</span>
           </Button>
         </div>
       </Link>

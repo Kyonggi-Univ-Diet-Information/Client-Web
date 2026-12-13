@@ -11,6 +11,7 @@ import {
   hasSubRestaurants,
 } from '@/shared/constants/campus/restaurant';
 
+import { categoryNavigation } from './CampusMenuFilter.css';
 import CampusMenuSortedList from './CampusMenuSortedList';
 
 interface CampusMenuByRestaurantProps {
@@ -68,7 +69,7 @@ export default async function CampusMenuByRestaurant({
         currentTabKey={categoryKey ?? 'all'}
         variant='black'
         size='small'
-        className='border-b-0 pb-0'
+        className={categoryNavigation}
       />
 
       <CampusMenuSortedList menus={displayMenus} foodCourt={foodCourt} />

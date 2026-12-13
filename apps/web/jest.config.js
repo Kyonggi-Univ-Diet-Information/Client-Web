@@ -48,4 +48,24 @@ const customJestConfig = {
 };
 
 // next/jest가 비동기 Next.js 설정을 로드할 수 있도록 내보내기
-module.exports = createJestConfig(customJestConfig);
+const jestConfig = createJestConfig(customJestConfig);
+
+const NEXT_CSS_MOCK_PATTERN = '^.+\\.(css|sass|scss)$';
+
+module.exports = async () => {
+  const config = await jestConfig();
+  const { [NEXT_CSS_MOCK_PATTERN]: styleMock, ...moduleNameMapper } =
+    config.moduleNameMapper;
+
+  return {
+    ...config,
+    moduleNameMapper: {
+      '/_styles/globals\\.css$': styleMock,
+      ...moduleNameMapper,
+    },
+    transform: {
+      '\\.css\\.ts$': '@vanilla-extract/jest-transform',
+      ...config.transform,
+    },
+  };
+};

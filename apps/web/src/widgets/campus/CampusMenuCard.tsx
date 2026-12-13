@@ -7,6 +7,7 @@ import type { CampusMenu } from '@/entities/campus/api/api.type';
 
 import { type FoodCourt, FOOD_COURT_ID } from '@/shared/api';
 
+import * as styles from './CampusMenuCard.css';
 import CampusMenuImage from './CampusMenuImage';
 
 interface CampusMenuCardProps extends CampusMenu {
@@ -29,25 +30,21 @@ export default async function CampusMenuCard({
   const foodCourtId = FOOD_COURT_ID[foodCourt];
 
   return (
-    <Link
-      href={`/review/${foodCourtId}/${id}`}
-      className='md:px-gutter flex gap-3 border-t border-grey-100 px-4 py-3.5'
-    >
+    <Link href={`/review/${foodCourtId}/${id}`} className={styles.card}>
       <CampusMenuImage
         foodCourt={foodCourt}
         menuId={id}
-        // eslint-disable-next-line tailwindcss/no-arbitrary-value
-        className='size-[116px] rounded-lg'
+        className={styles.image}
         sizes='116px'
       />
-      <div className='flex flex-col gap-1.5 px-1'>
-        <div className='flex flex-col gap-1'>
-          <div className='flex flex-col'>
-            <span className='text-base font-medium text-grey-900'>{name}</span>
+      <div className={styles.info}>
+        <div className={styles.titleGroup}>
+          <div className={styles.column}>
+            <span className={styles.name}>{name}</span>
             {location && (
-              <span className='flex items-center gap-0.5 text-body-sm text-grey-500'>
+              <span className={styles.location}>
                 {location.map((label, index) => (
-                  <span key={label} className='flex items-center gap-0.5'>
+                  <span key={label} className={styles.locationItem}>
                     {index > 0 && <ChevronRight size={12} />}
                     {label}
                   </span>
@@ -55,25 +52,23 @@ export default async function CampusMenuCard({
               </span>
             )}
           </div>
-          <span className='text-lg font-semibold text-grey-900'>
-            {price.toLocaleString()}원
-          </span>
+          <span className={styles.price}>{price.toLocaleString()}원</span>
         </div>
-        <div className='flex items-center gap-2.5'>
+        <div className={styles.meta}>
           {averageRating && (
-            <div className='flex items-center gap-0.5'>
-              <Star size={20} className='fill-primary-500 text-primary-500' />
-              <span className='text-sm font-semibold text-grey-600'>
+            <div className={styles.rating}>
+              <Star size={20} className={styles.star} />
+              <span className={styles.ratingText}>
                 {averageRating.toFixed(1)}
               </span>
             </div>
           )}
           {reviewCount > 0 ? (
-            <span className='text-sm text-grey-600'>
-              후기 <b className='font-semibold'>{reviewCount}</b>
+            <span className={styles.reviewText}>
+              후기 <b className={styles.reviewCount}>{reviewCount}</b>
             </span>
           ) : (
-            <span className='text-sm text-grey-600'>아직 후기가 없어요</span>
+            <span className={styles.reviewText}>아직 후기가 없어요</span>
           )}
         </div>
       </div>

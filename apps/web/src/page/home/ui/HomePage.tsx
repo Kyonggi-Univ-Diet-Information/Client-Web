@@ -11,6 +11,7 @@ import { GoogleAdSlot } from '@/shared/ui';
 
 import CampusFoodCourtGrid from './CampusFoodCourtGrid';
 import CampusFoodCourtSwitcher from './CampusFoodCourtSwitcher';
+import * as styles from './HomePage.css';
 import ReviewCallout from './ReviewCallout';
 
 export default async function HomePage() {
@@ -40,33 +41,27 @@ export default async function HomePage() {
   ];
 
   return (
-    <PageContainer className='bg-grey-100 gap-0 p-0 lg:px-0'>
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <div className='lg:px-gutter lg:pt-safe-6rem flex flex-1 flex-col lg:mx-auto lg:grid lg:w-full lg:max-w-[1180px] lg:grid-cols-3 lg:content-start lg:gap-x-4 lg:gap-y-6 lg:pb-16'>
-        <Section className='md:px-gutter pt-safe-5rem px-4 lg:col-span-3 lg:p-0'>
-          <div className='lg:hidden'>
+    <PageContainer className={styles.pageContainer}>
+      <div className={styles.layout}>
+        <Section className={styles.campusSection}>
+          <div className={styles.mobileOnly}>
             <CampusFoodCourtSwitcher campusFoodCourts={CampusFoodCourts} />
           </div>
-          <div className='hidden lg:flex lg:flex-col lg:gap-3'>
-            <h2 className='tracking-tight-5 text-grey-900 px-1 text-lg leading-26 font-semibold'>
-              교내 식당
-            </h2>
+          <div className={styles.desktopOnly}>
+            <h2 className={styles.campusTitle}>교내 식당</h2>
             <CampusFoodCourtGrid campusFoodCourts={CampusFoodCourts} />
           </div>
         </Section>
-        <Section className='md:px-gutter lg:top-safe-5rem px-4 py-2 lg:sticky lg:col-start-3 lg:row-start-2 lg:p-0'>
+        <Section className={styles.reviewSection}>
           <ReviewLinkButton />
           <GoogleAdSlot slotId={process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT_ID} />
         </Section>
-        <div className='pb-safe-5rem bg-grey-100 flex flex-1 flex-col px-4 lg:col-span-2 lg:col-start-1 lg:row-start-2 lg:overflow-hidden lg:rounded-2xl lg:bg-white lg:p-0 lg:pb-6'>
-          <div className='overflow-hidden rounded-2xl bg-white lg:rounded-none'>
-            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-            <header className='px-5 pt-[18px] pb-3.5'>
-              <h2 className='tracking-tight-5 text-grey-900 text-lg leading-26 font-semibold'>
-                이번주 기숙사 메뉴
-              </h2>
+        <div className={styles.dormArea}>
+          <div className={styles.dormCard}>
+            <header className={styles.dormHeader}>
+              <h2 className={styles.sectionTitle}>이번주 기숙사 메뉴</h2>
             </header>
-            <DormSection dormMenu={dormMenu} className='lg:px-6' />
+            <DormSection dormMenu={dormMenu} className={styles.dormSection} />
           </div>
         </div>
       </div>
@@ -80,16 +75,13 @@ function ReviewLinkButton() {
   return (
     <ReviewCallout campusHref={campusHref}>
       <AnimatedCard index={0} animationType='spring'>
-        <div className='flex items-center gap-3'>
-          <div className='bg-grey-50 flex size-10 shrink-0 items-center justify-center rounded-lg'>
-            {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-            <ChatIcon className='text-primary-500 size-[26px]' />
+        <div className={styles.calloutContent}>
+          <div className={styles.calloutIconBox}>
+            <ChatIcon className={styles.chatIcon} />
           </div>
-          <div className='flex flex-col'>
-            <span className='text-grey-900 text-base font-semibold'>
-              식사 후기 남기기
-            </span>
-            <span className='text-body-sm text-grey-600'>
+          <div className={styles.calloutText}>
+            <span className={styles.calloutTitle}>식사 후기 남기기</span>
+            <span className={styles.calloutDescription}>
               최근 본 메뉴에서 골라보세요
             </span>
           </div>

@@ -9,6 +9,7 @@ import { toggleMenuFavorite } from '@/features/campus/api/toggleMenuFavorite';
 
 import { type FoodCourt } from '@/shared/api';
 
+import * as styles from './MenuFavButton.css';
 import HeartFilledIcon from '../../../public/icons/icon-heart-filled.svg';
 
 interface MenuFavButtonProps {
@@ -51,13 +52,12 @@ export default function MenuFavButton({
 
   return (
     <>
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <div className='fixed right-4 top-0 z-[51] pt-safe'>
-        <div className='flex h-16 items-center'>
+      <div className={styles.wrapper}>
+        <div className={styles.inner}>
           <button
             type='button'
             onClick={handleToggle}
-            className='p-1 transition-transform active:scale-90'
+            className={styles.button}
             aria-label={isFaved ? '찜 취소' : '찜 하기'}
           >
             <motion.div
@@ -67,7 +67,7 @@ export default function MenuFavButton({
               {isFaved ? (
                 <HeartFilledIcon />
               ) : (
-                <Heart size={24} className='text-grey-400' />
+                <Heart size={24} className={styles.icon} />
               )}
             </motion.div>
           </button>

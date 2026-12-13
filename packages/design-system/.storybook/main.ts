@@ -9,8 +9,8 @@ const config: StorybookConfig = {
     options: {},
   },
   viteFinal: async (config) => {
-    const { default: tailwindcss } = await import('@tailwindcss/vite');
-    config.plugins = [...(config.plugins ?? []), tailwindcss()];
+    const { vanillaExtractPlugin } = await import('@vanilla-extract/vite-plugin');
+    config.plugins = [...(config.plugins ?? []), vanillaExtractPlugin()];
     config.resolve = {
       ...config.resolve,
       alias: {

@@ -11,11 +11,11 @@ const config: StorybookConfig = {
   core: { disableTelemetry: true },
   staticDirs: ['../public'],
   viteFinal: async config => {
-    const { default: tailwindcss } = await import('@tailwindcss/vite');
+    const { vanillaExtractPlugin } = await import('@vanilla-extract/vite-plugin');
     const { default: svgr } = await import('vite-plugin-svgr');
     config.plugins = [
       ...(config.plugins ?? []),
-      tailwindcss(),
+      vanillaExtractPlugin(),
       svgr({
         include: '**/*.svg',
         svgrOptions: { exportType: 'default' },

@@ -12,6 +12,7 @@ import { getCurrentDate } from '@/shared/lib/date';
 
 import DormMenuAll from './DormMenuAll';
 import DormMenuAnimatedWrapper from './DormMenuAnimatedWrapper';
+import * as styles from './DormSection.css';
 import WeeklyCalendar from './WeeklyCalendar';
 
 function getCurrentMealTime(): DormTime {
@@ -47,7 +48,7 @@ export default function DormSection({
   );
 
   return (
-    <Section className={cn('md:px-gutter flex-1 px-4', className)}>
+    <Section className={cn(styles.section, className)}>
       <WeeklyCalendar currentDay={currentDay} onSelectDay={setCurrentDay} />
       <Tab
         size='sm'
@@ -55,7 +56,7 @@ export default function DormSection({
         value={mealTime}
         onChange={value => setMealTime(value as DormTime)}
       />
-      <Section.Content className='flex-1'>
+      <Section.Content className={styles.content}>
         <DormMenuAnimatedWrapper currentDay={currentDay}>
           <DormMenuAll
             dayMenu={dormMenu?.[currentDay] ?? null}

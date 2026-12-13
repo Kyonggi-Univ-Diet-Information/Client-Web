@@ -1,9 +1,10 @@
+import * as styles from './OrderOnlyBadge.css';
+
 export default function OrderOnlyBadge() {
   return (
-    // eslint-disable-next-line tailwindcss/no-arbitrary-value
-    <div className='relative h-[31px] w-[109px]'>
+    <div className={styles.badge}>
       <svg
-        className='absolute inset-0'
+        className={styles.shape}
         width='109'
         height='31'
         viewBox='0 0 109 31.1615'
@@ -18,10 +19,7 @@ export default function OrderOnlyBadge() {
           stroke='#E99B78'
         />
       </svg>
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <span className='absolute top-[3px] left-0 right-0 text-center text-xs font-medium leading-normal tracking-[-0.2px] text-[#cc5125]'>
-        여기만 주문받는 중
-      </span>
+      <span className={styles.label}>여기만 주문받는 중</span>
     </div>
   );
 }

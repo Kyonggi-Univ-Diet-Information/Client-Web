@@ -3,6 +3,8 @@ import Link from 'next/link';
 
 import { cn } from '@/shared/lib';
 
+import * as styles from './CampusMenuListHeader.css';
+
 export default function CampusMenuListHeader({
   totalCount,
   sortHref,
@@ -15,22 +17,14 @@ export default function CampusMenuListHeader({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        'md:px-gutter flex items-center justify-between px-4',
-        className,
-      )}
-    >
-      <p className='text-body-sm text-grey-500'>
-        총 <span className='font-semibold text-grey-900'>{totalCount}개</span>
+    <div className={cn(styles.header, className)}>
+      <p className={styles.total}>
+        총 <span className={styles.totalCount}>{totalCount}개</span>
       </p>
       {sortHref && (
-        <Link
-          href={sortHref}
-          className='flex items-center gap-1 py-1 text-body-sm font-medium text-grey-700'
-        >
+        <Link href={sortHref} className={styles.sortLink}>
           {sortLabel ?? '정렬'}
-          <ChevronDown size={14} className='text-grey-500' />
+          <ChevronDown size={14} className={styles.sortIcon} />
         </Link>
       )}
     </div>

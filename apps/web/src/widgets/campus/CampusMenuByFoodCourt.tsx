@@ -11,6 +11,7 @@ import {
 } from '@/shared/api';
 import { CATEGORY_TO_TEXT } from '@/shared/constants/campus/menu';
 
+import { categoryNavigation } from './CampusMenuFilter.css';
 import CampusMenuSortedList from './CampusMenuSortedList';
 
 interface CampusMenuByFoodCourtProps {
@@ -55,7 +56,7 @@ export default async function CampusMenuByFoodCourt({
         currentTabKey={categoryKey ?? 'all'}
         variant='black'
         size='small'
-        className='border-b-0 pb-0'
+        className={categoryNavigation}
       />
 
       <CampusMenuSortedList

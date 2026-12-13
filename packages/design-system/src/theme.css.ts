@@ -1,0 +1,66 @@
+import { createGlobalTheme } from '@vanilla-extract/css';
+
+export const vars = createGlobalTheme(':root', {
+  color: {
+    primary50: '#fff0ea',
+    primary100: '#ffe0d5',
+    primary200: '#ffc1ab',
+    primary300: '#ffa281',
+    primary400: '#ff8458',
+    primary500: '#ff652e',
+    primary600: '#cc5125',
+    primary700: '#993d1c',
+    primary800: '#662812',
+    primary900: '#331409',
+
+    grey50: '#f9fafb',
+    grey75: '#f5f5f5',
+    grey100: '#f3f4f6',
+    grey200: '#e5e7ea',
+    grey300: '#d2d5db',
+    grey400: '#9ea2ae',
+    grey500: '#6d717f',
+    grey600: '#4d5461',
+    grey700: '#394050',
+    grey800: '#212936',
+    grey900: '#131927',
+
+    kakao: '#fee500',
+    kakaoHover: '#e8d102',
+    kakaoLabel: '#25251f',
+    danger: '#ef4444',
+  },
+  text: {
+    caption: '0.6875rem',
+    bodySm: '0.8125rem',
+    body: '0.9375rem',
+    titleLg: '1.75rem',
+  },
+  leading: {
+    '18': '1.125rem',
+    '19': '1.1875rem',
+    '21': '1.3125rem',
+    '26': '1.625rem',
+    '38': '2.375rem',
+    looseTitle: '1.45',
+  },
+  tracking: {
+    tight1: '-0.2px',
+    tight2: '-0.26px',
+    tight3: '-0.28px',
+    tight4: '-0.32px',
+    tight5: '-0.36px',
+    tight6: '-0.48px',
+    tight7: '-0.7px',
+    tight8: '-0.72px',
+  },
+  breakpoint: {
+    sm: '480px',
+    md: '768px',
+    lg: '1280px',
+    xl: '1440px',
+  },
+  spacing: {
+    gutter: '52px',
+  },
+});

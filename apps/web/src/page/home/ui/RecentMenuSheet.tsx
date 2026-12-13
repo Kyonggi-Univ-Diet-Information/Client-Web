@@ -13,6 +13,8 @@ import type { RecentMenu } from '@/entities/campus/model/recentMenus';
 import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 import { CAMPUS_RESTAURANT } from '@/shared/constants/campus/restaurant';
 
+import * as styles from './RecentMenuSheet.css';
+
 export default function RecentMenuSheet({
   menus,
   campusHref,
@@ -24,26 +26,22 @@ export default function RecentMenuSheet({
 }) {
   return (
     <BottomSheet onClose={onClose}>
-      <div className='flex items-start justify-between pt-4 pr-4 pl-5'>
-        <div className='flex flex-col'>
-          <p className='text-xl font-semibold text-grey-900'>
-            먹어본 메뉴를 선택해주세요
-          </p>
-          <p className='pt-1 text-sm text-grey-500'>
-            최근 본 메뉴 중에서 골라주세요.
-          </p>
+      <div className={styles.header}>
+        <div className={styles.titleGroup}>
+          <p className={styles.title}>먹어본 메뉴를 선택해주세요</p>
+          <p className={styles.subtitle}>최근 본 메뉴 중에서 골라주세요.</p>
         </div>
         <button
           type='button'
           onClick={onClose}
           aria-label='닫기'
-          className='flex size-8 items-center justify-center text-grey-400'
+          className={styles.closeButton}
         >
           <X size={18} />
         </button>
       </div>
 
-      <div className='flex flex-col pt-3.5'>
+      <div className={styles.list}>
         {menus.map(menu => (
           <Link
             key={`${menu.foodCourt}-${menu.foodId}`}
@@ -51,17 +49,16 @@ export default function RecentMenuSheet({
               `/review/${FOOD_COURT_ID[menu.foodCourt]}/${menu.foodId}/write`,
               'home_recent',
             )}
-            // eslint-disable-next-line tailwindcss/no-arbitrary-value
-            className='flex h-[76px] items-center gap-3 border-t border-grey-100 px-5 active:bg-grey-50'
+            className={styles.item}
           >
             <CampusMenuImage
               foodCourt={menu.foodCourt}
               menuId={menu.foodId}
-              className='size-12 shrink-0 rounded-lg'
+              className={styles.thumbnail}
               sizes='48px'
             />
-            <div className='flex min-w-0 flex-1 flex-col gap-0.5'>
-              <span className='flex items-center text-body-sm text-grey-500'>
+            <div className={styles.itemText}>
+              <span className={styles.itemLocation}>
                 {FOOD_COURT_NAME[menu.foodCourt]}
                 {menu.subRestaurant && (
                   <>
@@ -70,18 +67,16 @@ export default function RecentMenuSheet({
                   </>
                 )}
               </span>
-              <span className='truncate text-base font-medium text-grey-900'>
-                {menu.name}
-              </span>
+              <span className={styles.itemName}>{menu.name}</span>
             </div>
-            <ChevronRight size={20} className='shrink-0 text-grey-400' />
+            <ChevronRight size={20} className={styles.chevron} />
           </Link>
         ))}
       </div>
 
-      <div className='mt-4 border-t border-grey-100 pt-4 text-center text-body-sm text-grey-500'>
+      <div className={styles.footer}>
         찾는 메뉴가 없나요?{' '}
-        <Link href={campusHref} className='text-primary-500 font-medium underline'>
+        <Link href={campusHref} className={styles.footerLink}>
           다른 메뉴 찾기
         </Link>
       </div>

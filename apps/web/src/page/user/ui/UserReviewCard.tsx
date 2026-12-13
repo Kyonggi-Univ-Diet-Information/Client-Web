@@ -10,6 +10,7 @@ import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 import { getRelativeDate, parseReviewDate } from '@/shared/lib/date';
 
 import DeleteReviewButton from './DeleteReviewButton';
+import * as styles from './UserReviewCard.css';
 
 interface UserReviewCardProps {
   review: RecentReview;
@@ -30,18 +31,20 @@ export default function UserReviewCard({ review }: UserReviewCardProps) {
     valueLevel,
   } = review;
 
-  const keywordLabels = getReviewKeywordLabels({ saltLevel, spicyLevel, portionLevel, valueLevel });
+  const keywordLabels = getReviewKeywordLabels({
+    saltLevel,
+    spicyLevel,
+    portionLevel,
+    valueLevel,
+  });
   const relativeDate = getRelativeDate(parseReviewDate(createdAt));
 
   const href = `/review/${FOOD_COURT_ID[restaurantType]}/${foodId}#review-${reviewId}`;
 
   return (
-    <Link
-      href={href}
-      className='relative flex flex-col gap-3 rounded-2xl bg-white px-2.5 py-3.5'
-    >
+    <Link href={href} className={styles.card}>
       <span
-        className='absolute top-3.5 right-3.5'
+        className={styles.action}
         onClick={e => {
           e.preventDefault();
           e.stopPropagation();
@@ -53,40 +56,31 @@ export default function UserReviewCard({ review }: UserReviewCardProps) {
           restaurantType={restaurantType}
         />
       </span>
-      <div className='flex flex-col gap-3'>
-        <div className='flex flex-col gap-1.5'>
-          <div className='flex items-center px-0.5'>
-            <p className='text-base font-semibold leading-21 tracking-tight-5 text-grey-900'>
-              {foodName}
-            </p>
+      <div className={styles.header}>
+        <div className={styles.titleGroup}>
+          <div className={styles.titleRow}>
+            <p className={styles.foodName}>{foodName}</p>
           </div>
-          <div className='flex items-center gap-1.5 px-0.5'>
-            <div className='flex items-center'>
+          <div className={styles.metaRow}>
+            <div className={styles.stars}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star
                   key={i}
                   size={18}
-                  className={
-                    i < rating
-                      ? 'fill-primary-500 text-primary-500'
-                      : 'fill-grey-200 text-grey-200'
-                  }
+                  className={i < rating ? styles.starFilled : styles.starEmpty}
                 />
               ))}
             </div>
-            <p className='text-body-sm leading-18 text-grey-500'>
+            <p className={styles.meta}>
               {FOOD_COURT_NAME[restaurantType]} · {relativeDate}
             </p>
           </div>
         </div>
 
         {keywordLabels.length > 0 && (
-          <ul className='flex items-center gap-1.5 overflow-x-auto px-0.5'>
+          <ul className={styles.keywords}>
             {keywordLabels.map(label => (
-              <li
-                key={label}
-                className='shrink-0 rounded-full border border-grey-300 px-2.5 py-1 text-body-sm leading-18 text-grey-900'
-              >
+              <li key={label} className={styles.keyword}>
                 {label}
               </li>
             ))}
@@ -94,11 +88,9 @@ export default function UserReviewCard({ review }: UserReviewCardProps) {
         )}
       </div>
 
-      <div className='flex flex-col gap-3 px-0.5'>
-        <hr className='border-grey-200' />
-        <p className='text-sm leading-21 tracking-tight-3 text-grey-900'>
-          {content}
-        </p>
+      <div className={styles.body}>
+        <hr className={styles.divider} />
+        <p className={styles.content}>{content}</p>
       </div>
     </Link>
   );
