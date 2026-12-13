@@ -1,4 +1,4 @@
-import type { SubRestaurant } from '@/shared/constants/campus/restaurant';
+import type { SubRestaurant } from '@/shared/constants/campusRestaurant';
 
 
 export const PUBLIC_API_URL =

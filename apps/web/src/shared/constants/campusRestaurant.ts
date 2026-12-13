@@ -1,4 +1,4 @@
-import type { FoodCourt } from '@/shared/api';
+import type { FoodCourt } from '@/shared/api/apiEndpoints';
 
 export type SubRestaurant = keyof typeof CAMPUS_RESTAURANT;
 
