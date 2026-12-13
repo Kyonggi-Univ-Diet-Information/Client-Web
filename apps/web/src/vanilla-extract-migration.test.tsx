@@ -13,9 +13,42 @@
  *   - DOM 구조, data-slot 어트리뷰트, props 전달, 이벤트, exports 검증
  */
 
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import {
+  cn,
+  Button,
+  buttonVariants,
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  Snackbar,
+  snackbar,
+  AnimatedCard,
+  BottomSheet,
+  Card,
+  Dialog,
+  ChipNavigation,
+  Modal,
+  Section,
+  SegmentedControl,
+  Skeleton,
+  Tab,
+  Title,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from '@kiryong/design-system';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import * as React from 'react';
+
+import { AuthPageWrapper, AuthCard } from '@/shared/ui/AuthLayout';
+import LoginButton from '@/shared/ui/LoginButton';
+import SectionErrorFallback from '@/shared/ui/SectionErrorFallback';
 
 // ─────────────────────────────────────────────
 // Mock: next/link, next/image, next/navigation
@@ -53,7 +86,13 @@ jest.mock('next/image', () => {
     className?: string;
   }) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} width={width} height={height} className={className} />
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      className={className}
+    />
   );
   NextImage.displayName = 'NextImage';
   return NextImage;
@@ -65,21 +104,31 @@ jest.mock('next/navigation', () => ({
 }));
 
 // motion/react mock: motion.div → plain div
-jest.mock('motion/react', () => ({
-  motion: {
-    div: React.forwardRef(
-      (
-        { children, className, style, ...rest }: React.HTMLAttributes<HTMLDivElement>,
+jest.mock('motion/react', () => {
+  const ActualReact = jest.requireActual<typeof React>('react');
+  return {
+    motion: {
+      div: ActualReact.forwardRef(function MotionDiv(
+        {
+          children,
+          className,
+          style,
+          ...rest
+        }: React.HTMLAttributes<HTMLDivElement>,
         ref: React.Ref<HTMLDivElement>,
-      ) => (
-        <div ref={ref} className={className} style={style} {...rest}>
-          {children}
-        </div>
-      ),
+      ) {
+        return (
+          <div ref={ref} className={className} style={style} {...rest}>
+            {children}
+          </div>
+        );
+      }),
+    },
+    AnimatePresence: ({ children }: { children: React.ReactNode }) => (
+      <>{children}</>
     ),
-  },
-  AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-}));
+  };
+});
 
 // sonner mock
 jest.mock('sonner', () => ({
@@ -87,50 +136,20 @@ jest.mock('sonner', () => ({
     error: jest.fn(),
     success: jest.fn(),
   },
-  Toaster: ({ position, toastOptions }: { position?: string; toastOptions?: { className?: string } }) => (
-    <div data-testid='toaster' data-position={position} data-class={toastOptions?.className} />
+  Toaster: ({
+    position,
+    toastOptions,
+  }: {
+    position?: string;
+    toastOptions?: { className?: string };
+  }) => (
+    <div
+      data-testid='toaster'
+      data-position={position}
+      data-class={toastOptions?.className}
+    />
   ),
 }));
-
-// ─────────────────────────────────────────────
-// Imports — design-system
-// ─────────────────────────────────────────────
-import {
-  cn,
-  Button,
-  buttonVariants,
-  Avatar,
-  AvatarImage,
-  AvatarFallback,
-  Snackbar,
-  snackbar,
-  AnimatedCard,
-  BottomSheet,
-  Card,
-  Dialog,
-  ChipNavigation,
-  Modal,
-  Section,
-  SegmentedControl,
-  Skeleton,
-  Tab,
-  Title,
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectSeparator,
-  SelectTrigger,
-  SelectValue,
-} from '@kiryong/design-system';
-
-// ─────────────────────────────────────────────
-// Imports — shared/ui
-// ─────────────────────────────────────────────
-import SectionErrorFallback from '@/shared/ui/SectionErrorFallback';
-import LoginButton from '@/shared/ui/LoginButton';
-import { AuthPageWrapper, AuthCard } from '@/shared/ui/AuthLayout';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // C-01 ~ C-05: cn() 헬퍼
@@ -196,7 +215,7 @@ describe('C-06~14: Button', () => {
   it('C-10: asChild=true면 button 대신 자식 요소로 렌더된다', () => {
     render(
       <Button asChild>
-        <a href='/'>링크</a>
+        <a href='https://example.com'>링크</a>
       </Button>,
     );
     expect(screen.getByRole('link')).toBeInTheDocument();
@@ -261,7 +280,9 @@ describe('C-15~18: Avatar', () => {
         <AvatarFallback>AB</AvatarFallback>
       </Avatar>,
     );
-    expect(container.querySelector('[data-slot="avatar-fallback"]')).toBeInTheDocument();
+    expect(
+      container.querySelector('[data-slot="avatar-fallback"]'),
+    ).toBeInTheDocument();
   });
 
   // C-18
@@ -436,7 +457,12 @@ describe('C-35~38: Tab', () => {
   // C-37
   it('C-37: underline variant일 때 indicator가 인라인 style을 가진다', () => {
     const { container } = render(
-      <Tab options={options} value='a' onChange={jest.fn()} variant='underline' />,
+      <Tab
+        options={options}
+        value='a'
+        onChange={jest.fn()}
+        variant='underline'
+      />,
     );
     // indicator div는 style.width / style.left를 갖는다
     const indicator = container.querySelector('[style]');
@@ -474,13 +500,18 @@ describe('C-39~42: ChipNavigation', () => {
   // C-40
   it('C-40: 현재 탭(currentTabKey)의 링크가 올바른 href를 가진다', () => {
     render(<ChipNavigation tabs={tabs} currentTabKey='lunch' />);
-    expect(screen.getByText('점심').closest('a')).toHaveAttribute('href', '/lunch');
+    expect(screen.getByText('점심').closest('a')).toHaveAttribute(
+      'href',
+      '/lunch',
+    );
   });
 
   // C-41
   it('C-41: variant="black" prop이 렌더 에러 없이 작동한다', () => {
     expect(() =>
-      render(<ChipNavigation tabs={tabs} currentTabKey='all' variant='black' />),
+      render(
+        <ChipNavigation tabs={tabs} currentTabKey='all' variant='black' />,
+      ),
     ).not.toThrow();
   });
 
@@ -503,21 +534,27 @@ describe('C-43~46: SegmentedControl', () => {
 
   // C-43
   it('C-43: 모든 옵션이 버튼으로 렌더된다', () => {
-    render(<SegmentedControl options={options} value='one' onChange={jest.fn()} />);
+    render(
+      <SegmentedControl options={options} value='one' onChange={jest.fn()} />,
+    );
     expect(screen.getAllByRole('button')).toHaveLength(2);
   });
 
   // C-44
   it('C-44: 버튼 클릭 시 onChange가 해당 value로 호출된다', async () => {
     const onChange = jest.fn();
-    render(<SegmentedControl options={options} value='one' onChange={onChange} />);
+    render(
+      <SegmentedControl options={options} value='one' onChange={onChange} />,
+    );
     await userEvent.click(screen.getByText('둘'));
     expect(onChange).toHaveBeenCalledWith('two');
   });
 
   // C-45
   it('C-45: 선택된 버튼과 비선택 버튼이 DOM에 모두 존재한다', () => {
-    render(<SegmentedControl options={options} value='one' onChange={jest.fn()} />);
+    render(
+      <SegmentedControl options={options} value='one' onChange={jest.fn()} />,
+    );
     expect(screen.getByText('하나')).toBeInTheDocument();
     expect(screen.getByText('둘')).toBeInTheDocument();
   });
@@ -525,7 +562,12 @@ describe('C-43~46: SegmentedControl', () => {
   // C-46
   it('C-46: className prop이 최상위 div에 반영된다', () => {
     const { container } = render(
-      <SegmentedControl options={options} value='one' onChange={jest.fn()} className='custom' />,
+      <SegmentedControl
+        options={options}
+        value='one'
+        onChange={jest.fn()}
+        className='custom'
+      />,
     );
     expect(container.firstChild).toHaveClass('custom');
   });
@@ -537,7 +579,9 @@ describe('C-43~46: SegmentedControl', () => {
 describe('C-47: Skeleton', () => {
   it('C-47: data-slot="skeleton" 어트리뷰트가 있다', () => {
     const { container } = render(<Skeleton />);
-    expect(container.querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
+    expect(
+      container.querySelector('[data-slot="skeleton"]'),
+    ).toBeInTheDocument();
   });
 });
 
