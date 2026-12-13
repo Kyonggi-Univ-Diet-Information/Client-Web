@@ -17,7 +17,7 @@ import UserFavReviewCard from './UserFavReviewCard';
 import { UserFavReviewPageSkeleton } from './UserPageSkeleton';
 import UserReviewTabs from './UserReviewTabs';
 
-const FAV_REVIEWS_DETAIL_KEY = 'member-fav-reviews-detail-0';
+const FAV_REVIEWS_FILTERED_KEY = [...memberKeys.favReviews(0), 'filtered'] as const;
 
 export default function UserFavReviewListClient() {
   const { isAuthenticated } = useAuth();
@@ -29,9 +29,9 @@ export default function UserFavReviewListClient() {
   );
 
   const { data, isLoading } = useSWR(
-    FAV_REVIEWS_DETAIL_KEY,
-    async () => {
-      const response = await userFavReviewsFetcher();
+    FAV_REVIEWS_FILTERED_KEY,
+    async (key: typeof FAV_REVIEWS_FILTERED_KEY) => {
+      const response = await userFavReviewsFetcher(key);
       const filtered = response.content.filter(
         r => r.restaurantType !== FOOD_COURT.DORMITORY,
       );
