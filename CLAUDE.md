@@ -174,7 +174,10 @@ Alphabetical ordering is required within each group. Run `pnpm lint:fix` to auto
 ## Key Conventions
 
 - **Path alias**: `@/*` maps to `apps/web/src/*`
-- **Styling**: Tailwind CSS v4; use `cn()` (tailwind-merge) for conditional classes
+- **Styling**: vanilla-extract — 컴포넌트 옆에 `Component.css.ts`를 두고 `import * as styles from './Component.css'`로 써요. 조건부 클래스는 `cn()`(clsx) 또는 `styleVariants`
+  - 토큰·공용 스타일은 `@/shared/styles` (`vars`, `media`, `gutterX`, `withSafeTop()` 등). `*.css.ts`는 함수를 export할 수 없어서 헬퍼는 `shared/styles/tokens.ts`에 둬요
+  - `className`으로 덮어쓸 수 있어야 하는 기본 스타일은 `componentsLayer`에 넣어요 (레이어 순서: reset < components < 레이어 밖)
+  - 자식 요소 선택자(`& > svg` 등)는 `selectors`에 못 써요 — `globalStyle`을 써요
 - **Component marking**: Client components require `'use client'`; server components are async
 - **Animations**: Use `motion` (Framer Motion equivalent)
 - **Accessible primitives**: Radix UI for interactive components
@@ -182,7 +185,7 @@ Alphabetical ordering is required within each group. Run `pnpm lint:fix` to auto
 ## Tech Stack
 
 - **Next.js 15** (App Router), **React 19**
-- **TailwindCSS 4**, **Radix UI**, **Motion**
+- **vanilla-extract**, **Radix UI**, **Motion**
 - **SWR**, **Zustand**, **react-hook-form**
 - **Jest + React Testing Library** for tests
 - **Turborepo + pnpm** for monorepo
