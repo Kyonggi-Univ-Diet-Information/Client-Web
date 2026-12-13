@@ -91,13 +91,14 @@ src/
 │   ├── campus/
 │   ├── dorm/
 │   ├── entry/
+│   ├── error/                 # error.tsx, global-error.tsx 공용 화면
 │   ├── home/
 │   ├── review/
 │   ├── search/
 │   └── user/
 ├── widgets/
 │   ├── layout/                # Header, BottomNavBar
-│   ├── providers/             # ErrorProvider, SwrProvider
+│   ├── providers/             # SwrProvider
 │   ├── campus/
 │   ├── dorm/
 │   ├── review/

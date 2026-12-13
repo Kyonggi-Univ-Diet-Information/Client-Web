@@ -7,7 +7,6 @@ import type { ReactNode } from 'react';
 
 import { gyeonggiTitleBold, pretendard, tossFace } from '@/app/_styles/font';
 
-import ErrorProvider from '@/widgets/providers/ErrorProvider';
 import SWRProvider from '@/widgets/providers/SwrProvider';
 
 import {
@@ -78,11 +77,9 @@ export default function RootLayout({ children }: Props) {
             `,
           }}
         />
-        <ErrorProvider>
-          <VercelAnalytics />
-          <SWRProvider>{children}</SWRProvider>
-          <Snackbar />
-        </ErrorProvider>
+        <VercelAnalytics />
+        <SWRProvider>{children}</SWRProvider>
+        <Snackbar />
       </body>
     </html>
   );
