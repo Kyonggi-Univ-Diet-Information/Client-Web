@@ -3,6 +3,8 @@ export * from './appBarStore';
 export * from './auth';
 export * from './cookie';
 export * from './date';
+export { default as ErrorBoundary } from './ErrorBoundary';
+export type { ErrorFallbackProps } from './ErrorBoundary';
 export * from './ga4';
 export * from './nativeBridge';
 export * from './oauthState';

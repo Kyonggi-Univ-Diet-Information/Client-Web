@@ -1,6 +1,6 @@
-import { Suspense, type ReactNode } from 'react';
+import { Suspense, type ComponentType, type ReactNode } from 'react';
 
-import ErrorBoundary from '../ErrorBoundary';
+import ErrorBoundary, { type ErrorFallbackProps } from '../../lib/ErrorBoundary';
 
 export default function AsyncBoundary({
   children,
@@ -9,7 +9,7 @@ export default function AsyncBoundary({
 }: {
   children: ReactNode;
   pendingFallback?: ReactNode;
-  rejectedFallback?: React.ComponentType<{ error: Error; reset: () => void }>;
+  rejectedFallback: ComponentType<ErrorFallbackProps>;
 }) {
   return (
     <ErrorBoundary fallback={rejectedFallback}>
