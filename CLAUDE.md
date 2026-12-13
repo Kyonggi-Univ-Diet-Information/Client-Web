@@ -84,6 +84,7 @@ src/
 │   │   ├── entry/
 │   │   ├── maintenance/
 │   │   └── review/
+│   ├── _providers/            # SwrProvider
 │   ├── _styles/               # Global CSS
 │   ├── api/                   # BFF proxy, auth callbacks, purge-dorm
 │   └── layout.tsx
@@ -98,7 +99,6 @@ src/
 │   └── user/
 ├── widgets/
 │   ├── layout/                # Header, BottomNavBar
-│   ├── providers/             # SwrProvider
 │   ├── campus/
 │   ├── dorm/
 │   ├── review/

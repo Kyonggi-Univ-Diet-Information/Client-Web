@@ -5,9 +5,8 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 
+import SWRProvider from '@/app/_providers/SwrProvider';
 import { gyeonggiTitleBold, pretendard, tossFace } from '@/app/_styles/font';
-
-import SWRProvider from '@/widgets/providers/SwrProvider';
 
 import {
   ADSENSE_CLIENT_ID,
