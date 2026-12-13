@@ -7,6 +7,8 @@ import { useSocialLogin } from '@/features/auth/model/useSocialLogin';
 
 import { cn, isAndroid, isInApp, isIos } from '@/shared/lib';
 
+import * as styles from './LoginSection.css';
+
 interface Providers {
   apple: boolean;
   google: boolean;
@@ -34,7 +36,7 @@ export default function LoginSection() {
   const providers = useAvailableProviders();
 
   return (
-    <div className='flex w-full flex-col gap-4'>
+    <div className={styles.container}>
       <KakaoLoginButtonL />
       {providers.apple && <AppleLoginButtonL />}
       {providers.google && <GoogleLoginButtonL />}
@@ -54,11 +56,7 @@ function LoginButtonL({
   onClick: () => void;
 }) {
   return (
-    <Button
-      onClick={onClick}
-      // eslint-disable-next-line tailwindcss/no-arbitrary-value -- h-[52px] active:scale-[0.98]
-      className={cn('h-[52px] w-full gap-2.5 rounded-lg px-5 text-base leading-6 font-semibold text-grey-900 transition-all active:scale-[0.98]', className)}
-    >
+    <Button onClick={onClick} className={cn(styles.loginButton, className)}>
       {icon}
       {children}
     </Button>
@@ -71,7 +69,7 @@ function KakaoLoginButtonL() {
   return (
     <LoginButtonL
       onClick={login}
-      className='bg-kakao hover:bg-kakao-hover'
+      className={styles.kakao}
       icon={
         <Image src='/icons/icon-kakao-talk.svg' alt='' width={20} height={20} />
       }
@@ -87,15 +85,14 @@ function AppleLoginButtonL() {
   return (
     <LoginButtonL
       onClick={login}
-      className='bg-black text-white hover:bg-black/90'
+      className={styles.apple}
       icon={
         <Image
           src='/icons/icon-apple.svg'
           alt=''
           width={28}
           height={28}
-          // eslint-disable-next-line tailwindcss/no-arbitrary-value
-          className='mt-[3px] scale-150'
+          className={styles.appleIcon}
         />
       }
     >
@@ -110,7 +107,7 @@ function GoogleLoginButtonL() {
   return (
     <LoginButtonL
       onClick={login}
-      className='border border-grey-200 bg-white hover:bg-grey-50'
+      className={styles.google}
       icon={
         <Image
           src='/icons/icon-google-logo.svg'

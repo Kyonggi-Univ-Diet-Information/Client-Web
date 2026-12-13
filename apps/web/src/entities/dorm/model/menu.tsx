@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import type { DormMenu } from './dormMenu';
+import * as styles from './menu.css';
 
 /**
  * 메뉴 데이터가 없을 때 표시할 기본 메시지
@@ -57,11 +58,11 @@ export function getFallbackMenu(status: FallbackStatus): DormMenu[] {
 export function renderMenuItems(menu: DormMenu[], locale?: string) {
   if (menu.length === 0)
     return (
-      <p className='text-grey-600'>{locale === 'en' ? 'Closed' : '미운영'}</p>
+      <p className={styles.menuText}>{locale === 'en' ? 'Closed' : '미운영'}</p>
     );
 
   return menu.map(menuItem => (
-    <p className='text-grey-600' key={menuItem.id}>
+    <p className={styles.menuText} key={menuItem.id}>
       {locale === 'en'
         ? menuItem.dietFoodDTO.nameEn
         : menuItem.dietFoodDTO.name}
@@ -74,13 +75,13 @@ export function renderMenuItems(menu: DormMenu[], locale?: string) {
  */
 export function renderMenuItemsWithReview(menu: DormMenu[], locale?: string) {
   return menu.map(menuItem => (
-    <p className='flex justify-between text-grey-600' key={menuItem.id}>
+    <p className={styles.menuRow} key={menuItem.id}>
       {locale === 'en'
         ? menuItem.dietFoodDTO.nameEn
         : menuItem.dietFoodDTO.name}
       <Link
         href={`/review/${menuItem.id}?menuType=dorm`}
-        className='text-grey-600'
+        className={styles.menuText}
       >
         리뷰
       </Link>

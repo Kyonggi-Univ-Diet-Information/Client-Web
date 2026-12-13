@@ -6,6 +6,8 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { cn } from '@/shared/lib';
 import { ADSENSE_CLIENT_ID } from '@/shared/lib/adsense';
 
+import * as styles from './GoogleAdSlot.css';
+
 declare global {
   interface Window {
     adsbygoogle?: unknown[];
@@ -53,7 +55,7 @@ export default function GoogleAdSlot({
   if (!isEnabled) return null;
 
   return (
-    <div className={cn('overflow-hidden rounded-2xl', className)}>
+    <div className={cn(styles.container, className)}>
       <Script
         id='google-adsense'
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
@@ -62,7 +64,7 @@ export default function GoogleAdSlot({
       />
       <ins
         ref={adRef}
-        className='adsbygoogle block'
+        className={cn('adsbygoogle', styles.ad)}
         data-ad-client={ADSENSE_CLIENT_ID}
         data-ad-slot={slotId}
         data-ad-format='auto'
