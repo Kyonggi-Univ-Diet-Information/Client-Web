@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
 import CampusMenuFavButton from '@/widgets/campus/CampusMenuFavButton';
-import CampusMenuImage from '@/widgets/campus/CampusMenuImage';
 import CampusMenuSet from '@/widgets/campus/CampusMenuSet';
 import ReviewPreviewCarousel from '@/widgets/review/ReviewPreviewCarousel';
 
@@ -12,6 +11,7 @@ import { parseReviewReferrer } from '@/features/review/model/reviewFunnel';
 
 import { fetchCampusMenuDetail } from '@/entities/campus/api/fetchCampusMenuDetail';
 import { fetchMenuFavStatus } from '@/entities/campus/api/fetchMenuFavStatus';
+import CampusMenuImage from '@/entities/campus/ui/CampusMenuImage';
 import { fetchReviewCount } from '@/entities/review/api/fetchReviewCount';
 import { getReviewsAction } from '@/entities/review/api/getReviewsAction';
 

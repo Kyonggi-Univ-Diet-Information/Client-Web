@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
 
-import CampusMenuImage from '@/widgets/campus/CampusMenuImage';
 import ReviewWriteForm from '@/widgets/review/ReviewWriteForm';
 import ReviewWriteHeader from '@/widgets/review/ReviewWriteHeader';
 
 import { fetchCampusMenuDetail } from '@/entities/campus/api/fetchCampusMenuDetail';
+import CampusMenuImage from '@/entities/campus/ui/CampusMenuImage';
 
 import { getFoodCourtById } from '@/shared/api';
 

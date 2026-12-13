@@ -5,10 +5,9 @@ import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useTransition } from 'react';
 
-import CampusMenuImage from '@/widgets/campus/CampusMenuImage';
-
 import { toggleMenuFav } from '@/features/campus/api/toggleMenuFav';
 
+import CampusMenuImage from '@/entities/campus/ui/CampusMenuImage';
 import type { FavMenuFood } from '@/entities/user/api/fetchUserFavMenu';
 
 import {

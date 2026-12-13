@@ -4,11 +4,11 @@ import { BottomSheet } from '@kiryong/design-system';
 import { ChevronRight, X } from 'lucide-react';
 import Link from 'next/link';
 
-import CampusMenuImage from '@/widgets/campus/CampusMenuImage';
 
 import { withReviewReferrer } from '@/features/review/model/reviewFunnel';
 
 import type { RecentMenu } from '@/entities/campus/model/recentMenus';
+import CampusMenuImage from '@/entities/campus/ui/CampusMenuImage';
 
 import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 import { CAMPUS_RESTAURANT } from '@/shared/constants';

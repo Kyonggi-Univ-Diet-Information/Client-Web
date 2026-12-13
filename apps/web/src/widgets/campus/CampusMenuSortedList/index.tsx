@@ -10,6 +10,7 @@ import type {
   CampusMenuWithCategory,
 } from '@/entities/campus/api/api.type';
 import { sortCampusMenus } from '@/entities/campus/model/campus';
+import CampusMenuImage from '@/entities/campus/ui/CampusMenuImage';
 
 import type { FoodCourt } from '@/shared/api';
 import { FOOD_COURT_ID } from '@/shared/api';
@@ -17,7 +18,6 @@ import { useScrollRestoration } from '@/shared/lib';
 import { menuGrid } from '@/shared/styles';
 
 import * as cardStyles from '../CampusMenuCard/index.css';
-import CampusMenuImage from '../CampusMenuImage';
 import * as headerStyles from '../CampusMenuListHeader/index.css';
 import { CAMPUS_SORT_LABEL } from '../CampusSortSheet';
 

@@ -2,12 +2,12 @@ import { ChevronRight, Star } from 'lucide-react';
 import Link from 'next/link';
 
 import type { CampusMenu } from '@/entities/campus/api/api.type';
+import CampusMenuImage from '@/entities/campus/ui/CampusMenuImage';
 import { fetchReviewCount } from '@/entities/review/api/fetchReviewCount';
 
 import { type FoodCourt, FOOD_COURT_ID } from '@/shared/api';
 
 import * as styles from './index.css';
-import CampusMenuImage from '../CampusMenuImage';
 
 interface CampusMenuCardProps extends CampusMenu {
   foodCourt: FoodCourt;

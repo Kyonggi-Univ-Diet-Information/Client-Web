@@ -4,10 +4,10 @@ import Link from 'next/link';
 
 import type { CampusTopMenu } from '@/entities/campus/api/api.type';
 import { fetchTopMenu } from '@/entities/campus/api/fetchTopMenu';
+import CampusMenuImage from '@/entities/campus/ui/CampusMenuImage';
 
 import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 
-import CampusMenuImage from '../CampusMenuImage';
 import * as styles from './index.css';
 
 export default async function CampusTopMenu() {
