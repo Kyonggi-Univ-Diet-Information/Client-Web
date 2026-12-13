@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
+import CampusMenuFavButton from '@/widgets/campus/CampusMenuFavButton';
 import CampusMenuImage from '@/widgets/campus/CampusMenuImage';
 import CampusMenuSet from '@/widgets/campus/CampusMenuSet';
-import MenuFavButton from '@/widgets/campus/MenuFavButton';
 import ReviewPreviewCarousel from '@/widgets/review/ReviewPreviewCarousel';
 
 import { parseReviewReferrer } from '@/features/review/model/reviewFunnel';
@@ -62,7 +62,7 @@ export default async function ReviewPage({
 
   return (
     <div className={styles.container}>
-      <MenuFavButton
+      <CampusMenuFavButton
         type={foodCourt}
         foodId={foodId}
         initialIsFaved={isFaved}

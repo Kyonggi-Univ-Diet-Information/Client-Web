@@ -12,19 +12,19 @@ import { type FoodCourt } from '@/shared/api';
 import * as styles from './index.css';
 import HeartFilledIcon from '../../../../public/icons/icon-heart-filled.svg';
 
-interface MenuFavButtonProps {
+interface CampusMenuFavButtonProps {
   type: FoodCourt;
   foodId: number;
   initialIsFaved: boolean;
   isAuthenticated: boolean;
 }
 
-export default function MenuFavButton({
+export default function CampusMenuFavButton({
   type,
   foodId,
   initialIsFaved,
   isAuthenticated,
-}: MenuFavButtonProps) {
+}: CampusMenuFavButtonProps) {
   const [isPending, startTransition] = useTransition();
   const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [isFaved, setIsFaved] = useState(initialIsFaved);

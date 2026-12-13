@@ -12,7 +12,7 @@ import { cn, getCurrentDate } from '@/shared/lib';
 import DormMenuAll from '../DormMenuAll';
 import DormMenuAnimatedWrapper from '../DormMenuAnimatedWrapper';
 import * as styles from './index.css';
-import WeeklyCalendar from '../WeeklyCalendar';
+import DormWeeklyCalendar from '../DormWeeklyCalendar';
 
 function getCurrentMealTime(): DormTime {
   const now = new Date();
@@ -48,7 +48,7 @@ export default function DormSection({
 
   return (
     <Section className={cn(styles.section, className)}>
-      <WeeklyCalendar currentDay={currentDay} onSelectDay={setCurrentDay} />
+      <DormWeeklyCalendar currentDay={currentDay} onSelectDay={setCurrentDay} />
       <Tab
         size='sm'
         options={MEAL_TIME_OPTIONS}

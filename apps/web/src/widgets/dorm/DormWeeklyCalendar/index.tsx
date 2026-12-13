@@ -21,7 +21,7 @@ function getWeekDates(today: Date): Date[] {
   });
 }
 
-export default function WeeklyCalendar({
+export default function DormWeeklyCalendar({
   currentDay,
   onSelectDay,
 }: {
