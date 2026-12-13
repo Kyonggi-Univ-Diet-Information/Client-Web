@@ -1,7 +1,6 @@
 import type { FoodCourt } from '@/shared/api';
-import { SET } from '@/shared/constants/campus/menu';
-import type { SubRestaurant } from '@/shared/constants/campus/restaurant';
-import { FOOD_COURT_RESTAURANTS } from '@/shared/constants/campus/restaurant';
+import { SET, FOOD_COURT_RESTAURANTS } from '@/shared/constants';
+import type { SubRestaurant } from '@/shared/constants';
 
 export type RestaurantsOfFoodCourt<T extends FoodCourt> =
   (typeof FOOD_COURT_RESTAURANTS)[T][number];

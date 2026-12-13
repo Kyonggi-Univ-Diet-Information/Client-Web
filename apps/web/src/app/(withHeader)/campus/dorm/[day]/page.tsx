@@ -1,8 +1,7 @@
 import { CampusPageErrorFallback } from '@/page/campus';
 import { DormMenuPage, DormMenuPageProps } from '@/page/dorm';
 
-
-import { generateDormDayParams } from '@/features/dorm/api/generateStaticParams';
+import { generateDormDayParams } from '@/entities/dorm/api/generateStaticParams';
 
 import { AsyncBoundary, Loader } from '@/shared/ui';
 

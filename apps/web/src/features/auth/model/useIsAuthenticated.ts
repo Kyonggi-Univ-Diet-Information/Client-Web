@@ -2,10 +2,9 @@
 
 import useSWR from 'swr';
 
-import { authKeys } from '@/shared/lib/queryKey';
+import { authKeys } from '@/shared/lib';
 
 import { fetchIsAuthenticated } from './fetchIsAuthenticated';
-
 
 export function useAuth() {
   const { data, error, isLoading, mutate } = useSWR(

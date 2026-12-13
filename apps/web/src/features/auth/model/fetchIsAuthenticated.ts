@@ -1,6 +1,6 @@
 'use server';
 
-import { AuthService } from '@/shared/lib/auth';
+import { AuthService } from '@/shared/lib';
 
 export async function fetchIsAuthenticated() {
   try {

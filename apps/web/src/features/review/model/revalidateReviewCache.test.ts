@@ -1,9 +1,7 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
 
-
-
 import { ENDPOINT, FOOD_COURT } from '@/shared/api';
-import { memberKeys, menuKeys, reviewKeys } from '@/shared/lib/queryKey';
+import { memberKeys, menuKeys, reviewKeys } from '@/shared/lib';
 
 import {
   revalidateReviewCache,

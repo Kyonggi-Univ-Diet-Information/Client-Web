@@ -4,9 +4,7 @@ import {
   UserPageErrorFallback,
 } from '@/page/user';
 
-import { PageContainer } from '@/widgets/layout';
-
-import { AsyncBoundary } from '@/shared/ui';
+import { PageContainer, AsyncBoundary } from '@/shared/ui';
 
 import { subPageContainer } from '../page.css';
 

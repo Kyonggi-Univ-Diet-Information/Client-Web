@@ -2,7 +2,7 @@ import type {
   GA4ReviewReferrer,
   GA4ReviewErrorType,
   GA4ReviewFlowVersion,
-} from '@/shared/types/ga4';
+} from '@/shared/types';
 
 export const REVIEW_FLOW_VERSION: GA4ReviewFlowVersion = 'revamp_v1';
 
@@ -17,8 +17,7 @@ const REVIEW_REFERRERS: readonly GA4ReviewReferrer[] = [
 export const parseReviewReferrer = (
   value: string | null | undefined,
 ): GA4ReviewReferrer =>
-  REVIEW_REFERRERS.find(referrer => referrer === value) ??
-  'menu_detail';
+  REVIEW_REFERRERS.find(referrer => referrer === value) ?? 'menu_detail';
 
 export const withReviewReferrer = (
   href: string,

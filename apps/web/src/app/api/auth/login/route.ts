@@ -2,8 +2,7 @@ import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
 
 import { COOKIE_KEYS } from '@/shared/api';
-import { getCookieOptions } from '@/shared/lib/cookie';
-
+import { getCookieOptions } from '@/shared/lib';
 
 export async function POST(request: NextRequest) {
   try {

@@ -10,10 +10,7 @@ import { submitReviewReport } from '@/features/review/api/submitReviewReport';
 import type { ReportReason } from '@/entities/review/api/api.type';
 
 import { type FoodCourt } from '@/shared/api';
-import { trackEvent } from '@/shared/lib/ga4';
-import { createMutateMatcher, reviewKeys } from '@/shared/lib/queryKey';
-
-
+import { trackEvent, createMutateMatcher, reviewKeys } from '@/shared/lib';
 
 // 앱 웹뷰에는 window.confirm을 띄울 네이티브 처리가 없어서 항상 취소돼요. 확인은 Dialog로 받아요
 type ConfirmAction = 'delete' | 'block';

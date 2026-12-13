@@ -4,8 +4,7 @@ import type {
 } from '@/entities/campus/api/api.type';
 
 import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
-import { CAMPUS_FOOD_COURTS } from '@/shared/constants/campus/restaurant';
-
+import { CAMPUS_FOOD_COURTS } from '@/shared/constants';
 
 interface MainTab {
   key: string;

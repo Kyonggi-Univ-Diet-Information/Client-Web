@@ -1,9 +1,8 @@
 'use server';
 
-import { fetchCampusMenuName } from '@/features/campus/api/fetchCampusMenuName';
-import { fetchRecentReview } from '@/features/review/api/fetchRecentReview';
-
+import { fetchCampusMenuName } from '@/entities/campus/api/fetchCampusMenuName';
 import type { RecentReviewPageResponse } from '@/entities/review/api/api.model';
+import { fetchRecentReview } from '@/entities/review/api/fetchRecentReview';
 
 export async function getRecentReviewsAction(
   pageNo: number = 0,

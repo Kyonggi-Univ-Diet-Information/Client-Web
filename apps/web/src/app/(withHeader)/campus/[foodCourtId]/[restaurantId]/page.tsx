@@ -2,17 +2,14 @@ import { CampusFoodCourtPage, CampusRestaurantPage } from '@/page/campus';
 
 import type { CategoryMenuResponse } from '@/entities/campus/api/api.type';
 
-import { FOOD_COURT_ID, getFoodCourtById } from '@/shared/api';
-import type { BaseResponse } from '@/shared/api/api-base-types';
-import { ENDPOINT } from '@/shared/api/api-endpoints';
-import { Http } from '@/shared/api/api-handlers';
+import { FOOD_COURT_ID, getFoodCourtById, ENDPOINT, Http } from '@/shared/api';
+import type { BaseResponse } from '@/shared/api';
 import {
   CAMPUS_FOOD_COURTS,
   FOOD_COURT_RESTAURANTS,
   RESTAURANT_ID_BY_NAME,
   hasSubRestaurants,
-} from '@/shared/constants/campus/restaurant';
-
+} from '@/shared/constants';
 
 export const dynamicParams = true;
 

@@ -1,5 +1,5 @@
 import type { FoodCourt } from '@/shared/api';
-import type { SubRestaurant } from '@/shared/constants/campus/restaurant';
+import type { SubRestaurant } from '@/shared/constants';
 
 import type {
   CampusMenu,
@@ -8,7 +8,6 @@ import type {
   CampusSetMenu,
   CampusTopMenu,
 } from './api.type';
-
 
 export interface FetchCampusMenuByRestaurantRequest {
   restaurantId: SubRestaurant;

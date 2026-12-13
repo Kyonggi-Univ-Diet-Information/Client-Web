@@ -7,11 +7,14 @@ import type { ReactNode } from 'react';
 
 import { gyeonggiTitleBold, pretendard, tossFace } from '@/app/_styles/font';
 
-import { ErrorProvider, SWRProvider } from '@/widgets/providers';
+import ErrorProvider from '@/widgets/providers/ErrorProvider';
+import SWRProvider from '@/widgets/providers/SwrProvider';
 
-import { ADSENSE_CLIENT_ID } from '@/shared/lib/adsense';
-import { GA4_MEASUREMENT_ID } from '@/shared/lib/ga4';
-import { SAFE_AREA_SCRIPT } from '@/shared/lib/safeArea';
+import {
+  ADSENSE_CLIENT_ID,
+  GA4_MEASUREMENT_ID,
+  SAFE_AREA_SCRIPT,
+} from '@/shared/lib';
 
 export const metadata: Metadata = {
   title: '기룡아 밥먹자',

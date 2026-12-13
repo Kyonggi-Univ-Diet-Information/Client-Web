@@ -1,7 +1,7 @@
 import { revalidateTag } from 'next/cache';
 
 import type { FoodCourt } from '@/shared/api';
-import { menuFavoriteKeys } from '@/shared/lib/queryKey';
+import { menuFavoriteKeys } from '@/shared/lib';
 
 export function revalidateMenuFavoriteCache(
   type: FoodCourt,

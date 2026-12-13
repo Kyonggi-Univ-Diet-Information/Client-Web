@@ -1,9 +1,6 @@
-
-import { ENDPOINT } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
+import { ENDPOINT, Http } from '@/shared/api';
 
 import { LoginResponse } from './api.model';
-
 
 export async function submitKakaoLogin(code: string) {
   try {
