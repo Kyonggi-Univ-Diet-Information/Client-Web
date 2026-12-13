@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+import * as styles from './HeaderSearchOverlay.css';
 import {
   addRecentSearch,
   getRecentSearches,
@@ -39,49 +40,43 @@ export default function HeaderSearchOverlay({
 
   // 헤더가 fixed·z-50 스태킹 컨텍스트라 내부에 그리면 BottomNavBar(z-50) 아래로 깔려요
   return createPortal(
-    // eslint-disable-next-line tailwindcss/no-arbitrary-value
-    <div className='fixed inset-0 z-[60]'>
+    <div className={styles.overlay}>
       <button
         type='button'
         onClick={onClose}
-        className='absolute inset-0 bg-black/20'
+        className={styles.backdrop}
         aria-label='닫기'
       />
-      <div className='absolute inset-x-0 top-0 rounded-b-2xl bg-white pt-(--safe-area-top) pb-4 shadow-lg'>
+      <div className={styles.panel}>
         <form
           onSubmit={e => {
             e.preventDefault();
             search(query);
           }}
-          className='md:px-gutter px-5 pt-4'
+          className={styles.form}
         >
-          <div className='flex items-center gap-2.5 rounded-lg border-2 border-grey-100 px-4 py-3.5'>
-            <Search size={18} className='shrink-0 text-grey-400' />
+          <div className={styles.field}>
+            <Search size={18} className={styles.searchIcon} />
             <input
               autoFocus
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder='검색어를 입력하세요'
-              className='w-full text-sm text-grey-900 placeholder:text-grey-400 focus:outline-none'
+              className={styles.input}
             />
           </div>
         </form>
 
         {recentSearches.length > 0 && (
-          <div className='flex flex-col'>
-            <p className='md:px-gutter px-6 py-2.5 text-body-sm font-semibold text-grey-500'>
-              최근 검색어
-            </p>
-            <div className='md:px-gutter flex flex-wrap gap-2 px-5'>
+          <div className={styles.recent}>
+            <p className={styles.recentTitle}>최근 검색어</p>
+            <div className={styles.recentList}>
               {recentSearches.map(term => (
-                <div
-                  key={term}
-                  className='flex items-center gap-0.5 rounded-lg bg-grey-100 py-2 pr-2 pl-3'
-                >
+                <div key={term} className={styles.recentItem}>
                   <button
                     type='button'
                     onClick={() => search(term)}
-                    className='text-body-sm font-medium text-grey-900'
+                    className={styles.recentTerm}
                   >
                     {term}
                   </button>
@@ -89,7 +84,7 @@ export default function HeaderSearchOverlay({
                     type='button'
                     onClick={() => handleRemove(term)}
                     aria-label={`${term} 삭제`}
-                    className='text-grey-400'
+                    className={styles.removeButton}
                   >
                     <X size={18} />
                   </button>
