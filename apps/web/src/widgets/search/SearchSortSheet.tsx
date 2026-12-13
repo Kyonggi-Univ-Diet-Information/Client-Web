@@ -8,7 +8,12 @@ import {
   type SortingType,
 } from '@/entities/search/model/search';
 
-import { cn } from '@/shared/lib';
+import {
+  sortSheetCheck,
+  sortSheetList,
+  sortSheetOption,
+  sortSheetTitle,
+} from '@/shared/styles';
 
 export default function SearchSortSheet({
   from,
@@ -19,8 +24,8 @@ export default function SearchSortSheet({
 }) {
   return (
     <BottomSheet href={from}>
-      <p className='px-5 py-4 text-xl font-semibold text-grey-900'>정렬</p>
-      <div className='flex flex-col'>
+      <p className={sortSheetTitle}>정렬</p>
+      <div className={sortSheetList}>
         {Object.values(SORTING_TYPE).map(option => {
           const isSelected = option === sort;
           const optionHref = `${from}${from.includes('?') ? '&' : '?'}sort=${option}`;
@@ -30,13 +35,10 @@ export default function SearchSortSheet({
               key={option}
               href={optionHref}
               replace
-              className={cn(
-                'flex items-center justify-between px-5 py-4 text-lg',
-                isSelected ? 'text-primary-500 font-medium' : 'text-grey-900',
-              )}
+              className={sortSheetOption[isSelected ? 'selected' : 'default']}
             >
               {SORTING_TYPE_NAME[option]}
-              {isSelected && <Check size={22} className='text-primary-500' />}
+              {isSelected && <Check size={22} className={sortSheetCheck} />}
             </Link>
           );
         })}

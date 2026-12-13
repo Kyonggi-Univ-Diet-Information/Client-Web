@@ -7,6 +7,8 @@ import DormMealCard from '@/widgets/dorm/DormMealCard';
 import type { DormDayMenu, DormMenuStatus } from '@/entities/dorm/api/api.type';
 import type { DormTime } from '@/entities/dorm/model';
 
+import * as styles from './DormMenuAll.css';
+
 interface DormMenuSectionProps {
   dayMenu: DormDayMenu | null;
   mealTime: DormTime;
@@ -46,8 +48,8 @@ export default function DormMenuSection({
   });
 
   return (
-    <Section.Content className='mb-10 flex-1'>
-      <AnimatedCard index={0} className='flex w-full'>
+    <Section.Content className={styles.content}>
+      <AnimatedCard index={0} className={styles.card}>
         <DormMealCard
           mealTime={mealTime}
           status={status}

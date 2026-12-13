@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 
 import { getCampusMainTabs } from '@/entities/campus/model/campus';
 
+import { gutterX } from '@/shared/styles';
+
 export default function CampusMainTabs({
   currentTabKey,
 }: {
@@ -14,7 +16,7 @@ export default function CampusMainTabs({
   const mainTabs = getCampusMainTabs('ko', '기숙사', new Date().getDay());
 
   return (
-    <div className='md:px-gutter px-4'>
+    <div className={gutterX}>
       <Tab
         size='md'
         options={mainTabs.map(tab => ({ value: tab.key, label: tab.label }))}

@@ -1,9 +1,13 @@
 'use client';
 
 import { isWeekend } from '@/entities/dorm/model/date';
-import { DORM_DAY_NAME, DORM_DAY_SHORT, type DormDay } from '@/entities/dorm/model/dormDay';
+import {
+  DORM_DAY_NAME,
+  DORM_DAY_SHORT,
+  type DormDay,
+} from '@/entities/dorm/model/dormDay';
 
-import { cn } from '@/shared/lib';
+import * as styles from './WeeklyCalendar.css';
 
 function getWeekDates(today: Date): Date[] {
   const monday = new Date(today);
@@ -27,7 +31,7 @@ export default function WeeklyCalendar({
   const weekDates = getWeekDates(new Date());
 
   return (
-    <div className='flex items-start gap-1.5 pt-3'>
+    <div className={styles.calendar}>
       {DORM_DAY_NAME.map((day, index) => {
         const isSelected = day === currentDay;
         const weekend = isWeekend(day);
@@ -37,20 +41,19 @@ export default function WeeklyCalendar({
             key={day}
             type='button'
             onClick={() => onSelectDay(day)}
-            className={cn(
-              'flex flex-1 flex-col items-center gap-1 rounded-2xl py-2.5',
-              // eslint-disable-next-line tailwindcss/no-arbitrary-value
-              isSelected && 'bg-primary-500 shadow-[2px_4px_6px_rgba(255,101,46,0.2)]',
-            )}
+            className={styles.day[isSelected ? 'selected' : 'default']}
           >
-            <span className={cn('text-xs font-medium', isSelected ? 'text-white' : 'text-grey-400')}>
+            <span
+              className={styles.weekday[isSelected ? 'selected' : 'default']}
+            >
               {DORM_DAY_SHORT[day]}
             </span>
             <span
-              className={cn(
-                'text-base font-semibold',
-                isSelected ? 'text-white' : weekend ? 'text-grey-400' : 'text-grey-900',
-              )}
+              className={
+                styles.date[
+                  isSelected ? 'selected' : weekend ? 'weekend' : 'default'
+                ]
+              }
             >
               {weekDates[index].getDate()}
             </span>

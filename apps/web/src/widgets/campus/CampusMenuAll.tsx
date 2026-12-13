@@ -9,6 +9,8 @@ import {
   RESTAURANT_ID_BY_NAME,
 } from '@/shared/constants/campus/restaurant';
 
+import * as styles from './CampusMenuAll.css';
+
 export default async function CampusMenuAll() {
   const campusMenu = await fetchCampusMenu();
   const defaultFoodCourtId = FOOD_COURT_ID.KYONGSUL;
@@ -18,23 +20,17 @@ export default async function CampusMenuAll() {
       {CAMPUS_RESTAURANT_NAME.map((restaurant, index) => (
         <AnimatedCard key={restaurant} index={index}>
           <Card
-            className='h-70'
+            className={styles.card}
             href={`/campus/${defaultFoodCourtId}/${RESTAURANT_ID_BY_NAME[restaurant]}`}
           >
-            <p className='flex items-center justify-between font-semibold'>
+            <p className={styles.title}>
               <span>{CAMPUS_RESTAURANT[restaurant]}</span>
             </p>
             <Card.Content>
               {campusMenu[restaurant].slice(0, 8).map(menu => (
-                <p
-                  className='flex items-center justify-between text-grey-600'
-                  key={menu.id}
-                >
-                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-                  <span className='max-w-[70%] truncate'>{menu.name}</span>
-                  <span className='text-sm text-grey-900/40'>
-                    {menu.price}원
-                  </span>
+                <p className={styles.menuRow} key={menu.id}>
+                  <span className={styles.menuName}>{menu.name}</span>
+                  <span className={styles.menuPrice}>{menu.price}원</span>
                 </p>
               ))}
             </Card.Content>

@@ -7,6 +7,8 @@ import { useState } from 'react';
 import { FOOD_COURT, type FoodCourt } from '@/shared/api';
 import { cn } from '@/shared/lib';
 
+import * as styles from './CampusMenuImage.css';
+
 interface CampusMenuImageProps {
   menuId: number;
   foodCourt: FoodCourt;
@@ -62,16 +64,8 @@ export default function CampusMenuImage({
   };
 
   return (
-    <div
-      className={cn(
-        // eslint-disable-next-line tailwindcss/no-arbitrary-value
-        'relative h-[100px] w-[100px] overflow-hidden rounded-xl focus:outline-none',
-        className,
-      )}
-    >
-      {isLoading && (
-        <Skeleton className='absolute inset-0 size-full rounded-xl' />
-      )}
+    <div className={cn(styles.container, className)}>
+      {isLoading && <Skeleton className={styles.skeleton} />}
       <Image
         loading='lazy'
         src={imageSrc}
@@ -80,10 +74,7 @@ export default function CampusMenuImage({
         sizes={sizes}
         onLoad={handleLoad}
         onError={handleError}
-        className={cn(
-          'absolute inset-0 size-full object-cover transition-opacity duration-300',
-          isLoading ? 'opacity-0' : 'opacity-100',
-        )}
+        className={styles.image[isLoading ? 'loading' : 'loaded']}
       />
     </div>
   );

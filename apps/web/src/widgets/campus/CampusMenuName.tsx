@@ -4,8 +4,6 @@ import { fetchCampusMenuName } from '@/features/campus/api/fetchCampusMenuName';
 
 import { type FoodCourt } from '@/shared/api';
 
-
-
 export default async function CampusMenuName({
   foodCourt,
   menuId,
