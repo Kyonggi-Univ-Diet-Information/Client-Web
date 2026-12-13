@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { cn } from '@/shared/lib';
+
 export interface CampusFoodCourt {
   href: string;
   title: string;
@@ -14,11 +16,14 @@ export default function CampusFoodCourtCard({
   operatingHours,
   orderDeadline,
   viewMenuText,
+  className,
 }: CampusFoodCourt & {
   viewMenuText: string;
+  className?: string;
 }) {
   return (
-    <div className='flex flex-col gap-[5px] rounded-[16px] bg-white px-5 py-2.5'>
+    // eslint-disable-next-line tailwindcss/no-arbitrary-value
+    <div className={cn('flex flex-col gap-[5px] rounded-[16px] bg-white px-5 py-2.5', className)}>
       <div className='flex items-center justify-between py-1'>
         <h3 className='text-grey-900 text-lg font-semibold'>{location}</h3>
         <Link

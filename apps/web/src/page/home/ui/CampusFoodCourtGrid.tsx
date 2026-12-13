@@ -19,7 +19,11 @@ export default function CampusFoodCourtGrid({
             {campusFoodCourt.title}
           </span>
 
-          <CampusFoodCourtCard {...campusFoodCourt} viewMenuText='메뉴보기' />
+          <CampusFoodCourtCard
+            {...campusFoodCourt}
+            viewMenuText='메뉴보기'
+            className='rounded-none bg-transparent p-0'
+          />
         </div>
       ))}
     </div>
