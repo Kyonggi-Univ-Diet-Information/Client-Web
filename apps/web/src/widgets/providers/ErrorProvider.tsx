@@ -1,1 +1,1 @@
-export { default } from '@/shared/ui/ErrorBoundary';
+export { ErrorBoundary as default } from '@/shared/ui';
