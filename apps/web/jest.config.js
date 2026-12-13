@@ -19,7 +19,6 @@ const customJestConfig = {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
 
-
   // 테스트 파일 패턴
   testMatch: ['**/__tests__/**/*.[jt]s?(x)', '**/?(*.)+(spec|test).[jt]s?(x)'],
 
@@ -49,18 +48,24 @@ const customJestConfig = {
 };
 
 // next/jest가 비동기 Next.js 설정을 로드할 수 있도록 내보내기
-// vanilla-extract .css.ts 파일을 Jest가 처리할 수 있도록 transform 추가
 const jestConfig = createJestConfig(customJestConfig);
 
-// vanilla-extract .css(.ts) 파일 mock을 nextJest의 CSS 처리 패턴보다 먼저 등록해야 해요
+const NEXT_CSS_MOCK_PATTERN = '^.+\\.(css|sass|scss)$';
+
 module.exports = async () => {
   const config = await jestConfig();
+  const { [NEXT_CSS_MOCK_PATTERN]: styleMock, ...moduleNameMapper } =
+    config.moduleNameMapper;
+
   return {
     ...config,
     moduleNameMapper: {
-      // vanilla-extract 스타일 파일을 먼저 처리해야 nextJest CSS mock에 덮이지 않아요
-      '\\.css(\\.ts)?$': '<rootDir>/src/__mocks__/vanilla-extract-mock.js',
-      ...config.moduleNameMapper,
+      '/_styles/globals\\.css$': styleMock,
+      ...moduleNameMapper,
+    },
+    transform: {
+      '\\.css\\.ts$': '@vanilla-extract/jest-transform',
+      ...config.transform,
     },
   };
 };
