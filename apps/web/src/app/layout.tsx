@@ -5,11 +5,7 @@ import type { Metadata } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 
-import {
-  gyeonggiTitleBold,
-  pretendard,
-  tossFace,
-} from '@/app/_styles/font';
+import { gyeonggiTitleBold, pretendard, tossFace } from '@/app/_styles/font';
 
 import { ErrorProvider, SWRProvider } from '@/widgets/providers';
 
@@ -56,16 +52,13 @@ export default function RootLayout({ children }: Props) {
           name='naver-site-verification'
           content='93445f88fb84c2015b74933d1b6deabbba65014e'
         />
-        <meta
-          name='google-adsense-account'
-          content={ADSENSE_CLIENT_ID}
-        />
+        <meta name='google-adsense-account' content={ADSENSE_CLIENT_ID} />
         <meta
           name='google-site-verification'
           content='V1odmpWgms6ZPdD3-m_eVSDwWliOCiVEehL6LawaKXs'
         />
       </head>
-      <body className='antialiased' suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`}
           strategy='afterInteractive'

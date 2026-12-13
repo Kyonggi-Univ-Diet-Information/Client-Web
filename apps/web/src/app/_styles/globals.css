@@ -1,16 +1,3 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import '@kiryong/design-system/tokens.css';
-@import '@kiryong/design-system/snackbar.css';
-
-@source '../../../../../packages/design-system/src';
-
-@layer base {
-  body {
-    @apply bg-white text-grey-900;
-  }
-}
-
 html,
 body {
   font-family: var(--font-pretendard);
@@ -43,65 +30,4 @@ html {
   select {
     font-size: max(16px, 1em);
   }
-}
-
-@utility pt-safe {
-  padding-top: var(--safe-area-top);
-}
-
-@utility pb-safe-24 {
-  padding-bottom: calc(24px + var(--safe-area-bottom));
-}
-
-@utility pb-safe-5rem {
-  padding-bottom: calc(5rem + var(--safe-area-bottom));
-}
-
-@utility pb-safe-122 {
-  padding-bottom: calc(122px + var(--safe-area-bottom));
-}
-
-@utility pt-safe-4rem {
-  padding-top: calc(4rem + var(--safe-area-top));
-}
-
-@utility pt-safe-5rem {
-  padding-top: calc(5rem + var(--safe-area-top));
-}
-
-@utility pt-safe-6rem {
-  padding-top: calc(6rem + var(--safe-area-top));
-}
-
-@utility h-safe-header {
-  height: calc(3.5rem + var(--safe-area-top));
-}
-
-@utility top-safe-5rem {
-  top: calc(5rem + var(--safe-area-top));
-}
-
-@utility bottom-safe-3rem {
-  bottom: calc(3rem + var(--safe-area-bottom));
-}
-
-@utility px-page-center {
-  padding-inline: max(0px, calc((100% - 1180px) / 2));
-}
-
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-.font-gyeonggiTitleBold {
-  font-family: var(--font-gyeonggiTitleBold);
-}
-
-.font-tossFace {
-  font-family: var(--font-tossFace);
 }
