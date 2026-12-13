@@ -1,17 +1,17 @@
 import { globalStyle, style } from '@vanilla-extract/css';
 
-globalStyle("[data-sonner-toaster][data-x-position='center'][data-y-position='bottom']", {
-  left: '50% !important',
-  right: 'auto !important',
-  width: 'auto !important',
-});
+globalStyle(
+  "[data-sonner-toaster][data-x-position='center'][data-y-position='bottom']",
+  {
+    left: '50% !important',
+    right: 'auto !important',
+    width: 'auto !important',
+  },
+);
 
-export const kiryongSnackbar = style({
-  // vanilla-extract style() 결과를 sonner의 className으로 전달하면 클래스명이 적용됨
-});
+export const kiryongSnackbar = style({});
 
 globalStyle('.kiryong-snackbar', {
-  // sonner 컨테이너 폭이 0이라 fit-content를 쓰면 한 글자씩 줄바꿈돼요. 긴 문구는 화면 폭에서 줄바꿈해요
   left: '50% !important',
   right: 'auto !important',
   transform: 'translateX(-50%) var(--y) !important',
