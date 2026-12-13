@@ -1,6 +1,7 @@
 'use client';
 
 import { Star } from 'lucide-react';
+import Link from 'next/link';
 
 import ReviewActionMenu from '@/widgets/review/ReviewActionMenu';
 import ReviewFavButton from '@/widgets/review/ReviewFavButton';
@@ -8,7 +9,7 @@ import ReviewFavButton from '@/widgets/review/ReviewFavButton';
 import type { RecentReview } from '@/entities/review/api/api.type';
 import { getReviewKeywordLabels } from '@/entities/review/model/reviewKeywords';
 
-import { FOOD_COURT_NAME } from '@/shared/api';
+import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 import { getRelativeDate, parseReviewDate } from '@/shared/lib/date';
 
 interface UserFavReviewCardProps {
@@ -50,17 +51,28 @@ export default function UserFavReviewCard({
   });
   const relativeDate = getRelativeDate(parseReviewDate(createdAt));
 
+  const href = `/review/${FOOD_COURT_ID[restaurantType]}/${foodId}#review-${reviewId}`;
+
   return (
-    <div className='relative flex flex-col gap-2.5 rounded-2xl bg-white px-2.5 py-3.5'>
+    <Link
+      href={href}
+      className='relative flex flex-col gap-2.5 rounded-2xl bg-white px-2.5 py-3.5'
+    >
       {isAuthenticated && (
-        <div className='absolute top-3.5 right-3.5'>
+        <span
+          className='absolute top-3.5 right-3.5'
+          onClick={e => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+        >
           <ReviewActionMenu
             type={restaurantType}
             foodId={foodId}
             reviewId={reviewId}
             isMyReview={false}
           />
-        </div>
+        </span>
       )}
       <div className='flex flex-col gap-3'>
         <div className='flex flex-col gap-1.5'>
@@ -103,7 +115,13 @@ export default function UserFavReviewCard({
         </p>
       </div>
 
-      <div className='flex justify-end'>
+      <div
+        className='flex justify-end'
+        onClick={e => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
         <ReviewFavButton
           type={restaurantType}
           reviewId={reviewId}
@@ -113,6 +131,6 @@ export default function UserFavReviewCard({
           isAuthenticated={isAuthenticated}
         />
       </div>
-    </div>
+    </Link>
   );
 }

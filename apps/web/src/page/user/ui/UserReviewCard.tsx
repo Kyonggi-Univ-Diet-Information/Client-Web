@@ -1,11 +1,12 @@
 'use client';
 
 import { Star } from 'lucide-react';
+import Link from 'next/link';
 
 import type { RecentReview } from '@/entities/review/api/api.type';
 import { getReviewKeywordLabels } from '@/entities/review/model/reviewKeywords';
 
-import { FOOD_COURT_NAME } from '@/shared/api';
+import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 import { getRelativeDate, parseReviewDate } from '@/shared/lib/date';
 
 import DeleteReviewButton from './DeleteReviewButton';
@@ -32,15 +33,26 @@ export default function UserReviewCard({ review }: UserReviewCardProps) {
   const keywordLabels = getReviewKeywordLabels({ saltLevel, spicyLevel, portionLevel, valueLevel });
   const relativeDate = getRelativeDate(parseReviewDate(createdAt));
 
+  const href = `/review/${FOOD_COURT_ID[restaurantType]}/${foodId}#review-${reviewId}`;
+
   return (
-    <div className='relative flex flex-col gap-3 rounded-2xl bg-white px-2.5 py-3.5'>
-      <div className='absolute top-3.5 right-3.5'>
+    <Link
+      href={href}
+      className='relative flex flex-col gap-3 rounded-2xl bg-white px-2.5 py-3.5'
+    >
+      <span
+        className='absolute top-3.5 right-3.5'
+        onClick={e => {
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
         <DeleteReviewButton
           reviewId={reviewId}
           foodId={foodId}
           restaurantType={restaurantType}
         />
-      </div>
+      </span>
       <div className='flex flex-col gap-3'>
         <div className='flex flex-col gap-1.5'>
           <div className='flex items-center px-0.5'>
@@ -88,6 +100,6 @@ export default function UserReviewCard({ review }: UserReviewCardProps) {
           {content}
         </p>
       </div>
-    </div>
+    </Link>
   );
 }
