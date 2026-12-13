@@ -6,7 +6,7 @@ import { menuKeys } from '@/shared/lib';
 import { fetchCampusMenu } from './fetchCampusMenu';
 
 // Http 모듈 모킹
-jest.mock('@/shared/api/api-handlers');
+jest.mock('@/shared/api/apiHandlers');
 
 describe('fetchCampusMenu', () => {
   const mockCampusMenuData: CampusMenu[] = [

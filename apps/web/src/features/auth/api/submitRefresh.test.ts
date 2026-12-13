@@ -2,7 +2,7 @@ import { ENDPOINT, Http } from '@/shared/api';
 
 import { submitRefresh } from './submitRefresh';
 
-jest.mock('@/shared/api/api-handlers');
+jest.mock('@/shared/api/apiHandlers');
 
 describe('submitRefresh', () => {
   beforeEach(() => {

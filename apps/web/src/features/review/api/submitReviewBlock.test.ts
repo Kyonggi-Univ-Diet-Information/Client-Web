@@ -5,7 +5,7 @@ import { ENDPOINT, FOOD_COURT, Http } from '@/shared/api';
 import { submitReviewBlock } from './submitReviewBlock';
 
 // 모듈 모킹
-jest.mock('@/shared/api/api-handlers');
+jest.mock('@/shared/api/apiHandlers');
 jest.mock('@/features/review/model/revalidateReviewCache');
 
 describe('submitReviewBlock', () => {

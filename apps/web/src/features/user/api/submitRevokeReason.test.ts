@@ -2,7 +2,7 @@ import { ENDPOINT, Http } from '@/shared/api';
 
 import { submitRevokeReason } from './submitRevokeReason';
 
-jest.mock('@/shared/api/api-handlers');
+jest.mock('@/shared/api/apiHandlers');
 
 describe('submitRevokeReason', () => {
   beforeEach(() => {

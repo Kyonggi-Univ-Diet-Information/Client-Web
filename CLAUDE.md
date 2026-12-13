@@ -135,11 +135,11 @@ src/
 
 - **Server components**: `fetch()` with Next.js cache tags (`next.tags` + `revalidate`) for ISR
 - **Client components**: SWR for client-side data fetching
-- **HTTP client**: Custom `Http` class in `src/shared/api/api-handlers.ts`
+- **HTTP client**: Custom `Http` class in `src/shared/api/apiHandlers.ts`
   - `Http.get/post/del` — goes through BFF route (`/api/bff/*`)
   - `Http.getDirect/postDirect` — calls external API directly (build-time / auth only)
   - 401 responses trigger auto-redirect to login
-- **Query keys**: factory in `src/shared/api/api-keys.ts` — shared between SWR and Next.js cache tags
+- **Query keys**: factory in `src/shared/api/apiKeys.ts` — shared between SWR and Next.js cache tags
 - **Server actions**: mutation은 `features/{slice}/api/`, 조회용 서버 액션(`getReviewsAction` 등)은 `entities/{slice}/api/` — mutation은 `runServerAction()` from `src/shared` 사용
 
 ### State Management
@@ -206,7 +206,7 @@ Alphabetical ordering is required within each group. Run `pnpm lint:fix` to auto
 | 단순 조회 wrapper (`fetch*`), 표시만 하는 컴포넌트, 상수·타입만 있는 파일 | 선택 |
 
 **작성 팁**
-- `Http`는 `jest.mock('@/shared/api/api-handlers')`로 mock하고 코드·테스트 모두 `@/shared/api` barrel에서 import해요
+- `Http`는 `jest.mock('@/shared/api/apiHandlers')`로 mock하고 코드·테스트 모두 `@/shared/api` barrel에서 import해요
 - jsdom은 `window.location` 교체·페이지 이동을 지원하지 않아요. 이동 URL은 순수 함수로 분리해서 검증해요 (`useSocialLogin`의 `getKakaoAuthorizeUrl` 참고)
 
 ## Tech Stack

@@ -1,6 +1,6 @@
-import { ENDPOINT } from '@/shared/api/api-endpoints';
-import { Http } from '@/shared/api/api-handlers';
-import { COOKIE_KEYS } from '@/shared/api/api-keys';
+import { ENDPOINT } from '@/shared/api/apiEndpoints';
+import { Http } from '@/shared/api/apiHandlers';
+import { COOKIE_KEYS } from '@/shared/api/apiKeys';
 
 export class AuthService {
   private static async getAccessToken(): Promise<string | null> {

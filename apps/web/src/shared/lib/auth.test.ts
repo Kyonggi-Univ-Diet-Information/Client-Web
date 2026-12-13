@@ -1,12 +1,12 @@
 import { cookies } from 'next/headers';
 
 import { AuthService } from './auth';
-import { ENDPOINT } from '../api/api-endpoints';
-import { Http } from '../api/api-handlers';
-import { COOKIE_KEYS } from '../api/api-keys';
+import { ENDPOINT } from '../api/apiEndpoints';
+import { Http } from '../api/apiHandlers';
+import { COOKIE_KEYS } from '../api/apiKeys';
 
 jest.mock('next/headers', () => ({ cookies: jest.fn() }));
-jest.mock('../api/api-handlers');
+jest.mock('../api/apiHandlers');
 
 describe('AuthService', () => {
   const mockToken = (value?: string) =>

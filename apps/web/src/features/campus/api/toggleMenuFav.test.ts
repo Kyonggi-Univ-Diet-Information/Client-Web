@@ -4,7 +4,7 @@ import { ENDPOINT, FOOD_COURT, Http } from '@/shared/api';
 
 import { toggleMenuFav } from './toggleMenuFav';
 
-jest.mock('@/shared/api/api-handlers');
+jest.mock('@/shared/api/apiHandlers');
 jest.mock('@/features/campus/model/revalidateMenuFavCache');
 
 describe('toggleMenuFav', () => {

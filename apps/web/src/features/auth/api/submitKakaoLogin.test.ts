@@ -2,7 +2,7 @@ import { ENDPOINT, Http } from '@/shared/api';
 
 import { submitKakaoLogin } from './submitKakaoLogin';
 
-jest.mock('@/shared/api/api-handlers');
+jest.mock('@/shared/api/apiHandlers');
 
 describe('submitKakaoLogin', () => {
   beforeEach(() => {

@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 
-import { PUBLIC_API_URL } from '@/shared/api/api-endpoints';
+import { PUBLIC_API_URL } from '@/shared/api/apiEndpoints';
 import { isNativeApp, refreshNativeToken } from '@/shared/lib/nativeBridge';
 
 export interface RequestBase {
