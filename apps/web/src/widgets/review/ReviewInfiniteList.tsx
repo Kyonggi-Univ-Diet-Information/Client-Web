@@ -14,6 +14,7 @@ import { type FoodCourt } from '@/shared/api';
 import { reviewKeys } from '@/shared/lib/queryKey';
 import { Loader } from '@/shared/ui';
 
+import * as styles from './ReviewInfiniteList.css';
 import ReviewItem from './ReviewItem';
 
 interface ReviewInfiniteListProps {
@@ -89,8 +90,8 @@ export default function ReviewInfiniteList({
   }, [isLast, isValidating, fetchMoreReviews]);
 
   return (
-    <div className='flex flex-col'>
-      <div className='flex flex-col'>
+    <div className={styles.column}>
+      <div className={styles.column}>
         {reviews.map(review => (
           <ReviewItem
             key={review.id}
@@ -105,7 +106,7 @@ export default function ReviewInfiniteList({
       </div>
 
       {!isLast && !isEmpty && (
-        <div ref={observerRef} className='flex h-20 justify-center py-8'>
+        <div ref={observerRef} className={styles.observer}>
           {isLoadingMore && <Loader />}
         </div>
       )}

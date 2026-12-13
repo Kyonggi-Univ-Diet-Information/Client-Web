@@ -5,6 +5,8 @@ import { type ReactNode } from 'react';
 
 import { cn } from '@/shared/lib';
 
+import * as styles from './ReviewAnimatedCard.css';
+
 interface ReviewAnimatedCardProps {
   children: ReactNode;
   index: number;
@@ -18,7 +20,7 @@ export default function ReviewAnimatedCard({
 }: ReviewAnimatedCardProps) {
   return (
     <motion.div
-      className={cn('flex', className)}
+      className={cn(styles.card, className)}
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{

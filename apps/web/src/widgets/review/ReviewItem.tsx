@@ -12,6 +12,7 @@ import type { GA4ReviewLocation } from '@/shared/types/ga4';
 
 import ReviewActionMenu from './ReviewActionMenu';
 import ReviewFavButton from './ReviewFavButton';
+import * as styles from './ReviewItem.css';
 import ReviewKeywordChips from './ReviewKeywordChips';
 
 interface ReviewItemProps extends Review {
@@ -55,24 +56,21 @@ export default function ReviewItem({
   const formattedDate = formatShortDate(parseReviewDate(createdAt));
 
   return (
-    <div id={`review-${id}`} className='md:px-gutter border-grey-100 flex w-full flex-col gap-3 border-t px-4 py-5'>
-      <div className='flex items-center justify-between'>
-        <div className='flex items-center gap-2'>
-          <Avatar className='bg-grey-100 size-9'>
-            <AvatarFallback className='bg-transparent'>
+    <div id={`review-${id}`} className={styles.item}>
+      <div className={styles.row}>
+        <div className={styles.profile}>
+          <Avatar className={styles.avatar}>
+            <AvatarFallback className={styles.avatarFallback}>
               <Image
                 src='/images/avatar-default.png'
                 alt=''
                 width={24}
                 height={21}
-                // eslint-disable-next-line tailwindcss/no-arbitrary-value
-                className='h-[21px] w-[24px] object-contain'
+                className={styles.avatarImage}
               />
             </AvatarFallback>
           </Avatar>
-          <p className='text-grey-900 text-sm font-semibold'>
-            {maskedMemberName}
-          </p>
+          <p className={styles.nickname}>{maskedMemberName}</p>
         </div>
 
         {isAuthenticated && (
@@ -85,44 +83,34 @@ export default function ReviewItem({
         )}
       </div>
 
-      <div className='flex flex-col gap-2'>
-        <div className='flex items-center justify-between'>
-          <div className='flex items-center gap-2'>
-            <div className='flex items-center gap-1'>
+      <div className={styles.body}>
+        <div className={styles.row}>
+          <div className={styles.ratingGroup}>
+            <div className={styles.stars}>
               {Array.from({ length: 5 }).map((_, index) => (
                 <Star
                   key={index}
                   size={18}
                   className={
-                    index < rating
-                      ? 'fill-primary-500 text-primary-500'
-                      : 'fill-grey-200 text-grey-200'
+                    index < rating ? styles.starFilled : styles.starEmpty
                   }
                 />
               ))}
             </div>
-            {isBest && (
-              // eslint-disable-next-line tailwindcss/no-arbitrary-value
-              <span className='border-primary-500 text-primary-500 rounded-[2px] border-[0.4px] bg-white px-1 py-0.5 text-xs font-medium tracking-tight-8'>
-                BEST 리뷰
-              </span>
-            )}
+            {isBest && <span className={styles.bestBadge}>BEST 리뷰</span>}
           </div>
-          <span className='text-grey-400 text-xs font-medium'>
-            {formattedDate}
-          </span>
+          <span className={styles.date}>{formattedDate}</span>
         </div>
         {images && images.length > 0 && (
-          <ul className='md:-mr-gutter mt-1 -mr-4 flex gap-0.5 overflow-x-auto rounded-lg [scrollbar-width:none]'>
+          <ul className={styles.images}>
             {images.map(({ id, url }, i) => (
-              // eslint-disable-next-line tailwindcss/no-arbitrary-value
-              <li key={id} className='border-grey-100 size-[154px] shrink-0'>
+              <li key={id} className={styles.imageItem}>
                 {/* S3 presigned URL이 10분 뒤 만료돼서 next/image 캐시를 쓰면 깨져요 */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={url}
                   alt={`리뷰 사진 ${i + 1}`}
-                  className='size-full rounded-lg object-cover'
+                  className={styles.image}
                 />
               </li>
             ))}
@@ -130,14 +118,12 @@ export default function ReviewItem({
         )}
         <ReviewKeywordChips
           keywords={{ saltLevel, spicyLevel, portionLevel, valueLevel }}
-          className='pt-1.5 pb-1'
+          className={styles.keywords}
         />
-        <p className='text-sm leading-21 font-medium break-words whitespace-pre-wrap text-grey-900'>
-          {content}
-        </p>
+        <p className={styles.content}>{content}</p>
       </div>
 
-      <div className='flex justify-end'>
+      <div className={styles.footer}>
         <ReviewFavButton
           type={type}
           reviewId={id}

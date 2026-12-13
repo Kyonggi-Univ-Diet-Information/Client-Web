@@ -3,6 +3,7 @@ import type { ReviewWithMetadata } from '@/features/review/api/getReviewsAction'
 import { formatDotDate, parseReviewDate } from '@/shared/lib/date';
 
 import ReviewPreviewCard from './ReviewPreviewCard';
+import * as styles from './ReviewPreviewCarousel.css';
 
 export default function ReviewPreviewCarousel({
   reviews,
@@ -14,7 +15,7 @@ export default function ReviewPreviewCarousel({
   href: string;
 }) {
   return (
-    <div className='scrollbar-hide md:px-gutter flex gap-2.5 overflow-x-scroll px-4 pt-2.5 pb-9'>
+    <div className={styles.carousel}>
       {reviews.map(review => (
         <ReviewPreviewCard
           key={review.id}
@@ -22,8 +23,7 @@ export default function ReviewPreviewCarousel({
           href={`${href}#review-${review.id}`}
           menuName={menuName}
           dateLabel={formatDotDate(parseReviewDate(review.createdAt))}
-          // eslint-disable-next-line tailwindcss/no-arbitrary-value
-          className='w-[293px] shrink-0'
+          className={styles.card}
         />
       ))}
     </div>

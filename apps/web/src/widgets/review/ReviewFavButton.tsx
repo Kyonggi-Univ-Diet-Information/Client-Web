@@ -9,11 +9,11 @@ import { removeReviewFav } from '@/features/review/api/removeReviewFav';
 import { submitReviewFav } from '@/features/review/api/submitReviewFav';
 
 import { type FoodCourt } from '@/shared/api';
-import { cn } from '@/shared/lib';
 import { trackEvent } from '@/shared/lib/ga4';
 import { createMutateMatcher, reviewKeys } from '@/shared/lib/queryKey';
 import type { GA4ReviewLocation } from '@/shared/types/ga4';
 
+import * as styles from './ReviewFavButton.css';
 import LikeFilledIcon from '../../../public/icons/icon-like-filled.svg';
 import LikeIcon from '../../../public/icons/icon-like.svg';
 
@@ -94,7 +94,7 @@ export default function ReviewLikeButton({
         variant='ghost'
         size='sm'
         onClick={handleLikeToggle}
-        className='border-grey-200 hover:bg-grey-50 gap-0.75 rounded-md border bg-white px-2.5 transition-all active:scale-95'
+        className={styles.button}
       >
         <motion.div
           animate={
@@ -105,16 +105,13 @@ export default function ReviewLikeButton({
           {optimisticState.isLiked ? <LikeFilledIcon /> : <LikeIcon />}
         </motion.div>
         <span
-          className={cn(
-            'text-body-sm font-medium',
-            optimisticState.isLiked ? 'text-grey-900' : 'text-grey-500',
-          )}
+          className={
+            styles.label[optimisticState.isLiked ? 'liked' : 'default']
+          }
         >
           도움돼요
         </span>
-        <span className='text-body-sm text-grey-900 font-medium tabular-nums'>
-          {optimisticState.likedCount}
-        </span>
+        <span className={styles.count}>{optimisticState.likedCount}</span>
       </Button>
 
       <Dialog
