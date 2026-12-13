@@ -5,8 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./tokens.css": "./src/tokens.css",
-    "./snackbar.css": "./src/snackbar.css"
+    "./theme": "./src/theme.css.ts",
+    "./layers": "./src/layers.css.ts"
   },
   "scripts": {
     "check-types": "tsc --noEmit",

@@ -1,3 +1,4 @@
+import { globalStyle } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
 
 import { vars } from '../theme.css';
@@ -28,10 +29,6 @@ export const buttonRecipe = recipe({
       '&[aria-invalid="true"]': {
         borderColor: vars.color.danger,
         boxShadow: `0 0 0 3px color-mix(in srgb, ${vars.color.danger} 20%, transparent)`,
-      },
-      '&>svg': {
-        pointerEvents: 'none',
-        flexShrink: 0,
       },
     },
   },
@@ -151,4 +148,9 @@ export const buttonRecipe = recipe({
     variant: 'default',
     size: 'default',
   },
+});
+
+globalStyle(`${buttonRecipe.classNames.base} > svg`, {
+  pointerEvents: 'none',
+  flexShrink: 0,
 });
