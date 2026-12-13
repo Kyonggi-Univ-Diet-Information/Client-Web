@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import useSWR from 'swr';
 
+import RecentMenuSheet from '@/widgets/review/RecentMenuSheet';
+
 import {
   getRecentMenus,
   type RecentMenu,
@@ -18,7 +20,6 @@ import { FOOD_COURT_ID } from '@/shared/api';
 import { RESTAURANT_ID_BY_NAME } from '@/shared/constants';
 import { memberKeys, usePreventTopOverscroll } from '@/shared/lib';
 
-import RecentMenuSheet from '../RecentMenuSheet';
 import { UserReviewPageSkeleton } from '../UserPageSkeleton';
 import UserReviewCard from '../UserReviewCard';
 import * as styles from './index.css';
@@ -97,6 +98,7 @@ export default function UserReviewListClient() {
         <RecentMenuSheet
           menus={recentMenus}
           campusHref={CAMPUS_HREF}
+          referrer='user_recent'
           onClose={() => setRecentMenus(null)}
         />
       )}

@@ -4,6 +4,8 @@ import { ChevronRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useRef, useState, type ReactNode } from 'react';
 
+import RecentMenuSheet from '@/widgets/review/RecentMenuSheet';
+
 import { REVIEW_FLOW_VERSION } from '@/features/review/model/reviewFunnel';
 
 import {
@@ -13,13 +15,12 @@ import {
 
 import { trackEvent, useImpression } from '@/shared/lib';
 
+import * as styles from './index.css';
+
 const CTA_PARAMS = {
   referrer: 'home_recent',
   flow_version: REVIEW_FLOW_VERSION,
 } as const;
-
-import RecentMenuSheet from '../RecentMenuSheet';
-import * as styles from './index.css';
 
 export default function ReviewCallout({
   campusHref,
@@ -59,6 +60,7 @@ export default function ReviewCallout({
         <RecentMenuSheet
           menus={menus}
           campusHref={campusHref}
+          referrer='home_recent'
           onClose={() => setMenus(null)}
         />
       )}

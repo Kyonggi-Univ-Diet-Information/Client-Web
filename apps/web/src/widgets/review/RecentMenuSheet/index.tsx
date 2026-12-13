@@ -12,16 +12,19 @@ import CampusMenuImage from '@/entities/campus/ui/CampusMenuImage';
 
 import { FOOD_COURT_ID, FOOD_COURT_NAME } from '@/shared/api';
 import { CAMPUS_RESTAURANT } from '@/shared/constants';
+import type { GA4ReviewReferrer } from '@/shared/types';
 
 import * as styles from './index.css';
 
 export default function RecentMenuSheet({
   menus,
   campusHref,
+  referrer,
   onClose,
 }: {
   menus: RecentMenu[];
   campusHref: string;
+  referrer: Extract<GA4ReviewReferrer, 'home_recent' | 'user_recent'>;
   onClose: () => void;
 }) {
   return (
@@ -47,7 +50,7 @@ export default function RecentMenuSheet({
             key={`${menu.foodCourt}-${menu.foodId}`}
             href={withReviewReferrer(
               `/review/${FOOD_COURT_ID[menu.foodCourt]}/${menu.foodId}/write`,
-              'user_recent',
+              referrer,
             )}
             className={styles.item}
           >
