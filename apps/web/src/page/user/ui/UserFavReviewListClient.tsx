@@ -12,6 +12,7 @@ import {
 
 import { FOOD_COURT } from '@/shared/api';
 import { memberKeys } from '@/shared/lib/queryKey';
+import { usePreventTopOverscroll } from '@/shared/lib/usePreventTopOverscroll';
 
 import UserFavReviewCard from './UserFavReviewCard';
 import { UserFavReviewPageSkeleton } from './UserPageSkeleton';
@@ -24,6 +25,8 @@ const FAV_REVIEWS_FILTERED_KEY = [
 ] as const;
 
 export default function UserFavReviewListClient() {
+  usePreventTopOverscroll();
+
   const { isAuthenticated } = useAuth();
 
   const { data: reviewsData } = useSWR(
