@@ -1,81 +1,52 @@
 import { style } from '@vanilla-extract/css';
 
-import { media, transition, vars } from '@/shared/styles';
+import { fontTossFace, vars } from '@/shared/styles';
 
 export const container = style({
-  minHeight: '100vh',
-  padding: '2rem',
-  '@media': {
-    [media.lg]: {
-      marginInline: 'auto',
-      width: '100%',
-      maxWidth: '1180px',
-      paddingInline: vars.spacing.gutter,
-    },
-  },
+  display: 'flex',
+  minHeight: '100dvh',
+  width: '100%',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  paddingInline: '1.5rem',
+  textAlign: 'center',
+  backgroundColor: '#fff',
 });
 
-export const content = style({
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '1rem',
-});
+export const emoji = style([
+  fontTossFace,
+  { marginBottom: '1.5rem', fontSize: '3.75rem', lineHeight: 1 },
+]);
 
 export const title = style({
+  marginBottom: '0.5rem',
   fontSize: '1.5rem',
   lineHeight: '2rem',
   fontWeight: 700,
+  letterSpacing: '-0.48px',
+  color: vars.color.grey900,
 });
 
-export const description = style({ color: vars.color.grey600 });
-
-export const details = style({ width: '100%', maxWidth: '42rem' });
-
-export const summary = style({
-  marginBottom: '0.5rem',
-  cursor: 'pointer',
-  fontSize: '0.875rem',
-  lineHeight: '1.25rem',
-  fontWeight: 500,
-  color: vars.color.grey700,
+export const description = style({
+  fontSize: '0.9375rem',
+  lineHeight: '1.5rem',
+  color: vars.color.grey500,
 });
 
-export const stackBox = style({
-  borderRadius: '0.5rem',
-  backgroundColor: vars.color.grey100,
-  padding: '1rem',
+export const actions = style({
+  display: 'flex',
+  width: '100%',
+  maxWidth: '20rem',
+  gap: '0.5rem',
+  marginTop: '2rem',
 });
 
-export const stack = style({
-  overflow: 'auto',
+export const button = style({ flex: 1, borderRadius: '0.75rem' });
+
+export const digest = style({
+  marginTop: '1.5rem',
   fontSize: '0.75rem',
   lineHeight: '1rem',
-  whiteSpace: 'pre-wrap',
-  color: vars.color.grey600,
+  color: vars.color.grey400,
 });
-
-export const actions = style({ display: 'flex', gap: '1rem' });
-
-const actionButton = style({
-  borderRadius: '0.5rem',
-  paddingInline: '1.5rem',
-  paddingBlock: '0.5rem',
-  color: '#fff',
-  ...transition.colors,
-});
-
-export const retryButton = style([
-  actionButton,
-  {
-    backgroundColor: vars.color.primary500,
-    selectors: { '&:hover': { backgroundColor: vars.color.primary500 } },
-  },
-]);
-
-export const homeButton = style([
-  actionButton,
-  {
-    backgroundColor: vars.color.grey500,
-    selectors: { '&:hover': { backgroundColor: vars.color.grey600 } },
-  },
-]);
