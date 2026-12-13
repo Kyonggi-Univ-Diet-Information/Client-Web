@@ -18,8 +18,8 @@ import {
   type FoodCourt,
 } from '@/shared/api';
 import { CAMPUS_RESTAURANT } from '@/shared/constants/campus/restaurant';
-import { cn } from '@/shared/lib';
 
+import * as styles from './FavMenuListClient.css';
 import HeartFilledIcon from '../../../../public/icons/icon-heart-filled.svg';
 
 const FILTER_CHIPS: { label: string; value: CampusFoodCourt | 'ALL' }[] = [
@@ -51,48 +51,50 @@ function FavMenuCardItem({
     });
   };
 
-  const cardClass = 'flex flex-col border-b border-[#efefef] py-3 pl-4 pr-3';
-
   return (
-    <Link href={`/review/${FOOD_COURT_ID[item.restaurantType]}/${item.foodId}`} className={cardClass}>
-      <div className='flex items-center gap-4'>
-        {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-        <CampusMenuImage foodCourt={item.restaurantType} menuId={item.foodId} className='size-[116px] shrink-0 rounded-lg' sizes='116px' />
-        {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-        <div className='flex h-[122px] flex-1 flex-col'>
-          {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-          <div className='mb-[-2px] flex items-center gap-1'>
-            <span className='text-grey-900 flex-1 truncate text-base'>
-              {item.name}
-            </span>
+    <Link
+      href={`/review/${FOOD_COURT_ID[item.restaurantType]}/${item.foodId}`}
+      className={styles.card}
+    >
+      <div className={styles.cardRow}>
+        <CampusMenuImage
+          foodCourt={item.restaurantType}
+          menuId={item.foodId}
+          className={styles.image}
+          sizes='116px'
+        />
+        <div className={styles.info}>
+          <div className={styles.nameRow}>
+            <span className={styles.name}>{item.name}</span>
             <button
               type='button'
-              onClick={e => { e.preventDefault(); handleToggle(); }}
-              className='shrink-0 p-1 transition-transform active:scale-90'
+              onClick={e => {
+                e.preventDefault();
+                handleToggle();
+              }}
+              className={styles.favButton}
               aria-label='찜 취소'
             >
-              <div className='size-5'>
+              <div className={styles.favIcon}>
                 <HeartFilledIcon width={20} height={20} />
               </div>
             </button>
           </div>
-          <div className='flex flex-col gap-0.5'>
-            <div className='flex items-center gap-0.5'>
-              {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-              <span className='text-grey-500 text-[13px] leading-[21px]'>
+          <div className={styles.details}>
+            <div className={styles.location}>
+              <span className={styles.locationText}>
                 {FOOD_COURT_NAME[item.restaurantType]}
               </span>
               {item.subRestaurant && (
                 <>
-                  <ChevronRight size={14} className='text-grey-400' />
-                  {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-                  <span className='text-grey-500 text-[13px] leading-[21px]'>
+                  <ChevronRight size={14} className={styles.chevron} />
+                  <span className={styles.locationText}>
                     {CAMPUS_RESTAURANT[item.subRestaurant]}
                   </span>
                 </>
               )}
             </div>
-            <span className='text-grey-900 text-base font-semibold'>
+            <span className={styles.price}>
               {item.price.toLocaleString()}원
             </span>
           </div>
@@ -110,9 +112,9 @@ export default function FavMenuListClient({
   initialItems,
 }: FavMenuListClientProps) {
   const [items, setItems] = useState(initialItems);
-  const [selectedFilter, setSelectedFilter] = useState<
-    CampusFoodCourt | 'ALL'
-  >('ALL');
+  const [selectedFilter, setSelectedFilter] = useState<CampusFoodCourt | 'ALL'>(
+    'ALL',
+  );
 
   const filteredItems =
     selectedFilter === 'ALL'
@@ -128,20 +130,16 @@ export default function FavMenuListClient({
   };
 
   return (
-    <div className='flex flex-col'>
-      <div className='scrollbar-hide flex gap-1.5 overflow-x-auto px-4 py-3'>
+    <div className={styles.column}>
+      <div className={styles.chips}>
         {FILTER_CHIPS.map(chip => (
           <button
             key={chip.value}
             type='button'
             onClick={() => setSelectedFilter(chip.value)}
-            className={cn(
-              'shrink-0 rounded-full px-4 py-2 text-sm font-medium leading-5 transition-all',
-              selectedFilter === chip.value
-                // eslint-disable-next-line tailwindcss/no-arbitrary-value
-                ? 'bg-primary-500 text-white drop-shadow-[0px_4px_7px_rgba(245,88,0,0.2)]'
-                : 'bg-grey-100 text-grey-700',
-            )}
+            className={
+              styles.chip[selectedFilter === chip.value ? 'active' : 'inactive']
+            }
           >
             {chip.label}
           </button>
@@ -149,11 +147,9 @@ export default function FavMenuListClient({
       </div>
 
       {filteredItems.length === 0 ? (
-        <div className='mt-20 text-center text-grey-500'>
-          찜한 메뉴가 없어요!
-        </div>
+        <div className={styles.empty}>찜한 메뉴가 없어요!</div>
       ) : (
-        <div className='flex flex-col'>
+        <div className={styles.column}>
           {filteredItems.map(item => (
             <FavMenuCardItem
               key={`${item.restaurantType}-${item.foodId}`}

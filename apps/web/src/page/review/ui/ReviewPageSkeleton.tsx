@@ -1,27 +1,27 @@
+import * as styles from './ReviewPageSkeleton.css';
+
 export default function ReviewPageSkeleton() {
   return (
-    <div className='flex animate-pulse flex-col pb-10'>
-      {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-      <div className='h-[380px] w-full bg-grey-100' />
+    <div className={styles.container}>
+      <div className={styles.hero} />
 
-      <div className='md:px-gutter flex flex-col gap-2 px-4 pt-5'>
-        <div className='flex items-center justify-between'>
-          <div className='h-6 w-40 rounded-md bg-grey-100' />
-          <div className='flex gap-0.5'>
+      <div className={styles.info}>
+        <div className={styles.row}>
+          <div className={styles.name} />
+          <div className={styles.stars}>
             {Array.from({ length: 5 }).map((_, i) => (
-              // eslint-disable-next-line tailwindcss/no-arbitrary-value
-              <div key={i} className='size-[18px] rounded-sm bg-grey-100' />
+              <div key={i} className={styles.star} />
             ))}
           </div>
         </div>
-        <div className='flex items-center justify-between'>
-          <div className='h-4 w-32 rounded-md bg-grey-100' />
-          <div className='h-4 w-12 rounded-md bg-grey-100' />
+        <div className={styles.row}>
+          <div className={styles.breadcrumb} />
+          <div className={styles.rating} />
         </div>
-        <div className='h-8 w-28 rounded-md bg-grey-100' />
+        <div className={styles.price} />
       </div>
 
-      <div className='border-grey-100 mt-5 border-t-6' />
+      <div className={styles.divider} />
 
       <ReviewCountSectionSkeleton />
     </div>
@@ -30,30 +30,27 @@ export default function ReviewPageSkeleton() {
 
 export function ReviewCountSectionSkeleton() {
   return (
-    <div className='md:px-gutter mt-2 flex animate-pulse items-center justify-between px-4 py-2'>
-      <div className='flex items-center gap-2'>
-        <div className='size-6 rounded-full bg-grey-100' />
-        <div className='h-6 w-36 rounded-md bg-grey-100' />
+    <div className={styles.countSection}>
+      <div className={styles.countGroup}>
+        <div className={styles.countIcon} />
+        <div className={styles.countText} />
       </div>
-      <div className='size-5 rounded-md bg-grey-100' />
+      <div className={styles.countChevron} />
     </div>
   );
 }
 
 export function CampusMenuSetSkeleton() {
   return (
-    <div className='md:px-gutter border-grey-100 flex animate-pulse flex-col border-t-6 px-4 pt-4'>
-      <div className='mb-4 h-6 w-24 rounded-md bg-grey-100' />
-      <div className='flex flex-col gap-2.5'>
+    <div className={styles.menuSet}>
+      <div className={styles.menuSetTitle} />
+      <div className={styles.menuSetList}>
         {Array.from({ length: 2 }).map((_, i) => (
-          <div
-            key={i}
-            className='flex flex-col gap-1.5 rounded-lg border border-grey-100 p-4'
-          >
-            <div className='h-5 w-40 rounded-md bg-grey-100' />
-            <div className='h-4 w-32 rounded-md bg-grey-100' />
-            <div className='flex justify-end'>
-              <div className='h-7 w-20 rounded-md bg-grey-100' />
+          <div key={i} className={styles.menuSetCard}>
+            <div className={styles.menuSetName} />
+            <div className={styles.menuSetDescription} />
+            <div className={styles.menuSetFooter}>
+              <div className={styles.menuSetButton} />
             </div>
           </div>
         ))}
@@ -64,40 +61,28 @@ export function CampusMenuSetSkeleton() {
 
 export function ReviewPreviewCarouselSkeleton() {
   return (
-    <div className='scrollbar-hide md:px-gutter flex gap-2.5 overflow-x-hidden px-4 pt-2.5 pb-9'>
+    <div className={styles.carousel}>
       {Array.from({ length: 3 }).map((_, i) => (
-        <div
-          key={i}
-          // eslint-disable-next-line tailwindcss/no-arbitrary-value
-          className='flex w-[293px] shrink-0 animate-pulse flex-col gap-[25px] rounded-lg border border-grey-100 bg-white px-5 pt-5 pb-11'
-        >
-          <div className='flex flex-col gap-2.5'>
-            <div className='flex items-center justify-between gap-6'>
-              <div className='flex flex-col gap-0.5'>
-                {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-                <div className='h-[19px] w-12 rounded-md bg-grey-100' />
-                {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-                <div className='mt-0.5 h-[18px] w-16 rounded-md bg-grey-100' />
+        <div key={i} className={styles.carouselCard}>
+          <div className={styles.carouselBody}>
+            <div className={styles.carouselHeader}>
+              <div className={styles.carouselProfile}>
+                <div className={styles.carouselNickname} />
+                <div className={styles.carouselDate} />
               </div>
-              <div className='h-7 w-10 rounded-md bg-grey-100' />
+              <div className={styles.carouselRating} />
             </div>
-            <div className='flex flex-col gap-2'>
-              {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-              <div className='h-[19px] w-24 rounded-md bg-grey-100' />
-              <div className='flex flex-col gap-1'>
-                {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-                <div className='h-[21px] w-full rounded-md bg-grey-100' />
-                {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-                <div className='h-[21px] w-3/4 rounded-md bg-grey-100' />
+            <div className={styles.carouselContent}>
+              <div className={styles.carouselTitle} />
+              <div className={styles.carouselLines}>
+                <div className={styles.carouselLineFull} />
+                <div className={styles.carouselLineShort} />
               </div>
             </div>
-            <div className='flex gap-1.5'>
-              {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-              <div className='h-[26px] w-14 rounded-full bg-grey-100' />
-              {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-              <div className='h-[26px] w-14 rounded-full bg-grey-100' />
-              {/* eslint-disable-next-line tailwindcss/no-arbitrary-value */}
-              <div className='h-[26px] w-14 rounded-full bg-grey-100' />
+            <div className={styles.chipRow}>
+              <div className={styles.chip} />
+              <div className={styles.chip} />
+              <div className={styles.chip} />
             </div>
           </div>
         </div>

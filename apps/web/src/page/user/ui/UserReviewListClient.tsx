@@ -10,7 +10,10 @@ import {
   userReviewsFetcher,
 } from '@/features/user/api/userSWR';
 
-import { getRecentMenus, type RecentMenu } from '@/entities/campus/model/recentMenus';
+import {
+  getRecentMenus,
+  type RecentMenu,
+} from '@/entities/campus/model/recentMenus';
 
 import { FOOD_COURT_ID } from '@/shared/api';
 import { RESTAURANT_ID_BY_NAME } from '@/shared/constants/campus/restaurant';
@@ -19,6 +22,7 @@ import { memberKeys } from '@/shared/lib/queryKey';
 import RecentMenuSheet from './RecentMenuSheet';
 import { UserReviewPageSkeleton } from './UserPageSkeleton';
 import UserReviewCard from './UserReviewCard';
+import * as styles from './UserReviewList.css';
 import UserReviewTabs from './UserReviewTabs';
 
 const CAMPUS_HREF = `/campus/${FOOD_COURT_ID.KYONGSUL}/${RESTAURANT_ID_BY_NAME.MANKWON}`;
@@ -51,36 +55,34 @@ export default function UserReviewListClient() {
   };
 
   return (
-    <div className='flex flex-1 flex-col gap-4'>
-      <div className='md:px-gutter relative bg-white px-4'>
-        <div className='relative z-1'>
+    <div className={styles.container}>
+      <div className={styles.tabsWrapper}>
+        <div className={styles.tabs}>
           <UserReviewTabs
             activeTab='my'
             myCount={myCount}
             likedCount={likedCount}
           />
         </div>
-        <div className='absolute right-0 bottom-0 left-0 z-0 h-0.5 w-screen bg-gray-200' />
+        <div className={styles.tabsBorder} />
       </div>
 
       {reviewsLoading ? (
         <UserReviewPageSkeleton />
       ) : reviewsData?.content.length === 0 ? (
-        <div className='flex flex-1 flex-col items-center justify-center gap-3'>
-          <p className='text-grey-900 text-sm font-semibold'>
-            내가 쓴 리뷰가 없어요.
-          </p>
+        <div className={styles.empty}>
+          <p className={styles.emptyText}>내가 쓴 리뷰가 없어요.</p>
           <button
             type='button'
             onClick={handleWriteReview}
-            className='bg-kakao-label flex items-center gap-1 rounded-full py-3 pr-2 pl-3 text-sm font-semibold text-white shadow-md'
+            className={styles.emptyAction}
           >
             리뷰 작성하기
             <ChevronRight size={14} />
           </button>
         </div>
       ) : (
-        <div className='md:px-gutter flex flex-col gap-2 px-4'>
+        <div className={styles.list}>
           {reviewsData?.content.map(review => (
             <UserReviewCard
               key={`${review.reviewId}-${review.foodId}`}

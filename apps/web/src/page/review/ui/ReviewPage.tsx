@@ -20,6 +20,7 @@ import { AuthService } from '@/shared/lib/auth';
 import { AsyncBoundary, SectionErrorFallback } from '@/shared/ui';
 
 import RecordRecentMenu from './RecordRecentMenu';
+import * as styles from './ReviewPage.css';
 import {
   CampusMenuSetSkeleton,
   ReviewCountSectionSkeleton,
@@ -59,7 +60,7 @@ export default async function ReviewPage({
   const reviewListHref = `/review/${foodCourtId}/${foodId}/detail`;
 
   return (
-    <div className='flex flex-col pb-10'>
+    <div className={styles.container}>
       <MenuFavButton
         type={foodCourt}
         foodId={foodId}
@@ -72,80 +73,74 @@ export default async function ReviewPage({
         name={menuDetail.name}
         subRestaurant={menuDetail.subRestaurant}
       />
-      <div className='flex flex-col'>
-          <CampusMenuImage
-            foodCourt={foodCourt}
-            menuId={foodId}
-            // eslint-disable-next-line tailwindcss/no-arbitrary-value
-            className='h-[380px] w-full rounded-none'
-            sizes='100vw'
-          />
+      <div className={styles.column}>
+        <CampusMenuImage
+          foodCourt={foodCourt}
+          menuId={foodId}
+          className={styles.heroImage}
+          sizes='100vw'
+        />
 
-          <div className='md:px-gutter flex flex-col gap-2 px-4 pt-5'>
-            <div className='flex items-center justify-between'>
-              <h1 className='text-grey-900 text-lg font-semibold'>
-                {menuDetail.name}
-              </h1>
-              {menuDetail.averageRating != null && (
-                // eslint-disable-next-line tailwindcss/no-arbitrary-value
-                <div className='flex items-center gap-[1px]'>
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star
-                      key={index}
-                      size={18}
-                      className={
-                        index < Math.round(menuDetail.averageRating!)
-                          ? 'fill-grey-900 text-grey-900'
-                          : 'fill-grey-300 text-grey-300'
-                      }
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-            <div className='flex items-center justify-between'>
-              <div className='text-grey-600 flex items-center gap-0.5 text-sm'>
-                <span>{FOOD_COURT_NAME[foodCourt]}</span>
-                <ChevronRight size={14} />
-                <span>{CAMPUS_RESTAURANT[menuDetail.subRestaurant]}</span>
+        <div className={styles.info}>
+          <div className={styles.row}>
+            <h1 className={styles.menuName}>{menuDetail.name}</h1>
+            {menuDetail.averageRating != null && (
+              <div className={styles.stars}>
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star
+                    key={index}
+                    size={18}
+                    className={
+                      index < Math.round(menuDetail.averageRating!)
+                        ? styles.starFilled
+                        : styles.starEmpty
+                    }
+                  />
+                ))}
               </div>
-              {menuDetail.averageRating != null && (
-                <span className='text-grey-900 text-sm font-semibold'>
-                  {menuDetail.averageRating.toFixed(1)}점
-                </span>
-              )}
-            </div>
-            <p className='text-grey-900 text-2xl font-semibold'>
-              {menuDetail.price.toLocaleString()}원
-            </p>
+            )}
           </div>
-
-          <div className='border-grey-100 mt-5 border-t-6' />
-
-          <AsyncBoundary
-            pendingFallback={<ReviewCountSectionSkeleton />}
-            rejectedFallback={SectionErrorFallback}
-          >
-            <ReviewCountSection
-              type={foodCourt}
-              foodId={foodId}
-              reviewListHref={reviewListHref}
-              averageRating={menuDetail.averageRating}
-            />
-          </AsyncBoundary>
-
-          <AsyncBoundary
-            pendingFallback={<ReviewPreviewCarouselSkeleton />}
-            rejectedFallback={SectionErrorFallback}
-          >
-            <ReviewPreviewSection
-              type={foodCourt}
-              foodId={foodId}
-              menuName={menuDetail.name}
-              href={reviewListHref}
-            />
-          </AsyncBoundary>
+          <div className={styles.row}>
+            <div className={styles.breadcrumb}>
+              <span>{FOOD_COURT_NAME[foodCourt]}</span>
+              <ChevronRight size={14} />
+              <span>{CAMPUS_RESTAURANT[menuDetail.subRestaurant]}</span>
+            </div>
+            {menuDetail.averageRating != null && (
+              <span className={styles.ratingText}>
+                {menuDetail.averageRating.toFixed(1)}점
+              </span>
+            )}
+          </div>
+          <p className={styles.price}>{menuDetail.price.toLocaleString()}원</p>
         </div>
+
+        <div className={styles.divider} />
+
+        <AsyncBoundary
+          pendingFallback={<ReviewCountSectionSkeleton />}
+          rejectedFallback={SectionErrorFallback}
+        >
+          <ReviewCountSection
+            type={foodCourt}
+            foodId={foodId}
+            reviewListHref={reviewListHref}
+            averageRating={menuDetail.averageRating}
+          />
+        </AsyncBoundary>
+
+        <AsyncBoundary
+          pendingFallback={<ReviewPreviewCarouselSkeleton />}
+          rejectedFallback={SectionErrorFallback}
+        >
+          <ReviewPreviewSection
+            type={foodCourt}
+            foodId={foodId}
+            menuName={menuDetail.name}
+            href={reviewListHref}
+          />
+        </AsyncBoundary>
+      </div>
 
       <Suspense fallback={<CampusMenuSetSkeleton />}>
         {foodCourt === FOOD_COURT.KYONGSUL && (
@@ -177,22 +172,19 @@ async function ReviewCountSection({
   const reviewCount = await fetchReviewCount(type, foodId);
 
   return (
-    <Link
-      href={reviewListHref}
-      className='md:px-gutter mt-2 flex items-center justify-between px-4 py-2'
-    >
-      <div className='flex items-center gap-2'>
-        <Star size={24} className='fill-primary-500 text-primary-500' />
+    <Link href={reviewListHref} className={styles.countLink}>
+      <div className={styles.countGroup}>
+        <Star size={24} className={styles.countStar} />
         {averageRating != null && (
-          <span className='text-grey-900 text-xl font-semibold'>
+          <span className={styles.averageRating}>
             {averageRating.toFixed(1)}
           </span>
         )}
-        <span className='text-grey-900 text-xl'>
-          후기 <b className='font-medium'>{reviewCount}</b>
+        <span className={styles.countText}>
+          후기 <b className={styles.countNumber}>{reviewCount}</b>
         </span>
       </div>
-      <ChevronRight size={22} className='text-grey-400' />
+      <ChevronRight size={22} className={styles.chevron} />
     </Link>
   );
 }

@@ -16,6 +16,7 @@ import { getFoodCourtById } from '@/shared/api';
 import { AuthService } from '@/shared/lib/auth';
 import { AsyncBoundary, SectionErrorFallback } from '@/shared/ui';
 
+import * as styles from './ReviewDetailPage.css';
 import {
   ReviewDetailCountSectionSkeleton,
   ReviewItemListSkeleton,
@@ -59,7 +60,7 @@ export default async function ReviewDetailPage({
   const currentPath = `/review/${foodCourtId}/${foodId}/detail`;
 
   return (
-    <div className='flex flex-col pb-28'>
+    <div className={styles.container}>
       <AsyncBoundary
         pendingFallback={<ReviewRatingSkeleton />}
         rejectedFallback={SectionErrorFallback}
@@ -124,25 +125,20 @@ async function ReviewCountSection({
 
   return (
     <>
-      <div className='md:px-gutter border-t-6 border-grey-100 px-4 py-4'>
-        <h1 className='text-lg font-semibold text-grey-900'>
-          전체 리뷰 {reviewCount}
-        </h1>
+      <div className={styles.countHeader}>
+        <h1 className={styles.countTitle}>전체 리뷰 {reviewCount}</h1>
       </div>
 
-      <div className='md:px-gutter flex items-center justify-between px-4 py-2'>
+      <div className={styles.filterRow}>
         <PhotoReviewFilterCheckbox
           checked={hasImage}
           count={imageCount}
           currentPath={currentPath}
           sort={sort}
         />
-        <Link
-          href={sortHref}
-          className='flex items-center gap-1 py-1 text-body-sm font-medium text-grey-500'
-        >
+        <Link href={sortHref} className={styles.sortLink}>
           {SORT_LABEL[sort ?? 'recent']}
-          <ChevronDown size={14} className='text-grey-500' />
+          <ChevronDown size={14} className={styles.sortIcon} />
         </Link>
       </div>
     </>

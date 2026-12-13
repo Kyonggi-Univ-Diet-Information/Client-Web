@@ -8,6 +8,8 @@ import { fetchCampusMenuDetail } from '@/features/campus/api/fetchCampusMenuDeta
 
 import { getFoodCourtById } from '@/shared/api';
 
+import * as styles from './ReviewWritePage.css';
+
 export interface ReviewWritePageProps {
   params: Promise<{ foodCourtId: string; foodId: string }>;
   searchParams: Promise<{ referrer?: string }>;
@@ -27,7 +29,7 @@ export default async function ReviewWritePage({
   const menuDetail = await fetchCampusMenuDetail(foodCourt, foodId);
 
   return (
-    <div className='mx-auto flex h-dvh w-full max-w-md flex-col overflow-hidden bg-white'>
+    <div className={styles.container}>
       <ReviewWriteHeader />
       <ReviewWriteForm
         foodCourt={foodCourt}
@@ -38,8 +40,7 @@ export default async function ReviewWritePage({
           <CampusMenuImage
             foodCourt={foodCourt}
             menuId={foodId}
-            // eslint-disable-next-line tailwindcss/no-arbitrary-value
-            className='h-[94px] w-[90px] shrink-0 rounded-none'
+            className={styles.menuImage}
             sizes='90px'
           />
         }
