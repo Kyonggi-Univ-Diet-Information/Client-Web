@@ -17,7 +17,6 @@ export const fetchUserReview = async (
       page,
     },
     authorize: true,
-    cache: 'force-cache',
     next: {
       tags: [memberKeys.reviews.tag(page)],
       revalidate: 60 * 5,
