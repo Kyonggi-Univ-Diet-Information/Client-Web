@@ -1,4 +1,4 @@
-import type { FetchReviewCountResponse } from '@/entities/review/api/api.model';
+import type { FetchReviewCountResponse } from '@/entities/review/api/api.dto';
 
 import { ENDPOINT, type FoodCourt, Http } from '@/shared/api';
 import { reviewKeys } from '@/shared/lib';

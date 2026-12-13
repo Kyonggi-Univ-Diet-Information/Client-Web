@@ -1,4 +1,4 @@
-import type { FetchCampusMenuNameResponse } from '@/entities/campus/api/api.model';
+import type { FetchCampusMenuNameResponse } from '@/entities/campus/api/api.dto';
 
 import { ENDPOINT, type FoodCourt, Http } from '@/shared/api';
 import { menuKeys } from '@/shared/lib';

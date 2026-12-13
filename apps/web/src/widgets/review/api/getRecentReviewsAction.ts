@@ -1,7 +1,7 @@
 'use server';
 
 import { fetchCampusMenuName } from '@/entities/campus/api/fetchCampusMenuName';
-import type { RecentReviewPageResponse } from '@/entities/review/api/api.model';
+import type { RecentReviewPageResponse } from '@/entities/review/api/api.dto';
 import { fetchRecentReview } from '@/entities/review/api/fetchRecentReview';
 
 export async function getRecentReviewsAction(

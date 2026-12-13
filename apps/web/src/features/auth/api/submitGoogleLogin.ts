@@ -1,6 +1,6 @@
 import { ENDPOINT, Http } from '@/shared/api';
 
-import { LoginResponse } from './api.model';
+import { LoginResponse } from './api.dto';
 
 export async function submitGoogleLogin(code: string) {
   try {

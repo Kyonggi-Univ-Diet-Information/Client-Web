@@ -1,4 +1,4 @@
-import type { FetchCampusMenuHasSetResponse } from '@/entities/campus/api/api.model';
+import type { FetchCampusMenuHasSetResponse } from '@/entities/campus/api/api.dto';
 import type { CampusSetMenu } from '@/entities/campus/api/api.type';
 
 import { type CampusFoodCourt, ENDPOINT, Http } from '@/shared/api';

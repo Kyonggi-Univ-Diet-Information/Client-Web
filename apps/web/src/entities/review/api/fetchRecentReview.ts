@@ -1,4 +1,4 @@
-import type { FetchRecentReviewResponse } from '@/entities/review/api/api.model';
+import type { FetchRecentReviewResponse } from '@/entities/review/api/api.dto';
 import type { RecentReview } from '@/entities/review/api/api.type';
 
 import { ENDPOINT, Http } from '@/shared/api';

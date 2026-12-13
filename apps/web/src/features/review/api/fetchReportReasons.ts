@@ -1,6 +1,6 @@
 'use server';
 
-import type { FetchReportReasonsResponse } from '@/entities/review/api/api.model';
+import type { FetchReportReasonsResponse } from '@/entities/review/api/api.dto';
 import type { ReportReason } from '@/entities/review/api/api.type';
 
 import { ENDPOINT, Http } from '@/shared/api';

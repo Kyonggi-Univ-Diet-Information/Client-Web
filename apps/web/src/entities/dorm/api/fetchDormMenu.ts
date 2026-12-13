@@ -1,4 +1,4 @@
-import type { FetchDormMenuResponse } from '@/entities/dorm/api/api.model';
+import type { FetchDormMenuResponse } from '@/entities/dorm/api/api.dto';
 import type {
   DormDay,
   DormTime,

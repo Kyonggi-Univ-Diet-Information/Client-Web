@@ -3,7 +3,7 @@
 import { Section, Tab } from '@kiryong/design-system';
 import { useState } from 'react';
 
-import type { FetchDormMenuResponse } from '@/entities/dorm/api/api.model';
+import type { FetchDormMenuResponse } from '@/entities/dorm/api/api.dto';
 import { DORM_DAY_KEY, type DormDay } from '@/entities/dorm/model/dormDay';
 import type { DormTime } from '@/entities/dorm/model/dormTime';
 

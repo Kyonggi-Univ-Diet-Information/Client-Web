@@ -7,7 +7,7 @@ import useSWRInfinite from 'swr/infinite';
 
 import { useAuth } from '@/features/auth/model/useIsAuthenticated';
 
-import type { RecentReviewPageResponse } from '@/entities/review/api/api.model';
+import type { RecentReviewPageResponse } from '@/entities/review/api/api.dto';
 import type { RecentReview } from '@/entities/review/api/api.type';
 import { getReviewKeywordLabels } from '@/entities/review/model/reviewKeywords';
 

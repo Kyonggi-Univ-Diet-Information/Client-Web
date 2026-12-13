@@ -1,6 +1,6 @@
 import { cache } from 'react';
 
-import type { FetchCampusMenuByRestaurantResponse } from '@/entities/campus/api/api.model';
+import type { FetchCampusMenuByRestaurantResponse } from '@/entities/campus/api/api.dto';
 
 import { ENDPOINT, FOOD_COURT, Http } from '@/shared/api';
 import type { SubRestaurant } from '@/shared/constants';
