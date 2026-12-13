@@ -9,6 +9,7 @@ import {
 describe('parseReviewReferrer', () => {
   it('알려진 referrer는 그대로 반환한다', () => {
     expect(parseReviewReferrer('home_recent')).toBe('home_recent');
+    expect(parseReviewReferrer('user_recent')).toBe('user_recent');
     expect(parseReviewReferrer('menu_detail_review_list')).toBe(
       'menu_detail_review_list',
     );

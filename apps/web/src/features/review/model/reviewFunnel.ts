@@ -12,6 +12,7 @@ const REVIEW_REFERRERS: readonly GA4ReviewReferrer[] = [
   'menu_detail',
   'menu_detail_review_list',
   'home_recent',
+  'user_recent',
 ];
 
 export const parseReviewReferrer = (
