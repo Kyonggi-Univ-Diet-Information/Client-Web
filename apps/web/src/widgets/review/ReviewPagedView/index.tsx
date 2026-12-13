@@ -1,5 +1,5 @@
 import type { ReviewSort } from '@/entities/review/api/api.type';
-import type { PagedReviewResponse } from '@/entities/review/api/reviewSWR';
+import type { PagedReviewResponse } from '@/entities/review/api/reviewFetcher';
 
 import { type FoodCourt } from '@/shared/api';
 

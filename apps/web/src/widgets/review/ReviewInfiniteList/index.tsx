@@ -7,7 +7,7 @@ import type { ReviewSort } from '@/entities/review/api/api.type';
 import {
   PagedReviewResponse,
   reviewsFetcher,
-} from '@/entities/review/api/reviewSWR';
+} from '@/entities/review/api/reviewFetcher';
 
 import { type FoodCourt } from '@/shared/api';
 import { reviewKeys } from '@/shared/lib';

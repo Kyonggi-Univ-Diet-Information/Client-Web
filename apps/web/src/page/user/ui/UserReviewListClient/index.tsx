@@ -12,7 +12,7 @@ import {
 import {
   userFavReviewsFetcher,
   userReviewsFetcher,
-} from '@/entities/review/api/userReviewSWR';
+} from '@/entities/review/api/userReviewFetcher';
 
 import { FOOD_COURT_ID } from '@/shared/api';
 import { RESTAURANT_ID_BY_NAME } from '@/shared/constants';

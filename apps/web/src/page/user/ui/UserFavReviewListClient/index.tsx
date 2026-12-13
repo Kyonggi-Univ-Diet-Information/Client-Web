@@ -9,7 +9,7 @@ import { useAuth } from '@/features/auth/model/useIsAuthenticated';
 import {
   userFavReviewsFetcher,
   userReviewsFetcher,
-} from '@/entities/review/api/userReviewSWR';
+} from '@/entities/review/api/userReviewFetcher';
 
 import { FOOD_COURT } from '@/shared/api';
 import { memberKeys, usePreventTopOverscroll } from '@/shared/lib';
