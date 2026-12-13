@@ -43,6 +43,8 @@ export const tone = styleVariants({
   inactive: { color: vars.color.grey400 },
 });
 
+export const navIcon = style({ width: '1.5rem', height: '1.5rem' });
+
 export const label = style({
   fontSize: '0.75rem',
   lineHeight: '1rem',

@@ -5,12 +5,12 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 
-import { cn } from '@/shared/lib';
-import { useAppBarStore } from '@/shared/lib/appBarStore';
+import HeaderSearchOverlay from '@/features/search/ui/HeaderSearchOverlay';
 
-import * as styles from './Header.css';
-import HeaderSearchOverlay from './HeaderSearchOverlay';
-import { isNavItemActive, NAV_ITEMS } from './navItems';
+import { cn, useAppBarStore } from '@/shared/lib';
+
+import * as styles from './index.css';
+import { isNavItemActive, NAV_ITEMS } from '../BottomNavBar';
 
 function MobileHeader({
   isDepth,

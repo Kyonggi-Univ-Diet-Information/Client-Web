@@ -5,12 +5,12 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import * as styles from './HeaderSearchOverlay.css';
+import * as styles from './index.css';
 import {
   addRecentSearch,
   getRecentSearches,
   removeRecentSearch,
-} from './recentSearches';
+} from '../../model/recentSearches';
 
 export default function HeaderSearchOverlay({
   onClose,

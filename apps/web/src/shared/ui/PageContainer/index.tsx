@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@/shared/lib';
 
-import { pageContainer } from './PageContainer.css';
+import { pageContainer } from './index.css';
 
 export default function PageContainer({
   children,
