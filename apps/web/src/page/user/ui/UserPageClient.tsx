@@ -107,7 +107,7 @@ export default function UserPageClient({
             key={stat.href}
             href={stat.href}
             // eslint-disable-next-line tailwindcss/no-arbitrary-value
-            className='flex w-[110px] flex-col gap-0.5'
+            className='flex flex-1 flex-col gap-0.5 lg:w-[110px] lg:flex-none'
           >
             <span className='text-grey-900 text-sm font-semibold'>
               {stat.label}
