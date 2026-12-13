@@ -123,6 +123,12 @@ jest.mock('motion/react', () => {
           </div>
         );
       }),
+      span: function MotionSpan({
+        className,
+        style,
+      }: React.HTMLAttributes<HTMLSpanElement>) {
+        return <span className={className} style={style} />;
+      },
     },
     AnimatePresence: ({ children }: { children: React.ReactNode }) => (
       <>{children}</>
