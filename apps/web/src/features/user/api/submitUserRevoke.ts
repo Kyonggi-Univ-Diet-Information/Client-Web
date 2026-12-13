@@ -1,9 +1,6 @@
+import type { UserProvider } from '@/entities/user/api/fetchUserProvider';
 
-import { ENDPOINT } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
-
-import { UserProvider } from './fetchUserProvider';
-
+import { ENDPOINT, Http } from '@/shared/api';
 
 interface RevokeResult {
   success: boolean;

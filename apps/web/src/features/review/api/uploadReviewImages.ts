@@ -1,5 +1,4 @@
-import { ENDPOINT } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
+import { ENDPOINT, Http } from '@/shared/api';
 
 type PresignedUrl = { key: string; uploadUrl: string };
 

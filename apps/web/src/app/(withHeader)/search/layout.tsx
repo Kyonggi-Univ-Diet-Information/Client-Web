@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { PageContainer } from '@/widgets/layout';
+import { PageContainer } from '@/shared/ui';
 
 import { searchContainer } from './layout.css';
 

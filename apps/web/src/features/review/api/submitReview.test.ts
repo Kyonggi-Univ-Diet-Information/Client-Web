@@ -1,17 +1,11 @@
-
-
-
 import { revalidateReviewCache } from '@/features/review/model/revalidateReviewCache';
 
-import { ENDPOINT, FOOD_COURT } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
+import { ENDPOINT, FOOD_COURT, Http } from '@/shared/api';
 
 import { submitReview } from './submitReview';
 
-
-
 // 모듈 모킹
-jest.mock('@/shared/api/api-handlers');
+jest.mock('@/shared/api/apiHandlers');
 jest.mock('@/features/review/model/revalidateReviewCache');
 
 describe('submitReview', () => {

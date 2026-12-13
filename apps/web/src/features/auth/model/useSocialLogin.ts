@@ -8,6 +8,12 @@ interface SocialLoginParams {
   provider: 'kakao' | 'apple' | 'google';
 }
 
+export const getKakaoAuthorizeUrl = () =>
+  `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${process.env.NEXT_PUBLIC_KAKAO_REST_API_KEY}&redirect_uri=${process.env.NEXT_PUBLIC_REDIRECT_URL}&state=${setLoginState('kakao')}`;
+
+export const getGoogleAuthorizeUrl = () =>
+  `https://accounts.google.com/o/oauth2/v2/auth?client_id=${process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}&redirect_uri=${process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URL}&response_type=code&scope=openid%20email%20profile&access_type=offline&prompt=consent&state=${setLoginState('google')}`;
+
 export const useSocialLogin = (params: SocialLoginParams) => {
   const { provider } = params;
 
@@ -32,13 +38,11 @@ export const useSocialLogin = (params: SocialLoginParams) => {
   });
 
   const handleKakaoLoginAndroid = () => {
-    window.location.href = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${process.env.NEXT_PUBLIC_KAKAO_REST_API_KEY}&redirect_uri=${process.env.NEXT_PUBLIC_REDIRECT_URL}&state=${setLoginState('kakao')}`;
+    window.location.href = getKakaoAuthorizeUrl();
   };
 
   const handleGoogleLogin = async () => {
-    const href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}&redirect_uri=${process.env.NEXT_PUBLIC_GOOGLE_REDIRECT_URL}&response_type=code&scope=openid%20email%20profile&access_type=offline&prompt=consent&state=${setLoginState('google')}`;
-
-    window.location.href = href;
+    window.location.href = getGoogleAuthorizeUrl();
   };
 
   const login = async () => {

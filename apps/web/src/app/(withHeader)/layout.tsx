@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { BottomNavBar, Header } from '@/widgets/layout';
+import BottomNavBar from '@/widgets/layout/BottomNavBar';
+import Header from '@/widgets/layout/Header';
 
 import { main } from './layout.css';
 

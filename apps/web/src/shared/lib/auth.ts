@@ -1,10 +1,10 @@
-import { cookies } from 'next/headers';
-
-import { COOKIE_KEYS, ENDPOINT } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
+import { ENDPOINT } from '@/shared/api/apiEndpoints';
+import { Http } from '@/shared/api/apiHandlers';
+import { COOKIE_KEYS } from '@/shared/api/apiKeys';
 
 export class AuthService {
   private static async getAccessToken(): Promise<string | null> {
+    const { cookies } = await import('next/headers');
     const cookieStore = await cookies();
     return cookieStore.get(COOKIE_KEYS.ACCESS_TOKEN)?.value || null;
   }

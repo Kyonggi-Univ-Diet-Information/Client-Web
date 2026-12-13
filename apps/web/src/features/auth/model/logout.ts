@@ -1,4 +1,4 @@
-import { getNativeBridge } from '@/shared/lib/nativeBridge';
+import { getNativeBridge } from '@/shared/lib';
 
 export async function logout(): Promise<{ success: boolean; error?: string }> {
   try {

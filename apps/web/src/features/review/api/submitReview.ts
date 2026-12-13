@@ -1,6 +1,5 @@
 'use server';
 
-
 import { revalidateReviewCache } from '@/features/review/model/revalidateReviewCache';
 
 import type {
@@ -13,10 +12,8 @@ import {
   REVIEW_KEYWORD_LEVELS,
 } from '@/entities/review/model/reviewKeywords';
 
-import { ENDPOINT, FoodCourt } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
-import { runServerAction, type ServerActionResult } from '@/shared/lib/serverAction';
-
+import { ENDPOINT, FoodCourt, Http } from '@/shared/api';
+import { runServerAction, type ServerActionResult } from '@/shared/lib';
 
 export const submitReview = async (
   _prevState: ServerActionResult | null,

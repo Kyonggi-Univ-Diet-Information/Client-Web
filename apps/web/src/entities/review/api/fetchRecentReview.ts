@@ -1,0 +1,18 @@
+import type { FetchRecentReviewResponse } from '@/entities/review/api/api.dto';
+import type { RecentReview } from '@/entities/review/api/api.type';
+
+import { ENDPOINT, Http } from '@/shared/api';
+import { reviewKeys } from '@/shared/lib';
+
+export const fetchRecentReview = async (
+  pageNo: number = 0,
+): Promise<FetchRecentReviewResponse> => {
+  const data = await Http.getDirect<{ result: RecentReview[] }>({
+    request: ENDPOINT.REVIEW_R.RECENT,
+    params: { pageNo },
+    cache: 'force-cache',
+    next: { tags: [reviewKeys.recent.tag()], revalidate: 60 },
+  });
+
+  return data.result;
+};

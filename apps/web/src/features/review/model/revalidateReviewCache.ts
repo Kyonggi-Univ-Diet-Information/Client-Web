@@ -1,8 +1,7 @@
 import { revalidateTag, revalidatePath } from 'next/cache';
 
 import { ENDPOINT, type FoodCourt } from '@/shared/api';
-import { memberKeys, menuKeys, reviewKeys } from '@/shared/lib/queryKey';
-
+import { memberKeys, menuKeys, reviewKeys } from '@/shared/lib';
 
 interface RevalidateReviewOptions {
   type: FoodCourt;

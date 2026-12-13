@@ -6,9 +6,7 @@ import { submitAppleLogin } from '@/features/auth/api/submitAppleLogin';
 import { submitGoogleLogin } from '@/features/auth/api/submitGoogleLogin';
 import { submitKakaoLogin } from '@/features/auth/api/submitKakaoLogin';
 
-import { getLoginState, isAndroid } from '@/shared/lib';
-import { isNativeApp } from '@/shared/lib/nativeBridge';
-import { authKeys } from '@/shared/lib/queryKey';
+import { getLoginState, isAndroid, isNativeApp, authKeys } from '@/shared/lib';
 
 import { setAuthCookies } from './setAuthCookies';
 

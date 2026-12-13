@@ -1,0 +1,104 @@
+import { AnimatedCard, Section } from '@kiryong/design-system';
+
+import DormSection from '@/widgets/dorm/DormSection';
+
+import { fetchDormMenu } from '@/entities/dorm/api/fetchDormMenu';
+
+import { FOOD_COURT_ID } from '@/shared/api';
+import { RESTAURANT_ID_BY_NAME } from '@/shared/constants';
+import { PageContainer, GoogleAdSlot } from '@/shared/ui';
+
+import CampusFoodCourtGrid from '../CampusFoodCourtGrid';
+import CampusFoodCourtSwitcher from '../CampusFoodCourtSwitcher';
+import * as styles from './index.css';
+import ReviewCallout from '../ReviewCallout';
+
+export default async function HomePage() {
+  const dormMenu = await fetchDormMenu().catch(() => null);
+  const CampusFoodCourts = [
+    {
+      href: `/campus/${FOOD_COURT_ID.KYONGSUL}/${RESTAURANT_ID_BY_NAME.MANKWON}`,
+      title: '경슐랭',
+      location: '제1복지관 지하 1층',
+      operatingHours: '10:30-19:00',
+      orderDeadline: '18:30',
+    },
+    {
+      href: `/campus/${FOOD_COURT_ID.E_SQUARE}`,
+      title: '이스퀘어',
+      location: '4강의동 옆',
+      operatingHours: '07:30-20:30',
+      orderDeadline: '19:30',
+    },
+    {
+      href: `/campus/${FOOD_COURT_ID.SALLY_BOX}`,
+      title: '샐리박스',
+      location: '교수연구동(학생회관 앞) 5층',
+      operatingHours: '08:30-19:30',
+      orderDeadline: '19:00',
+    },
+  ];
+
+  return (
+    <PageContainer className={styles.pageContainer}>
+      <div className={styles.layout}>
+        <Section className={styles.campusSection}>
+          <div className={styles.mobileOnly}>
+            <CampusFoodCourtSwitcher campusFoodCourts={CampusFoodCourts} />
+          </div>
+          <div className={styles.desktopOnly}>
+            <h2 className={styles.campusTitle}>교내 식당</h2>
+            <CampusFoodCourtGrid campusFoodCourts={CampusFoodCourts} />
+          </div>
+        </Section>
+        <Section className={styles.reviewSection}>
+          <ReviewLinkButton />
+          <GoogleAdSlot slotId={process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT_ID} />
+        </Section>
+        <div className={styles.dormArea}>
+          <div className={styles.dormCard}>
+            <header className={styles.dormHeader}>
+              <h2 className={styles.sectionTitle}>이번주 기숙사 메뉴</h2>
+            </header>
+            <DormSection dormMenu={dormMenu} className={styles.dormSection} />
+          </div>
+        </div>
+      </div>
+    </PageContainer>
+  );
+}
+
+function ReviewLinkButton() {
+  const campusHref = `/campus/${FOOD_COURT_ID.KYONGSUL}/${RESTAURANT_ID_BY_NAME.MANKWON}`;
+
+  return (
+    <ReviewCallout campusHref={campusHref}>
+      <AnimatedCard index={0} animationType='spring'>
+        <div className={styles.calloutContent}>
+          <div className={styles.calloutIconBox}>
+            <ChatIcon className={styles.chatIcon} />
+          </div>
+          <div className={styles.calloutText}>
+            <span className={styles.calloutTitle}>식사 후기 남기기</span>
+            <span className={styles.calloutDescription}>
+              최근 본 메뉴에서 골라보세요
+            </span>
+          </div>
+        </div>
+      </AnimatedCard>
+    </ReviewCallout>
+  );
+}
+
+function ChatIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox='0 0 22 20' fill='none' className={className}>
+      <path
+        fillRule='evenodd'
+        clipRule='evenodd'
+        d='M9.75 0H11.9167C17.3014 0 21.6667 4.36522 21.6667 9.75C21.6667 15.1348 17.3014 19.5 11.9167 19.5H4.33333C1.9401 19.5 0 17.5599 0 15.1667V9.75C0 4.36522 4.36522 0 9.75 0ZM10.8333 10.8333C11.4316 10.8333 11.9167 10.3483 11.9167 9.75C11.9167 9.15169 11.4316 8.66667 10.8333 8.66667C10.235 8.66667 9.75 9.15169 9.75 9.75C9.75 10.3483 10.235 10.8333 10.8333 10.8333ZM16.25 9.75C16.25 10.3483 15.765 10.8333 15.1667 10.8333C14.5684 10.8333 14.0833 10.3483 14.0833 9.75C14.0833 9.15169 14.5684 8.66667 15.1667 8.66667C15.765 8.66667 16.25 9.15169 16.25 9.75ZM6.5 10.8333C7.09831 10.8333 7.58333 10.3483 7.58333 9.75C7.58333 9.15169 7.09831 8.66667 6.5 8.66667C5.90169 8.66667 5.41667 9.15169 5.41667 9.75C5.41667 10.3483 5.90169 10.8333 6.5 10.8333Z'
+        fill='currentColor'
+      />
+    </svg>
+  );
+}

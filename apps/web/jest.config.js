@@ -20,7 +20,7 @@ const customJestConfig = {
   },
 
   // 테스트 파일 패턴
-  testMatch: ['**/__tests__/**/*.[jt]s?(x)', '**/?(*.)+(spec|test).[jt]s?(x)'],
+  testMatch: ['**/?(*.)+(test).[jt]s?(x)'],
 
   // 커버리지 수집 대상
   collectCoverageFrom: [

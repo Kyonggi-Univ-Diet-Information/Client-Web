@@ -1,4 +1,9 @@
-import { ReviewPage, ReviewPageErrorFallback, ReviewPageSkeleton, ReviewPageProps } from '@/page/review';
+import {
+  ReviewPage,
+  ReviewPageErrorFallback,
+  ReviewPageSkeleton,
+  ReviewPageProps,
+} from '@/page/review';
 
 import { AsyncBoundary } from '@/shared/ui';
 

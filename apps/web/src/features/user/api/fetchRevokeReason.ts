@@ -1,5 +1,4 @@
-import { ENDPOINT } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
+import { ENDPOINT, Http } from '@/shared/api';
 
 interface RevokeReasonResponse {
   result: { type: string; description: string }[];

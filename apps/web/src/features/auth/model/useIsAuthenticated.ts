@@ -2,15 +2,14 @@
 
 import useSWR from 'swr';
 
-import { authKeys } from '@/shared/lib/queryKey';
+import { authKeys } from '@/shared/lib';
 
-import { fetchIsAuthenticated } from './fetchIsAuthenticated';
-
+import { getIsAuthenticatedAction } from '../api/getIsAuthenticatedAction';
 
 export function useAuth() {
   const { data, error, isLoading, mutate } = useSWR(
     authKeys.status(),
-    () => fetchIsAuthenticated(),
+    () => getIsAuthenticatedAction(),
     {
       revalidateOnFocus: false,
       revalidateOnReconnect: true,

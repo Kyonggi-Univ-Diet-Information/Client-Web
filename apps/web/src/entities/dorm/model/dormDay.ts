@@ -1,4 +1,4 @@
-import type { DormDay } from '@/shared/types/dorm';
+import type { DormDay } from '@/shared/types';
 
 export type { DormDay };
 
@@ -53,3 +53,10 @@ export const DORM_DAY_KEY: Record<number, DormDay> = {
 };
 
 export const DORM_DAY_NAME = Object.keys(DORM_DAY) as DormDay[];
+
+/**
+ * 특정 날짜가 주말인지 확인하는 함수
+ */
+export function isWeekend(day: DormDay) {
+  return day === 'SATURDAY' || day === 'SUNDAY';
+}

@@ -1,9 +1,6 @@
+import { ENDPOINT, Http } from '@/shared/api';
 
-import { ENDPOINT } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
-
-import { LoginResponse } from './api.model';
-
+import { LoginResponse } from './api.dto';
 
 export async function submitRefresh(refreshToken: string) {
   try {

@@ -1,8 +1,7 @@
 'use server';
 
-import { ENDPOINT, type FoodCourt } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
-import { runServerAction, type ServerActionResult } from '@/shared/lib/serverAction';
+import { ENDPOINT, type FoodCourt, Http } from '@/shared/api';
+import { runServerAction, type ServerActionResult } from '@/shared/lib';
 
 export const submitReviewReport = async (
   reviewId: number,

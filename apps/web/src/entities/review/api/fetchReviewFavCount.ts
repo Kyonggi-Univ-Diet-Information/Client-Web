@@ -1,0 +1,20 @@
+import type { FetchReviewFavCountResponse } from '@/entities/review/api/api.dto';
+
+import { ENDPOINT, type FoodCourt, Http } from '@/shared/api';
+import { reviewKeys } from '@/shared/lib';
+
+export const fetchReviewFavCount = async (
+  type: FoodCourt,
+  reviewId: number,
+): Promise<FetchReviewFavCountResponse> => {
+  const data = await Http.get<FetchReviewFavCountResponse>({
+    request: ENDPOINT.REVIEW_LIKE.LIKED_COUNT(type, reviewId),
+    cache: 'force-cache',
+    next: {
+      tags: [reviewKeys.favedCount.tag(type, reviewId)],
+      revalidate: 60 * 5,
+    },
+  });
+
+  return data;
+};

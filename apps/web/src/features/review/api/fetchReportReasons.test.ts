@@ -1,14 +1,11 @@
 import type { ReportReason } from '@/entities/review/api/api.type';
 
-import { ENDPOINT } from '@/shared/api';
-import { Http } from '@/shared/api/api-handlers';
+import { ENDPOINT, Http } from '@/shared/api';
 
 import { fetchReportReasons } from './fetchReportReasons';
 
-
-
 // 모듈 모킹
-jest.mock('@/shared/api/api-handlers');
+jest.mock('@/shared/api/apiHandlers');
 
 describe('fetchReportReasons', () => {
   beforeEach(() => {

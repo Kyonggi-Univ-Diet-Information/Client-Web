@@ -1,7 +1,6 @@
-import { CampusSortSheet } from '@/widgets/campus';
+import CampusSortSheet from '@/widgets/campus/CampusSortSheet';
 
 import type { CampusMenuSort } from '@/entities/campus/api/api.type';
-
 
 export default async function CampusSortModal({
   searchParams,
