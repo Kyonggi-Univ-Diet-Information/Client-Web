@@ -1,0 +1,112 @@
+/*
+ * 히어로 콜라주 — Figma 680×600 캔버스 기준 좌표를 그대로 쓰고,
+ * 컨테이너 폭에 맞춰 --u(1 디자인 px)로 비례 축소해요.
+ * 회전 요소는 Figma 바운딩 박스 중심에 놓고 translate(-50%, -50%)로 맞춰요.
+ */
+.hero-collage {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 680 / 600;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-collage__canvas {
+  --u: calc(100cqw / 680);
+  position: absolute;
+  inset: 0;
+}
+
+.hero-collage__abs {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+}
+
+.hero-collage__center {
+  position: absolute;
+  left: calc(var(--cx) * var(--u));
+  top: calc(var(--cy) * var(--u));
+  transform: translate(-50%, -50%) rotate(var(--r));
+}
+
+.hero-collage__circle {
+  width: calc(492 * var(--u));
+  height: calc(492 * var(--u));
+}
+
+.hero-collage__orbit-outer {
+  width: calc(650 * var(--u));
+  height: calc(296 * var(--u));
+}
+
+.hero-collage__orbit-inner {
+  width: calc(445 * var(--u));
+  height: calc(445 * var(--u));
+}
+
+.hero-collage__phone {
+  overflow: hidden;
+  box-sizing: border-box;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  border: 1px solid #ffffff87;
+  border-radius: calc(31 * var(--u));
+  background: var(--color-device);
+  box-shadow: 0 calc(19 * var(--u)) calc(28 * var(--u)) 0 #33140947;
+}
+
+.hero-collage__phone img {
+  position: absolute;
+  top: calc(6 * var(--u));
+  left: calc(6 * var(--u));
+  width: calc(100% - 12 * var(--u));
+  height: calc(100% - 12 * var(--u));
+  border-radius: calc(25 * var(--u));
+  object-fit: cover;
+}
+
+.hero-collage__bowl {
+  box-sizing: content-box;
+  padding: calc(14 * var(--u)) calc(12 * var(--u));
+  border: 3px solid #fff;
+  border-radius: calc(21 * var(--u));
+  background: var(--color-primary-500);
+  box-shadow: 0 calc(8 * var(--u)) calc(18 * var(--u)) 0 #3314092e;
+}
+
+.hero-collage__bowl img {
+  display: block;
+  width: calc(67 * var(--u));
+  height: calc(58.533 * var(--u));
+  object-fit: cover;
+}
+
+.hero-collage__chip {
+  padding: calc(9 * var(--u)) calc(15 * var(--u));
+  border-radius: 100px;
+  font-size: max(10px, calc(15 * var(--u)));
+  font-weight: 600;
+  line-height: 1.333;
+  white-space: nowrap;
+  color: #fff;
+  box-shadow: 0 calc(7 * var(--u)) calc(14 * var(--u)) 0 #33140924;
+}
+
+.hero-collage__chip--glass {
+  border: 1px solid #fffefe;
+  background: #ffffff1a;
+}
+
+.hero-collage__chip--dark {
+  background: var(--color-ink);
+}
+
+.hero-collage__sparkle {
+  font-size: calc(26 * var(--u));
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+}
