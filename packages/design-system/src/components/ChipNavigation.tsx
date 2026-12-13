@@ -1,7 +1,11 @@
 import Link from 'next/link';
 
 import { cn } from '../lib/cn';
-import { chipItem, chipNavigationContainer, chipNavigationSpacer } from './ChipNavigation.css';
+import {
+  chipItem,
+  chipNavigationContainer,
+  chipNavigationSpacer,
+} from './ChipNavigation.css';
 
 interface ChipNavigationTab {
   key: string;

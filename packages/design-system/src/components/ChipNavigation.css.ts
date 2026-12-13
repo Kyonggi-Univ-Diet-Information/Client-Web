@@ -1,19 +1,24 @@
 import { style } from '@vanilla-extract/css';
 import { recipe } from '@vanilla-extract/recipes';
 
+import { componentsLayer } from '../layers.css';
 import { vars } from '../theme.css';
 
 export const chipNavigationContainer = style({
-  display: 'flex',
-  width: '100%',
-  flexShrink: 0,
-  alignItems: 'center',
-  gap: '0.375rem',
-  overflowX: 'scroll',
-  borderBottom: `1px solid ${vars.color.grey100}`,
-  backgroundColor: '#fff',
-  paddingBottom: '0.75rem',
-  scrollbarWidth: 'none',
+  '@layer': {
+    [componentsLayer]: {
+      display: 'flex',
+      width: '100%',
+      flexShrink: 0,
+      alignItems: 'center',
+      gap: '0.375rem',
+      overflowX: 'scroll',
+      borderBottom: `1px solid ${vars.color.grey100}`,
+      backgroundColor: '#fff',
+      paddingBottom: '0.75rem',
+      scrollbarWidth: 'none',
+    },
+  },
 });
 
 export const chipNavigationSpacer = style({
