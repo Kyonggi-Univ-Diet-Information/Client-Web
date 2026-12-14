@@ -59,8 +59,12 @@ export default function ReviewInfiniteList({
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
-  const reviews = data ? data.flatMap(page => page.content) : [];
-  const isEmpty = data?.[0]?.content.length === 0;
+  const bestReviews = data?.[0]?.bestReviews ?? [];
+  const bestReviewIds = new Set(bestReviews.map(r => r.id));
+  const reviews = data
+    ? data.flatMap(page => page.content).filter(r => !bestReviewIds.has(r.id))
+    : [];
+  const isEmpty = bestReviews.length === 0 && (data?.[0]?.content.length === 0);
   const isLast = data ? data[data.length - 1].last : false;
   const isLoadingMore = isValidating && size > 1;
 
@@ -91,6 +95,17 @@ export default function ReviewInfiniteList({
   return (
     <div className={styles.column}>
       <div className={styles.column}>
+        {bestReviews.map(review => (
+          <ReviewItem
+            key={`best-${review.id}`}
+            type={type}
+            foodId={foodId}
+            {...review}
+            isBest
+            isAuthenticated={data?.[0]?.isAuthenticated ?? false}
+            location='review_list'
+          />
+        ))}
         {reviews.map(review => (
           <ReviewItem
             key={review.id}

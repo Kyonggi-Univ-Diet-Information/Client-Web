@@ -29,6 +29,8 @@ const SORT_LABEL: Record<ReviewSort, string> = {
   'rating-asc': '평점 낮은순',
 };
 
+const DEFAULT_SORT_LABEL = '정렬';
+
 export interface ReviewDetailPageProps {
   params: Promise<{ foodCourtId: string; foodId: string }>;
   searchParams: Promise<{ sort?: ReviewSort; hasImage?: string }>;
@@ -136,7 +138,7 @@ async function ReviewCountSection({
           sort={sort}
         />
         <Link href={sortHref} className={styles.sortLink}>
-          {SORT_LABEL[sort ?? 'recent']}
+          {sort ? SORT_LABEL[sort] : DEFAULT_SORT_LABEL}
           <ChevronDown size={14} className={styles.sortIcon} />
         </Link>
       </div>
