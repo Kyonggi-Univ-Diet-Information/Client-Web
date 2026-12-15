@@ -44,6 +44,7 @@ export default function ChipNavigation({
           {tab.label}
         </Link>
       ))}
+      <div className={chipNavigationSpacer} />
     </div>
   );
 }

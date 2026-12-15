@@ -25,6 +25,11 @@ export const chipNavigationSpacer = style({
   width: '1rem',
   height: '1rem',
   flexShrink: 0,
+  '@media': {
+    'screen and (min-width: 768px)': {
+      width: `calc(${vars.spacing.gutter} - 0.375rem)`,
+    },
+  },
 });
 
 export const chipItem = recipe({
