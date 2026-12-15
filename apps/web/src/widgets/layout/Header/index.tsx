@@ -1,6 +1,5 @@
 'use client';
 
-import { ChevronLeftIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
@@ -10,6 +9,7 @@ import HeaderSearchOverlay from '@/features/search/ui/HeaderSearchOverlay';
 import { cn, useAppBarStore } from '@/shared/lib';
 
 import * as styles from './index.css';
+import BackIcon from '../../../../public/icons/icon-back.svg';
 import SearchIcon from '../../../../public/icons/icon-search.svg';
 import { isNavItemActive, NAV_ITEMS } from '../BottomNavBar';
 
@@ -25,7 +25,7 @@ function MobileHeader({
   return (
     <button onClick={isDepth ? onBack : onHome} className={styles.mobileHeader}>
       {isDepth ? (
-        <ChevronLeftIcon />
+        <BackIcon />
       ) : (
         <span className={styles.logo}>기밥</span>
       )}

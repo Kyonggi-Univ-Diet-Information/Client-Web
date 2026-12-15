@@ -9,6 +9,7 @@ import { POLICY_URL } from '@/shared/api';
 import { ExternalLink } from '@/shared/ui';
 
 import * as styles from './page.css';
+import BackIcon from '../../../../../public/icons/icon-back.svg';
 
 function LoginContent() {
   return (
@@ -20,12 +21,7 @@ function LoginContent() {
           className={styles.backButton}
           aria-label='뒤로가기'
         >
-          <Image
-            src='/icons/icon-chevron-left.svg'
-            alt=''
-            width={28}
-            height={28}
-          />
+          <BackIcon />
         </button>
       </header>
 
