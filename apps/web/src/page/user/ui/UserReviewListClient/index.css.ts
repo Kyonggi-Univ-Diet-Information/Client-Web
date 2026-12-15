@@ -1,6 +1,6 @@
 import { style } from '@vanilla-extract/css';
 
-import { gutterX, shadow, vars, withSafeTop } from '@/shared/styles';
+import { gutterX, shadow, vars } from '@/shared/styles';
 
 export const container = style({
   display: 'flex',
@@ -13,7 +13,7 @@ export const tabsWrapper = style([
   gutterX,
   {
     position: 'sticky',
-    top: withSafeTop('4rem'),
+    top: 0,
     zIndex: 10,
     backgroundColor: '#fff',
   },
