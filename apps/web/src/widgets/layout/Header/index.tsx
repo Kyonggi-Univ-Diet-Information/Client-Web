@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronLeftIcon, Search } from 'lucide-react';
+import { ChevronLeftIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import React, { useState } from 'react';
@@ -10,6 +10,7 @@ import HeaderSearchOverlay from '@/features/search/ui/HeaderSearchOverlay';
 import { cn, useAppBarStore } from '@/shared/lib';
 
 import * as styles from './index.css';
+import SearchIcon from '../../../../public/icons/icon-search.svg';
 import { isNavItemActive, NAV_ITEMS } from '../BottomNavBar';
 
 function MobileHeader({
@@ -64,7 +65,7 @@ export default function Header() {
               onClick={() => setIsSearchOpen(true)}
               className={styles.searchButton}
             >
-              <Search size={20} className={styles.searchIcon} />
+              <SearchIcon className={styles.searchIcon} />
             </button>
           )}
 
