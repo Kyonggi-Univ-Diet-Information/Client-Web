@@ -36,7 +36,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vanilla-extract/vite-plugin": "^5.2.6",
-    "next": "15.5.9",
+    "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "storybook": "^8",
