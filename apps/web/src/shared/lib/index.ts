@@ -14,5 +14,4 @@ export * from './safeArea';
 export * from './serverAction';
 export * from './string';
 export * from './useImpression';
-export * from './usePreventTopOverscroll';
 export * from './useScrollRestoration';
