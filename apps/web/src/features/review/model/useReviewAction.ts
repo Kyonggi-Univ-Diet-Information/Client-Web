@@ -6,6 +6,7 @@ import { fetchReportReasons } from '@/features/review/api/fetchReportReasons';
 import { removeReview } from '@/features/review/api/removeReview';
 import { submitReviewBlock } from '@/features/review/api/submitReviewBlock';
 import { submitReviewReport } from '@/features/review/api/submitReviewReport';
+import { createReviewDeleteMatcher } from '@/features/review/model/reviewDeleteMatcher';
 
 import type { ReportReason } from '@/entities/review/api/api.type';
 
@@ -60,13 +61,7 @@ export function useReviewAction({
         review_id: String(reviewId),
         is_my_review: isMyReview,
       });
-      // 리뷰 목록 캐시 무효화 (해당 음식점의 모든 페이지)
-      mutate(
-        createMutateMatcher(
-          reviewKeys.byFood(type, foodId),
-          reviewKeys.paged(type, foodId),
-        ),
-      );
+      mutate(createReviewDeleteMatcher(type, foodId));
     } catch {
       snackbar.error('리뷰 삭제에 실패했습니다.');
     } finally {

@@ -5,9 +5,9 @@ import { useState, useTransition } from 'react';
 import { useSWRConfig } from 'swr';
 
 import { removeReview } from '@/features/review/api/removeReview';
+import { createReviewDeleteMatcher } from '@/features/review/model/reviewDeleteMatcher';
 
 import type { FoodCourt } from '@/shared/api';
-import { memberKeys } from '@/shared/lib';
 
 import * as styles from './index.css';
 
@@ -30,7 +30,7 @@ export default function DeleteReviewButton({
     startTransition(async () => {
       const result = await removeReview(reviewId, foodId, restaurantType);
       if (result.success) {
-        mutate(memberKeys.reviews(0));
+        mutate(createReviewDeleteMatcher(restaurantType, foodId));
       }
       setOpen(false);
     });

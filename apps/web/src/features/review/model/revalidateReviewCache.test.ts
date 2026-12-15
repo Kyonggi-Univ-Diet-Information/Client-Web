@@ -36,6 +36,9 @@ describe('revalidateReviewCache', () => {
     expect(revalidateTag).toHaveBeenCalledWith(
       reviewKeys.ratingCount.tag(mockType, mockFoodId),
     );
+    expect(revalidateTag).toHaveBeenCalledWith(
+      reviewKeys.imageCount.tag(mockType, mockFoodId),
+    );
     expect(revalidateTag).toHaveBeenCalledWith(memberKeys.reviews.tag(0));
     expect(revalidateTag).toHaveBeenCalledWith(menuKeys.top.tag());
     expect(revalidateTag).toHaveBeenCalledWith(reviewKeys.recent.tag());
@@ -74,21 +77,21 @@ describe('revalidateReviewCache', () => {
     );
   });
 
-  it('revalidateTag가 정확히 7번 호출된다 (specificPage 없을 때)', () => {
+  it('revalidateTag가 정확히 8번 호출된다 (specificPage 없을 때)', () => {
     revalidateReviewCache({ type: mockType, foodId: mockFoodId });
 
-    expect(revalidateTag).toHaveBeenCalledTimes(7);
+    expect(revalidateTag).toHaveBeenCalledTimes(8);
     expect(revalidatePath).toHaveBeenCalledTimes(1);
   });
 
-  it('revalidateTag가 정확히 8번 호출된다 (specificPage 있을 때)', () => {
+  it('revalidateTag가 정확히 9번 호출된다 (specificPage 있을 때)', () => {
     revalidateReviewCache({
       type: mockType,
       foodId: mockFoodId,
       specificPage: 1,
     });
 
-    expect(revalidateTag).toHaveBeenCalledTimes(8);
+    expect(revalidateTag).toHaveBeenCalledTimes(9);
     expect(revalidatePath).not.toHaveBeenCalled();
   });
 });
