@@ -101,4 +101,5 @@ export const chevron = style({
   height: '1.5rem',
   flexShrink: 0,
   color: vars.color.grey400,
+  marginRight: 16,
 });
