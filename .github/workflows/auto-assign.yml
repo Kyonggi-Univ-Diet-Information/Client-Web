@@ -1,0 +1,40 @@
+name: Auto Assign
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  assign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assign commit authors
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          authors=$(gh api "repos/$REPO/pulls/$PR_NUMBER/commits" --paginate \
+            --jq '.[] | (.author.login // empty)' \
+            | grep -v '\[bot\]$' | sort -u | head -n 10)
+
+          if [ -z "$authors" ]; then
+            echo "할당할 커밋 작성자가 없어요"
+            exit 0
+          fi
+
+          args=()
+          for login in $authors; do
+            args+=(-f "assignees[]=$login")
+          done
+
+          echo "담당자 할당: $(echo $authors)"
+          gh api "repos/$REPO/issues/$PR_NUMBER/assignees" -X POST "${args[@]}" --silent
