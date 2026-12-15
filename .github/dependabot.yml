@@ -1,13 +1,12 @@
 version: 2
 
 updates:
-  - package-ecosystem: npm # pnpm lockfile도 npm 생태계로 처리해요
+  - package-ecosystem: npm
     directories:
       - /
       - /apps/*
       - /packages/*
     schedule:
-      # 2주 간격 옵션이 없어 매월 1일·15일 오전 9시에 실행해요
       interval: cron
       cronjob: '0 9 1,15 * *'
       timezone: Asia/Seoul
@@ -15,12 +14,10 @@ updates:
       prefix: chore
       include: scope
     groups:
-      # 패치·마이너 업데이트는 PR 하나로 묶어요
       minor-and-patch:
         update-types:
           - minor
           - patch
-      # 메이저 업데이트는 변경 범위가 커서 별도 PR로 묶어요
       major:
         update-types:
           - major
