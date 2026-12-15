@@ -18,6 +18,7 @@ export function revalidateReviewCache({
   revalidateTag(reviewKeys.count.tag(type, foodId));
   revalidateTag(reviewKeys.averageRating.tag(type, foodId));
   revalidateTag(reviewKeys.ratingCount.tag(type, foodId));
+  revalidateTag(reviewKeys.imageCount.tag(type, foodId));
 
   if (specificPage !== undefined) {
     revalidateTag(reviewKeys.paged.tag(type, foodId, specificPage));
