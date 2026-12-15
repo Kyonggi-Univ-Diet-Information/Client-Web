@@ -30,12 +30,6 @@ const customJestConfig = {
     '!src/**/__tests__/**',
   ],
 
-  // 변환 무시할 패턴
-  transformIgnorePatterns: [
-    '/node_modules/',
-    '^.+\\.module\\.(css|sass|scss)$',
-  ],
-
   // 커버리지 임계값 (선택사항)
   coverageThreshold: {
     global: {
@@ -52,6 +46,15 @@ const jestConfig = createJestConfig(customJestConfig);
 
 const NEXT_CSS_MOCK_PATTERN = '^.+\\.(css|sass|scss)$';
 
+// node_modules 중 ESM 전용이라 jest가 변환해야 하는 패키지
+// css-what@8은 ESM 전용인데 @vanilla-extract/css(CJS)가 require해요
+const ESM_PACKAGES = ['@kiryong/design-system', 'geist', 'css-what'];
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const esmPattern = ESM_PACKAGES.map(escapeRegExp).join('|');
+const esmPnpmPattern = ESM_PACKAGES.map((name) =>
+  escapeRegExp(name.replace('/', '+')),
+).join('|');
+
 module.exports = async () => {
   const config = await jestConfig();
   const { [NEXT_CSS_MOCK_PATTERN]: styleMock, ...moduleNameMapper } =
@@ -63,6 +66,11 @@ module.exports = async () => {
       '/_styles/globals\\.css$': styleMock,
       ...moduleNameMapper,
     },
+    transformIgnorePatterns: [
+      `/node_modules/(?!\\.pnpm)(?!(${esmPattern})/)`,
+      `/node_modules/\\.pnpm/(?!(${esmPnpmPattern})@)`,
+      '^.+\\.module\\.(css|sass|scss)$',
+    ],
     transform: {
       '\\.css\\.ts$': '@vanilla-extract/jest-transform',
       ...config.transform,
