@@ -1,3 +1,4 @@
+// @ts-expect-error CSS side-effect imports are handled by Next.js.
 import '@/app/_styles/globals.css';
 import { Snackbar } from '@kiryong/design-system';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: Props) {
         />
 
         <meta property='og:image' content='/thumbnail/thumbnail.png' />
-        <meta property='og:url' content='https://www.kiryong.kr/' />
+        <meta property='og:url' content='https://kiryong-app.vercel.app/' />
         <meta property='og:type' content='website' />
         <meta
           name='viewport'
