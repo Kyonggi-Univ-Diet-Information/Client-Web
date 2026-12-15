@@ -18,7 +18,7 @@ import {
 
 import { FOOD_COURT_ID } from '@/shared/api';
 import { RESTAURANT_ID_BY_NAME } from '@/shared/constants';
-import { memberKeys, usePreventTopOverscroll } from '@/shared/lib';
+import { memberKeys } from '@/shared/lib';
 
 import { UserReviewPageSkeleton } from '../UserPageSkeleton';
 import UserReviewCard from '../UserReviewCard';
@@ -28,8 +28,6 @@ import UserReviewTabs from '../UserReviewTabs';
 const CAMPUS_HREF = `/campus/${FOOD_COURT_ID.KYONGSUL}/${RESTAURANT_ID_BY_NAME.MANKWON}`;
 
 export default function UserReviewListClient() {
-  usePreventTopOverscroll();
-
   const router = useRouter();
   const [recentMenus, setRecentMenus] = useState<RecentMenu[] | null>(null);
 
