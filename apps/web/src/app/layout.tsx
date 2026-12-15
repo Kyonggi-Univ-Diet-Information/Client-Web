@@ -1,4 +1,3 @@
-// @ts-expect-error CSS side-effect imports are handled by Next.js.
 import '@/app/_styles/globals.css';
 import { Snackbar } from '@kiryong/design-system';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
