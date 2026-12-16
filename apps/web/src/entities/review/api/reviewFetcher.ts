@@ -17,6 +17,7 @@ export const reviewsFetcher = async ([, type, foodId, page, sort, hasImage]: [
 };
 
 export interface PagedReviewResponse {
+  bestReviews: ReviewWithMetadata[];
   content: ReviewWithMetadata[];
   totalPages: number;
   last: boolean;

@@ -1,7 +1,6 @@
-import type { Review, ReviewSort } from '@/entities/review/api/api.type';
+import type { ReviewPagedApiResponse, ReviewSort } from '@/entities/review/api/api.type';
 
 import { ENDPOINT, type FoodCourt, Http } from '@/shared/api';
-import type { BasePagedResponse } from '@/shared/api';
 import { AuthService, reviewKeys } from '@/shared/lib';
 
 export const fetchReviewPaged = async (
@@ -10,11 +9,11 @@ export const fetchReviewPaged = async (
   page: number = 0,
   sort?: ReviewSort,
   hasImage?: boolean,
-): Promise<BasePagedResponse<Review[]>> => {
+): Promise<ReviewPagedApiResponse> => {
   const isAuthenticated = await AuthService.isAuthenticated();
 
-  const data = await Http.get<BasePagedResponse<Review[]>>({
-    request: ENDPOINT.REVIEW_R.PAGED(type, foodId),
+  const data = await Http.get<ReviewPagedApiResponse>({
+    request: ENDPOINT.REVIEW_R.PAGED_V2(type, foodId),
     params: { pageNo: page, sort, hasImage: hasImage || undefined },
     cache: 'no-store',
     authorize: isAuthenticated,

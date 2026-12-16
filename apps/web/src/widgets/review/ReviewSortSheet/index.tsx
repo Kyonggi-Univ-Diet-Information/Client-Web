@@ -11,7 +11,12 @@ import {
   sortSheetTitle,
 } from '@/shared/styles';
 
-const SORT_OPTIONS: { value: ReviewSort; label: string }[] = [
+type SortOption =
+  | { value: null; label: string }
+  | { value: ReviewSort; label: string };
+
+const SORT_OPTIONS: SortOption[] = [
+  { value: null, label: '정렬' },
   { value: 'recent', label: '최신순' },
   { value: 'rating-desc', label: '평점 높은순' },
   { value: 'rating-asc', label: '평점 낮은순' },
@@ -30,12 +35,15 @@ export default function ReviewSortSheet({
       <div className={sortSheetList}>
         {SORT_OPTIONS.map(option => {
           const isSelected =
-            option.value === sort || (!sort && option.value === 'recent');
-          const optionHref = `${from}${from.includes('?') ? '&' : '?'}sort=${option.value}`;
+            option.value === null ? !sort : option.value === sort;
+          const optionHref =
+            option.value === null
+              ? from.replace(/([?&])sort=[^&]*/g, '').replace(/[?&]$/, '')
+              : `${from}${from.includes('?') ? '&' : '?'}sort=${option.value}`;
 
           return (
             <Link
-              key={option.value}
+              key={option.value ?? 'default'}
               href={optionHref}
               replace
               className={sortSheetOption[isSelected ? 'selected' : 'default']}

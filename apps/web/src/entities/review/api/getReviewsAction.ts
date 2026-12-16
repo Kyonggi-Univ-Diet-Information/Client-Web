@@ -43,24 +43,15 @@ const getReviewIdsFromFaved = (items: FetchReviewLikedRes[]): number[] => {
   return [];
 };
 
-export async function getReviewsAction(
+const enrichReviews = async (
+  reviews: Review[],
+  isAuthenticated: boolean,
+  likedReviewIds: number[],
+  userInfo: { name: string } | null,
   type: FoodCourt,
-  foodId: number,
-  pageNo: number,
-  sort?: ReviewSort,
-  hasImage?: boolean,
-) {
-  const [isAuthenticated, userInfo, reviews] = await Promise.all([
-    AuthService.isAuthenticated(),
-    AuthService.getUserInfo(),
-    fetchReviewPaged(type, foodId, pageNo, sort, hasImage),
-  ]);
-
-  const likedReviewItems = isAuthenticated ? await fetchUserFavReviewByFoodCourt(type) : [];
-  const likedReviewIds = getReviewIdsFromFaved(likedReviewItems);
-
-  const reviewsWithMetadata = await Promise.all(
-    reviews.content.map(async review => {
+): Promise<ReviewWithMetadata[]> => {
+  return Promise.all(
+    reviews.map(async review => {
       const likedCount = await fetchReviewFavCount(type, review.id);
       return {
         ...review,
@@ -70,8 +61,38 @@ export async function getReviewsAction(
       };
     }),
   );
+};
+
+export async function getReviewsAction(
+  type: FoodCourt,
+  foodId: number,
+  pageNo: number,
+  sort?: ReviewSort,
+  hasImage?: boolean,
+) {
+  const [isAuthenticated, userInfo, { bestReviews, reviews }] =
+    await Promise.all([
+      AuthService.isAuthenticated(),
+      AuthService.getUserInfo(),
+      fetchReviewPaged(type, foodId, pageNo, sort, hasImage),
+    ]);
+
+  const likedReviewItems = isAuthenticated ? await fetchUserFavReviewByFoodCourt(type) : [];
+  const likedReviewIds = getReviewIdsFromFaved(likedReviewItems);
+
+  const [bestReviewsWithMetadata, reviewsWithMetadata] = await Promise.all([
+    enrichReviews(bestReviews, isAuthenticated, likedReviewIds, userInfo, type),
+    enrichReviews(
+      reviews.content,
+      isAuthenticated,
+      likedReviewIds,
+      userInfo,
+      type,
+    ),
+  ]);
 
   return {
+    bestReviews: bestReviewsWithMetadata,
     content: reviewsWithMetadata,
     totalPages: reviews.totalPages,
     last: reviews.last,

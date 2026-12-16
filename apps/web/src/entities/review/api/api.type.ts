@@ -1,3 +1,4 @@
+import type { BasePagedResponse } from '@/shared/api';
 import { FoodCourt } from '@/shared/api';
 
 export type ReviewKeywordKey =
@@ -46,6 +47,11 @@ export type ReviewPost = Pick<Review, 'rating' | 'title' | 'content'> &
   };
 
 export type ReviewSort = 'recent' | 'rating-desc' | 'rating-asc';
+
+export type ReviewPagedApiResponse = {
+  bestReviews: Review[];
+  reviews: BasePagedResponse<Review[]>;
+};
 
 export type Rating = {
   '1': number;
