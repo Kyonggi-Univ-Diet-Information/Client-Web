@@ -9,6 +9,21 @@ html {
   overscroll-behavior-y: none;
 }
 
+html,
+body {
+  touch-action: pan-x pan-y;
+}
+
+a,
+button,
+input,
+textarea,
+select,
+label,
+[role='button'] {
+  touch-action: manipulation;
+}
+
 :root {
   --safe-area-top: env(safe-area-inset-top, 0px);
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);

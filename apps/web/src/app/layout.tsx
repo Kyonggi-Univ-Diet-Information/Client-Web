@@ -1,7 +1,7 @@
 import '@/app/_styles/globals.css';
 import { Snackbar } from '@kiryong/design-system';
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 
@@ -17,6 +17,14 @@ import {
 export const metadata: Metadata = {
   title: '기룡아 밥먹자',
   description: '경기대학교 내부 식당 정보를 쉽게 찾아봐요!',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: 'cover',
 };
 
 type Props = {
@@ -45,10 +53,6 @@ export default function RootLayout({ children }: Props) {
         <meta property='og:image' content='/thumbnail/thumbnail.png' />
         <meta property='og:url' content='https://kiryong-app.vercel.app/' />
         <meta property='og:type' content='website' />
-        <meta
-          name='viewport'
-          content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover'
-        />
         <meta
           name='naver-site-verification'
           content='93445f88fb84c2015b74933d1b6deabbba65014e'
