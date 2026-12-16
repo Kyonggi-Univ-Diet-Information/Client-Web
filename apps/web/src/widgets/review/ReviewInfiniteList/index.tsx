@@ -59,7 +59,7 @@ export default function ReviewInfiniteList({
     el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
-  const bestReviews = data?.[0]?.bestReviews ?? [];
+  const bestReviews = !sort ? (data?.[0]?.bestReviews ?? []) : [];
   const bestReviewIds = new Set(bestReviews.map(r => r.id));
   const reviews = data
     ? data.flatMap(page => page.content).filter(r => !bestReviewIds.has(r.id))
