@@ -15,7 +15,6 @@ export const bottomSheetOverlay = style({
   position: 'absolute',
   inset: 0,
   backgroundColor: 'rgba(0, 0, 0, 0.3)',
-  backdropFilter: 'blur(4px)',
   border: 'none',
   cursor: 'pointer',
   padding: 0,
