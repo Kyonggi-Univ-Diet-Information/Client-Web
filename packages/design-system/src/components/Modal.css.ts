@@ -15,7 +15,6 @@ export const modalOverlay = style({
   position: 'absolute',
   inset: 0,
   backgroundColor: 'rgba(0, 0, 0, 0.3)',
-  backdropFilter: 'blur(4px)',
   border: 'none',
   padding: 0,
   cursor: 'pointer',
@@ -31,7 +30,6 @@ export const modalOverlayLink = style({
   position: 'absolute',
   inset: 0,
   backgroundColor: 'rgba(0, 0, 0, 0.3)',
-  backdropFilter: 'blur(4px)',
 });
 
 export const modalPanel = style({
